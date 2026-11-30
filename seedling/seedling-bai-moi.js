@@ -222,12 +222,9 @@ function parentPanel() { const ov = document.createElement('div'); ov.className 
       <li><b>Chữ gạch chân là từ con chưa học</b><span>Con chạm để nghe, có pinyin và nghĩa tiếng Anh. Con không cần nói những từ này.</span></li>
       <li><b>Làm sai vẫn đi tiếp</b><span>Câu con chưa đúng gặp lại ở cuối bài và được lưu vào Hộp ôn.</span></li></ol>
     <p><b>3 KHÔNG:</b> không ép nói, không sửa lỗi, không so sánh. Khen con khi con đang làm bài và khi con xong bài.</p>
-    <div class="sx-kidcode"><b>Nối web với lớp</b><span>${kidId() ? `Mã của con: <code>${esc(kidId())}</code>${API_ON ? '' : ' (bản xem thử)'}<small class="sx-cl">${esc(clStatus())} Con đổi sang máy khác: ba mẹ mở lại link cô gửi, hoặc nhập mã này ở máy mới, web tự lấy lại bài con đã học.</small>` : 'Ba mẹ mở đường link cô gửi qua Zalo, hoặc nhập mã cô đưa:'}</span>
-      <div class="row"><input id="kidCodeIn" class="q-gate-in" placeholder="Mã của con" autocomplete="off"><button class="btn g sm" id="kidCodeOk" type="button">Lưu mã</button></div>
+    <div class="sx-kidcode"><b>Nối web với lớp</b><span>${kidId() ? `Mã của con: <code>${esc(kidId())}</code>${API_ON ? '' : ' (bản xem thử)'}<small class="sx-cl">${esc(clStatus())} Con đổi sang máy khác: ba mẹ mở lại link riêng cô gửi (hoặc quét QR trên thẻ), web tự lấy lại bài con đã học.</small>` : 'Ba mẹ mở link riêng của con (cô gửi qua Zalo, hoặc quét QR trên thẻ) để con vào học và lưu bài.'}</span>
       <a class="sx-colink" href="#/co">Dành cho cô giáo: Bảng của cô →</a></div></div>`;
-  document.body.appendChild(ov); const close = () => ov.remove(); ov.querySelector('.pp-x').onclick = close; ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('a')) close(); });
-  ov.querySelector('#kidCodeOk').onclick = () => { const v = ov.querySelector('#kidCodeIn').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''); if (!v) return;
-    clSwitch(v); close(); toast('Đã lưu mã của con. Web đang lấy bài và sao của con…'); clPull().then(() => coSync(true)); }; }
+  document.body.appendChild(ov); const close = () => ov.remove(); ov.querySelector('.pp-x').onclick = close; ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('a')) close(); }); }
 function route() { if (!/^#\/reader/.test(location.hash)) RDR.auto = ''; stopAll(); if (!/^#\/(ngay|co|bang)/.test(location.hash)) coSync(); document.querySelectorAll('.sx-pop').forEach(x => x.remove());
   if (!/^#\/ngay\/\d+\/b/.test(location.hash) && HEAD.on) HEAD.stop();
   const h = location.hash.replace(/^#\/?/, '').split('/');

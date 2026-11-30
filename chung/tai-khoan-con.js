@@ -1,7 +1,7 @@
 /* =====================================================================
    TÀI KHOẢN CỦA CON (dùng chung Little Seed + Seedling) · bản 5 của máy chủ lớp offline
-   1) KidAuth.call(raw, q): thêm "mã máy" vào lệnh của con; nếu máy chủ báo con có PIN mà máy này chưa được nhớ
-      thì hiện ô nhập PIN 4 số; máy thứ 3 trở đi thì hiện màn "chờ cô duyệt". Con chưa có PIN: không hiện gì.
+   1) KidAuth.call(raw, q): thêm "mã máy" và link riêng (k) vào lệnh của con. Bản 11 (30/11/2026): hết PIN; nếu máy chủ vẫn báo
+      cần PIN/duyệt máy (máy chưa mở link riêng) thì chỉ hiện lời nhắc "mở link riêng".
    2) viewBang(): trang "Bảng của con" (#/bang) – con và ba mẹ cùng xem: sao, chuyên cần, mức tham gia từng buổi,
       và CHỈ những nhận xét cô chọn chia sẻ. Không có dữ liệu của bạn khác, không xếp hạng.
    3) Bản 10: lệnh của con kèm "k" (link riêng của con, không cần PIN) và "ph" (phiên dữ liệu, xem ls-may-chu.js);
@@ -41,31 +41,13 @@ const KidAuth = (() => {
   function hide() { if (ov) { ov.remove(); ov = null; } }
   const esc2 = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  function askPin(raw, id, ten, msg) {
+  /* bản 11 (30/11/2026): không còn PIN, không còn "chờ cô duyệt máy". Máy chưa có link riêng của con → chỉ nhắc mở link. */
+  function askLink() {
     return new Promise(res => {
-      const o = show(`<h3>🔐 Mã của ${esc2(ten || 'con')}</h3><p>Nhập <b>PIN 4 số</b> của con (cô đã đưa trên thẻ) để mở bài học ở máy này.</p>
-        <input class="ka-in" id="kaPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN 4 số"><div class="ka-err" id="kaErr">${esc2(msg || '')}</div>
-        <button class="ka-btn" id="kaOk" type="button">Vào học</button><button class="ka-btn o" id="kaLater" type="button">Để sau</button>
-        <p class="ka-hot">Quên PIN hoặc chưa có thẻ? Ba mẹ liên hệ CES:<br><a href="tel:0974840845"><b>📞 Hotline 0974.840.845</b></a></p>`);
-      const inp = o.querySelector('#kaPin'), err = o.querySelector('#kaErr'); setTimeout(() => inp.focus(), 60);
-      const go = async () => { const pin = inp.value.replace(/\D/g, ''); if (pin.length !== 4) { err.textContent = 'PIN gồm đúng 4 số nhé.'; return; }
-        o.querySelector('#kaOk').disabled = true; err.textContent = '';
-        const r = await raw({ action: 'dangnhap', id, dev: dev(), ua: ua(), pin }); o.querySelector('#kaOk') && (o.querySelector('#kaOk').disabled = false);
-        if (r && r.ok) { hide(); return res({ ok: true }); }
-        if (r && r.need === 'duyet') { hide(); return res(await waitApprove(raw, id, r.ten || ten)); }
-        err.textContent = (r && r.err) || 'Chưa vào được, thử lại nhé.'; inp.value = ''; inp.focus(); if (r && r.khoa) o.querySelector('#kaOk').disabled = true; };
-      o.querySelector('#kaOk').onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+      const o = show(`<h3>🔗 Con mở link riêng nhé</h3><p>Máy này chưa có <b>link riêng</b> của con. Ba mẹ mở link CES đã gửi (hoặc quét mã QR trên thẻ) là vào học ngay, không cần mã hay PIN.</p>
+        <button class="ka-btn" id="kaLater" type="button">Đã hiểu</button>
+        <p class="ka-hot">Chưa có link? Ba mẹ liên hệ CES:<br><a href="tel:0974840845"><b>📞 Hotline 0974.840.845</b></a></p>`);
       o.querySelector('#kaLater').onclick = () => { hide(); res({ ok: false }); };
-    });
-  }
-  function waitApprove(raw, id, ten) {
-    return new Promise(res => {
-      const o = show(`<h3>⏳ Chờ cô duyệt máy này</h3><p>Bé ${esc2(ten || '')} đã dùng đủ số máy cho phép. Cô sẽ duyệt máy này trong Bảng quản trị. Ba mẹ nhắn cô giúp con nhé!</p><p class="ka-hot">Cần hỗ trợ: <a href="tel:0974840845"><b>Hotline CES 0974.840.845</b></a></p>
-        <div class="ka-err" id="kaErr"></div><button class="ka-btn" id="kaChk" type="button">Kiểm tra lại</button><button class="ka-btn o" id="kaLater" type="button">Đóng</button>`);
-      let stop = false, tm; const chk = async (quiet) => { const r = await raw({ action: 'kid', id, dev: dev() }); if (stop) return;
-        if (r && r.ok) { stop = true; clearInterval(tm); hide(); return res({ ok: true }); } if (!quiet) o.querySelector('#kaErr').textContent = 'Cô chưa duyệt. Chờ thêm chút nhé.'; };
-      o.querySelector('#kaChk').onclick = () => chk(false); tm = setInterval(() => chk(true), 20000);
-      o.querySelector('#kaLater').onclick = () => { stop = true; clearInterval(tm); hide(); res({ ok: false }); };
     });
   }
   async function call(raw, q) {
@@ -75,11 +57,10 @@ const KidAuth = (() => {
     if (typeof P === 'object' && P && q.id === P.kidId) q.ph = +P._ph || 0;
     let r = await raw(q);
     if (!r || (r.need !== 'pin' && r.need !== 'duyet') || !q.id) return r;
-    if (Date.now() < (snoozeUntil[q.id] || 0)) return Object.assign({ err: 'Cần nhập PIN của con để dùng ở máy này' }, r);
-    if (!busy) busy = (async () => { try { return r.need === 'duyet' ? await waitApprove(raw, q.id, r.ten) : await askPin(raw, q.id, r.ten); } finally { busy = null; } })();
-    const a = await busy;
-    if (!a.ok) { snoozeUntil[q.id] = Date.now() + 90000; return Object.assign({ err: 'Cần nhập PIN của con để dùng ở máy này' }, r); }
-    return raw(q);
+    if (Date.now() < (snoozeUntil[q.id] || 0)) return Object.assign({ err: 'Con mở link riêng của con để học nhé' }, r);
+    if (!busy) busy = (async () => { try { return await askLink(); } finally { busy = null; } })();
+    await busy; snoozeUntil[q.id] = Date.now() + 90000;
+    return Object.assign({ err: 'Con mở link riêng của con để học nhé' }, r);
   }
   return { call, dev, css };
 })();
