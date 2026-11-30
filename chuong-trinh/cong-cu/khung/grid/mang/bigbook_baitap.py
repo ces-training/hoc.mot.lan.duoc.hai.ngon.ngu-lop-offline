@@ -30,9 +30,9 @@ BT = {'LS': {}, 'SD': {}}
 # ---------- Little Seed U1 · "Goodbye, Puppy!" (Puppy lén theo Bông cả ngày) ----------
 BT['LS'][1] = {
     'an': [(2, 'en', 'puppy', [36, 64, 20, 33]),      # dưới gầm bàn ăn sáng
-           (3, 'zh', 'puppy', [6, 44, 16, 24]),       # trong giỏ xe máy của bố
-           (5, 'en', 'puppy', [5, 28, 13, 21]),       # cái đuôi thò ra từ cặp sách ở lớp
            (6, 'zh', 'puppy', [51, 46, 10, 27]),      # nấp sau tháp gỗ
+           (8, 'en', 'puppy', [33, 46, 21, 44]),      # giữa vòng tròn lớp học (30/11: bản cũ p3, p5 không có cún trong tranh)
+           (9, 'zh', 'puppy', [40, 44, 16, 26]),      # trong giỏ xe máy của bố
            (10, 'en', 'kitten', [58, 36, 25, 40])],   # mèo con ở cửa
     'sai': [(2, 'en', 'Good morning, daddy!', ['mommy', 'daddy']),
             (3, 'zh', '妈妈，你好！', ['daddy', 'mommy']),
