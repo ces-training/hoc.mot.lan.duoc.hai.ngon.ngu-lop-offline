@@ -15,10 +15,11 @@
   (V.bo || []).forEach(n => { const d = SD.days[n]; if (d && d.steps) d.steps = d.steps.filter(s => !isOld(s)); });
   Object.entries(V.ngay || {}).forEach(([n, g]) => {
     const d = SD.days[n]; if (!d || !d.steps) return; const b = V.bai[g.bai]; if (!b) return;
-    const st = { type: 'vk48', lab: 'Vè', bai: g.bai, l: g.l, luot: g.luot, sub: (g.l === 'zh' ? 'Vè tiếng Trung · ' : 'Vè tiếng Anh · ') + (g.l === 'zh' ? b.ten_zh : b.ten) };
+    let st = { type: 'vk48', lab: 'Vè', bai: g.bai, l: g.l, luot: g.luot, sub: (g.l === 'zh' ? 'Vè tiếng Trung · ' : 'Vè tiếng Anh · ') + (g.l === 'zh' ? b.ten_zh : b.ten) };
+    if (window.BAIHAT48) { const it = (window.BAIHAT48[g.bai] || {})[g.l]; st = it ? { type: 'bh48', lab: 'Bài hát', bai: g.bai, l: g.l, luot: g.luot, sub: (g.l === 'zh' ? 'Bài hát tiếng Trung · ' : 'Bài hát tiếng Anh · ') + it.ten } : null; }   // 29/11/2026: tạm thay vè bằng bài hát (baihat48.js)
     const old = d.steps.findIndex(isOld); d.steps = d.steps.filter(s => !isOld(s));
     let at = old >= 0 ? old : d.steps.findIndex(s => s.type === 'game' || s.type === 'meo'); if (at < 0) at = d.steps.length;
-    d.steps.splice(at, 0, st);
+    if (st) d.steps.splice(at, 0, st);
   });
 })();
 

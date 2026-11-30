@@ -23,7 +23,7 @@ const KidAuth = (() => {
 .ka-in{font-size:30px;letter-spacing:12px;text-align:center;width:9ch;border:3px solid #ccc;border-radius:14px;padding:8px 6px 8px 18px;margin:10px 0}
 .ka-btn{display:block;width:100%;margin-top:8px;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:800;background:#F28C00;color:#fff;cursor:pointer}
 .ka-btn.o{background:#fff;color:#555;border:2px solid #ddd;font-weight:600}.ka-hot{margin-top:12px!important;font-size:13px!important;color:#555}.ka-hot a{color:#E3262E;text-decoration:none}.ka-err{color:#C0392B;font-weight:700;min-height:1.3em}
-.bg-wrap{max-width:760px;margin:0 auto;padding:12px}.bg-wrap h2{margin:4px 0}.bg-sub{color:#666;font-size:14px;margin:0 0 10px}
+.qscr{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.qscr .bg-wrap{flex:none;width:100%;box-sizing:border-box;padding-bottom:90px}.bg-wrap{max-width:760px;margin:0 auto;padding:12px}.bg-wrap h2{margin:4px 0}.bg-sub{color:#666;font-size:14px;margin:0 0 10px}
 .bg-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
 .bg-tile{background:#FFF8E6;border:2px solid #F5D58A;border-radius:16px;padding:10px;text-align:center}.bg-tile b{display:block;font-size:26px}.bg-tile span{font-size:13px;color:#555}
 .bg-card{background:#fff;border:2px solid #eee;border-radius:16px;padding:12px;margin:10px 0}.bg-card h3{margin:0 0 8px;font-size:17px}

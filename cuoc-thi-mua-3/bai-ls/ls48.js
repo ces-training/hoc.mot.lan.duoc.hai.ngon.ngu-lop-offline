@@ -23,7 +23,9 @@
 
 /* Câu có tên con (nguyên tắc 25): "___" trong truyện, big book thay bằng tên con; giọng "@ten" = đọc tên bằng giọng máy tiếng Việt. */
 (function () {
-  const name = () => (typeof P !== 'undefined' && P.name) ? P.name : '';
+  /* 30/11: tên đầy đủ ("Bé Test Tính Năng") đọc quá dài và vỡ giọng; bỏ "Bé/Bạn" ở đầu, chỉ lấy tối đa 2 chữ cuối để gọi con */
+  const name = () => { let n = (typeof P !== 'undefined' && P.name) ? String(P.name).trim().replace(/\s+/g, ' ') : '';
+    n = n.replace(/^(Bé|Bạn nhỏ|Bạn|Em)\s+/i, ''); const w = n.split(' '); return w.length > 2 ? w.slice(-2).join(' ') : n; };
   const sub = o => { if (Array.isArray(o)) return o.forEach(sub); if (!o || typeof o !== 'object') return;
     for (const k of Object.keys(o)) { const v = o[k];
       if (typeof v === 'string' && v.indexOf('___') >= 0 && (k === 'en' || k === 'zh' || k === 't' || k === 'py')) {
