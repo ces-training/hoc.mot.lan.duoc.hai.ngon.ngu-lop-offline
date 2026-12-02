@@ -53,11 +53,11 @@ VOICE = {'bong': 'bong', 'me': 'me', 'bo': 'bo', 'co': 'co_huou', 'leo': 'leo', 
 # ---------- truyện Bông's Day: một cảnh mỗi câu ----------
 PARTS = [
     ('Good Morning!', '早上好！', [
-        ('bong', X21 + 'v1_n1_cum_hello_mommy_l1.webp', 'Good morning, mommy!', '妈妈，早上好！', 'Māma, zǎoshang hǎo!'),
+        ('bong', LS + 'h2_good_morning.webp', 'Good morning, mommy!', '妈妈，早上好！', 'Māma, zǎoshang hǎo!'),
         ('bong', X21 + 'v1_n2_cum_goodbye_kitten_l1.webp', 'Hello, kitten!', '小猫，你好！', 'Xiǎomāo, nǐ hǎo!'),
-        ('bong', X21 + 'v1_n1_cau_goodbye_mommy_l1.webp', 'Goodbye, mommy!', '妈妈，再见！', 'Māma, zàijiàn!'),
+        ('bong', LS + 'g6_goodbye_mommy.webp', 'Goodbye, mommy!', '妈妈，再见！', 'Māma, zàijiàn!'),
         ('bong', X21 + 'tr1_c2.webp', 'Goodbye, kitten!', '小猫，再见！', 'Xiǎomāo, zàijiàn!'),
-        ('me', X21 + 'v1_n1_cum_goodbye_mommy_l1.webp', 'Goodbye, Bông!', 'Bông，再见！', 'Bông, zàijiàn!'),
+        ('me', LS + 'g1_goodbye.webp', 'Goodbye, Bông!', 'Bông，再见！', 'Bông, zàijiàn!'),
         ('bong', LS + 'di_hoc.webp', "Let's go!", '走吧！', 'Zǒu ba!')]),
     ('Hello, Teacher!', '老师，你好！', [
         ('bong', X21 + 'tr1_c3.webp', 'Hello, teacher!', '老师，你好！', 'Lǎoshī, nǐ hǎo!'),
@@ -67,25 +67,25 @@ PARTS = [
         ('co', LS + 'co_xiaomei.webp', 'Hello, Xiaomei!', 'Xiaomei，你好！', 'Xiaomei, nǐ hǎo!'),
         ('lop', LS + 'ba_ban_chao_co.webp', 'Hello, teacher!', '老师，你好！', 'Lǎoshī, nǐ hǎo!')]),
     ('Hello, Friend!', '朋友，你好！', [
-        ('co', X21 + 'v1_n3_tu_teacher_l1.webp', 'Hello, everyone!', '大家好！', 'Dàjiā hǎo!'),
+        ('co', LS + 'h6_hello_everyone.webp', 'Hello, everyone!', '大家好！', 'Dàjiā hǎo!'),
         ('lop', X21 + 'tr1_c4.webp', 'Hello, teacher!', '老师，你好！', 'Lǎoshī, nǐ hǎo!'),
-        ('bong', X21 + 'v1_n4_cau_hello_friend_l1.webp', 'Hello, friend!', '朋友，你好！', 'Péngyou, nǐ hǎo!'),
+        ('bong', LS + 'h1_hello.webp', 'Hello, friend!', '朋友，你好！', 'Péngyou, nǐ hǎo!'),
         ('anna', X21 + 'v1_n4_cum_hello_friend_l1.webp', 'Hello, friend!', '朋友，你好！', 'Péngyou, nǐ hǎo!'),
         ('leo', LS + 'leo_vu.webp', 'Hello, Vũ!', 'Vũ，你好！', 'Vũ, nǐ hǎo!'),
         ('xiaomei', LS + 'xiaomei_anna.webp', 'Hello, Anna!', 'Anna，你好！', 'Anna, nǐ hǎo!')]),
     ('See You Tomorrow!', '明天见！', [
-        ('lop', X21 + 'v1_n4_cum_goodbye_teacher_l1.webp', 'Goodbye, teacher!', '老师，再见！', 'Lǎoshī, zàijiàn!'),
-        ('co', LS + 'co_tam_biet.webp', 'Goodbye, all! See you tomorrow!', '大家再见！明天见！', 'Dàjiā zàijiàn! Míngtiān jiàn!'),
+        ('lop', LS + 'g7_goodbye_teacher.webp', 'Goodbye, teacher!', '老师，再见！', 'Lǎoshī, zàijiàn!'),
+        ('co', LS + 'g8_goodbye_all.webp', 'Goodbye, all! See you tomorrow!', '大家再见！明天见！', 'Dàjiā zàijiàn! Míngtiān jiàn!'),
         ('bong', X21 + 'tr1_c6.webp', 'See you tomorrow, teacher!', '老师，明天见！', 'Lǎoshī, míngtiān jiàn!'),
-        ('leo', LS + 'leo_vu_ve.webp', 'Goodbye, friend!', '朋友，再见！', 'Péngyou, zàijiàn!')]),
+        ('leo', LS + 'g5_goodbye_friend.webp', 'Goodbye, friend!', '朋友，再见！', 'Péngyou, zàijiàn!')]),
     ('Hello, Daddy!', '爸爸，你好！', [
         ('bong', X21 + 'v1_n2_cau_hello_daddy_l1.webp', 'Hello, daddy!', '爸爸，你好！', 'Bàba, nǐ hǎo!'),
         ('bo', X21 + 'v1_n2_cum_hello_daddy_l1.webp', 'Hello, Bông!', 'Bông，你好！', 'Bông, nǐ hǎo!'),
         ('cun', X21 + 'v1_n4_tu_puppy_l1.webp', 'Woof!', '汪汪！', 'Wāngwāng!'),
         ('bong', X21 + 'tr1_c7.webp', 'Hello, puppy!', '小狗，你好！', 'Xiǎogǒu, nǐ hǎo!'),
-        ('bong', X21 + 'v1_n1_cum_hello_mommy_l1.webp', 'Hello, mommy!', '妈妈，你好！', 'Māma, nǐ hǎo!'),
+        ('bong', LS + 'h4_hello_mommy.webp', 'Hello, mommy!', '妈妈，你好！', 'Māma, nǐ hǎo!'),
         ('bong', S + 'tranh/go_to_bed.webp', 'Good night, puppy!', '小狗，晚安！', 'Xiǎogǒu, wǎn\'ān!'),
-        ('me', LS + 'me_vay.webp', 'Good night, ___!', '___，晚安！', '___, wǎn\'ān!')]),
+        ('me', LS + 'h5_good_night_mommy.webp', 'Good night, ___!', '___，晚安！', '___, wǎn\'ān!')]),
 ]
 def scenes(k):
     return [{'who': w, 'img': img, 'en': e, 'zh': z, 'py': p, 'a_en': au('en', e, VOICE.get(w, '')), 'a_zh': au('zh', z, VOICE.get(w, ''))}
@@ -93,18 +93,18 @@ def scenes(k):
 
 # ---------- thẻ từ ----------
 W = {  # en: (zh, py, img)
-    'good morning': ('早上好', 'zǎoshang hǎo', S + 'tranh/sunny.webp'),
-    'good night': ('晚安', 'wǎn\'ān', S + 'tranh/go_to_bed.webp'),
-    'goodbye': ('再见', 'zàijiàn', X21 + 'v1_n1_tu_goodbye_l1.webp'),
+    'good morning': ('早上好', 'zǎoshang hǎo', LS + 'h2_good_morning.webp'),
+    'good night': ('晚安', 'wǎn\'ān', LS + 'h3_good_night.webp'),
+    'goodbye': ('再见', 'zàijiàn', LS + 'g1_goodbye.webp'),
     'mommy': ('妈妈', 'māma', X21 + 'v1_n1_tu_mommy_l1.webp'),
     'kitten': ('小猫', 'xiǎomāo', X21 + 'v1_n2_tu_kitten_l1.webp'),
-    'hello': ('你好', 'nǐ hǎo', X21 + 'v1_n1_tu_hello_l1.webp'),
+    'hello': ('你好', 'nǐ hǎo', LS + 'h1_hello.webp'),
     'teacher': ('老师', 'lǎoshī', X21 + 'v1_n3_tu_teacher_l1.webp'),
-    'everyone': ('大家', 'dàjiā', X21 + 'v1_n3_tu_everyone_l1.webp'),
+    'everyone': ('大家', 'dàjiā', LS + 'h6_hello_everyone.webp'),
     'friend': ('朋友', 'péngyou', X21 + 'v1_n4_tu_friend_l1.webp'),
-    'see you': ('见', 'jiàn', S + 'tranh/see_you_tomorrow.webp'),
-    'all': ('大家', 'dàjiā', S + 'canh/u1/w_kids_c.webp'),
-    'tomorrow': ('明天', 'míngtiān', S + 'tranh/see_you_tomorrow.webp'),
+    'see you': ('见', 'jiàn', LS + 'g2_see_you_tomorrow.webp'),
+    'all': ('大家', 'dàjiā', LS + 'g8_goodbye_all.webp'),
+    'tomorrow': ('明天', 'míngtiān', LS + 'g2_see_you_tomorrow.webp'),
     'daddy': ('爸爸', 'bàba', X21 + 'v1_n2_tu_daddy_l1.webp'),
     'puppy': ('小狗', 'xiǎogǒu', X21 + 'v1_n4_tu_puppy_l1.webp'),
 }
