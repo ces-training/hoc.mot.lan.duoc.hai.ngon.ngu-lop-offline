@@ -15,6 +15,7 @@
    ===================================================================== */
 (function () {
   const OLD = R.bb;
+  const HOSO = () => P;   // hồ sơ tiến độ của bé (trong bbMoi, P là các trang sách)
   R.bb = (step, body) => step.v === 2 ? bbMoi(step, body) : OLD(step, body);
 
   const GUIDE = {
@@ -34,7 +35,11 @@
   function bbMoi(step, body) {
     const lan = step.lan || 1, kind = step.kind, P = step.pages, LANG = ['en', 'zh'];
     const FR = step.frame || BV.FRAME, PK = step.photo_k || BV.PHOTO, PT = step.photo_t || 'ảnh gia đình';
-    let pass = 0, c = 0, autoId = -1, read = lan > 1, busy = false, glow = '', idleT = 0, tries = 0, hideTx = false;
+    // (03/12/2026, phụ huynh báo khó dùng) lần 1: nhớ con đã nghe hết quyển ở bước này, vào lại hay bấm Làm lại thì không bắt nghe lại cả quyển
+    const RK = 'bb:' + (X ? X.n + ':' + X.k : '') + ':' + lan;
+    const wasRead = () => { try { return !!((HOSO().bbRead || {})[RK]); } catch (e) { return false; } };
+    const markRead = () => { try { const H = HOSO(); H.bbRead = H.bbRead || {}; H.bbRead[RK] = 1; save(); } catch (e) {} };
+    let pass = 0, c = 0, autoId = -1, read = lan > 1 || wasRead(), busy = false, glow = '', idleT = 0, tries = 0, hideTx = false;
     let Q = (step.qs || []).map(q => Object.assign({}, q)), qi = 0, role = null, recs = [], xs = null, saiStage = 0;
     const NQ = () => Q.length;
     const L2 = l => l === 'zh' ? 'zh' : 'en';
@@ -66,7 +71,7 @@
       const on = (id, f) => { const e = B.querySelector(id); if (e) e.onclick = f; };
       on('#bPrev', () => { stopAll(); glow = ''; if (c > 0) c--; else if (pass > 0) { pass--; c = P.length - 1; } drawBook(); line(); });
       on('#bNext', () => { stopAll(); glow = ''; turnPage(); });
-      on('#bPlay', () => { sfx.pop(); glow = ''; reading(); });
+      on('#bPlay', () => { sfx.pop(); if (read && glow === 'glow' && Q[qi]) return hintPage(); glow = ''; reading(); });
       on('#bStop', () => { stopAll(); autoId = -1; drawBook(); });
       on('#bEn', () => { stopAll(); pass = 0; drawBook(); });
       on('#bZh', () => { if (!read && pass === 0) return toast('Con nghe hết lượt tiếng Anh trước nhé.'); stopAll(); pass = 1; drawBook(); });
@@ -84,7 +89,14 @@
         if (c < P.length - 1) { c++; continue; }
         if (pass === 0 && !read) { pass = 1; c = 0; sfx.ok(); star(); cap('Giờ mình nghe bằng tiếng Trung nhé.'); await wait(900); continue; }
         autoId = -1; if (!read) return doneRead(); c = 0; drawBook(); return; } }
-    function doneRead() { autoId = -1; c = 0; pass = 0; read = true; sfx.ok(); star(); drawBook(); qStart(); }
+    function doneRead() { autoId = -1; c = 0; pass = 0; read = true; markRead(); sfx.ok(); star(); drawBook(); qStart(); }
+    // con sai, sách lật về trang gợi ý: ▶ chỉ đọc trang đó rồi cô hỏi lại (trước đây đọc tiếp tới hết quyển, con phải chờ rất lâu)
+    async function hintPage() { const q = Q[qi]; stopAll(); const me = RUN; await line(); if (me !== RUN || Q[qi] !== q) return; await wait(300); if (me !== RUN) return;
+      if (kind === 'sai') hideTx = true; drawBook(); askAudio(q); }
+    // nút "Làm lại" dưới khung: ở phần câu hỏi chỉ làm lại câu đang hỏi (trước đây làm lại cả bước, lần 1 phải nghe lại cả quyển)
+    function redoQ() { const rb = document.getElementById('lsRedo'); if (!rb) return; const sp = rb.querySelector('span'); if (sp) sp.textContent = 'Làm lại câu này';
+      rb.onclick = () => { sfx.pop(); stopAll(); busy = false; clearIdle(); glow = ''; hideTx = false;
+        if (kind === 'vai' && !role) return pickRole(); if (Q[qi]) return ask(); startStep(true); }; }
 
     /* ---------------- câu hỏi bên phải ---------------- */
     const coRow = q => { const cm = (step.cmd || {})[q ? q.l : 'en'];
@@ -136,7 +148,7 @@
       if (kind === 'vai') { if (q.mine) { if (q.q) { await say(BV.u(q.l, q.q, q.a_q)); if (me !== RUN) return; await wait(250); } return say(BV.u(q.l, q.cue, q.a_cue)); }
         return cmdAudio(q, me); } }
 
-    async function qStart() { const me = ++RUN; clearIdle(); qi = 0;
+    async function qStart() { const me = ++RUN; clearIdle(); qi = 0; redoQ();
       if (kind === 'vai') return pickRole();
       drawQ(); await BV.vi(GUIDE[kind]); if (me !== RUN) return; ask(); }
     async function ask() { const q = Q[qi]; if (!q) return; const me = ++RUN; tries = 0; clearIdle(); glow = ''; busy = false; saiStage = 0; xs = null; q._tr = qi < 2 && !q.again;
@@ -230,7 +242,7 @@
     /* ---------------- bắt đầu ---------------- */
     X.replay = () => { stopAll(); line(); };
     drawBook();
-    if (lan === 1) { drawLock(); (async () => { const me = RUN; await BV.vi(V_LOCK); if (me === RUN) reading(); })(); }
+    if (!read) { drawLock(); (async () => { const me = RUN; await BV.vi(V_LOCK); if (me === RUN) reading(); })(); }
     else qStart();
   }
 })();

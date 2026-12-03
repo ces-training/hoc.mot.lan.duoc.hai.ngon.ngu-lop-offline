@@ -282,7 +282,7 @@
       <div class="sk-lvs">${LV.map(l => { const open = TEACHER || l.k <= done + 1;
         return `<button type="button" class="sk-lv${open ? '' : ' khoa'}${l.k <= done ? ' xong' : ''}" data-lv="${l.k}" ${open ? '' : 'disabled'}>
           <span class="sk-m">${open ? l.m : '🔒'}</span><b>${l.ten}</b><small>${h(l.mo)}</small>${l.k <= done ? '<i>✓</i>' : ''}</button>`; }).join('')}</div>
-      <p class="sk-note">Xong bậc trước thì mở bậc sau. Mỗi bậc xong lần đầu +2 ⭐.</p></div>`;
+      <p class="sk-note">Bài thêm, không bắt buộc: con chưa tự nói được vẫn qua bài. Bậc 🥉 con nghe mẫu rồi nói theo. Xong bậc trước thì mở bậc sau. Mỗi bậc xong lần đầu +2 ⭐.</p></div>`;
     p.hidden = false;
     p.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { S.unit = +b.dataset.u; menu(); });
     p.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; prep(); });
@@ -552,15 +552,17 @@
     return 0;
   }
   function curUnit() { const d = curDay(); for (const u of Object.keys(DAYS)) if (d >= DAYS[u][0] && d <= DAYS[u][1]) return +u; return 0; }
+  /* (03/12/2026, phụ huynh báo) bài nói tổng kết unit: chỉ hiện ở 2 ngày cuối unit; ngày đầu con chưa học đủ câu nên ba mẹ tưởng con không qua bài */
+  function unitEnd(u) { const d = curDay(); return !!u && d >= DAYS[u][1] - 1; }
   /* ô bài tập trong lưới các bước của ngày (các ngày của Unit 1, Unit 5); huy hiệu = các bậc con đã xong */
   function regrid(box) { const n = box.querySelectorAll('.ht').length; box.classList.toggle('n8', n > 6 && n <= 8); box.classList.toggle('n10', n > 8); }
   function tile() {
     const box = document.querySelector('.dy-tiles'); if (!box || box.querySelector('.ht-sk')) return;
-    if (!/^#\/ngay\/\d+$/.test(location.hash || '')) return; const u = curUnit(); if (!u) return;
+    if (!/^#\/ngay\/\d+$/.test(location.hash || '')) return; const u = curUnit(); if (!u || !unitEnd(u)) return;
     const lv = store().lv[COURSE + u] || 0, med = ['', '🥉', '🥉🥈', '🥉🥈🥇', '🥉🥈🥇🎬'][lv];
     box.insertAdjacentHTML('beforeend', `<button type="button" class="ht ht-game ht-sk${lv >= 3 ? ' done' : ''}" style="--tc:#E5484D">
       <span class="ht-img" style="background-image:url('${BG}')"><img class="htg-c" src="${NV(IMG[(PICK.ava.find(x => x.k === (store().ch[COURSE] || {}).ava) || PICK.ava[0]).a])}" alt=""><i class="htg-ic">🎤</i></span>
-      ${lv ? `<span class="ht-badge${lv >= 3 ? ' ok' : ''}">${med}</span>` : ''}<span class="ht-lb"><small>Thuyết trình · thêm</small><b>Sân khấu của con</b></span></button>`);
+      ${lv ? `<span class="ht-badge${lv >= 3 ? ' ok' : ''}">${med}</span>` : ''}<span class="ht-lb"><small>Bài thêm · không bắt buộc</small><b>Sân khấu của con</b></span></button>`);
     box.querySelector('.ht-sk').onclick = () => { try { sfx.pop(); } catch (e) {} open(u); };
     regrid(box);
   }
