@@ -1,17 +1,12 @@
 /* =====================================================================
    ĐĂNG NHẬP CỦA CON · MỞ UNIT ĐẦU (dùng chung Little Seed + Seedling) · chị quyết 16/11/2026
-   1) Vào web là hiện cửa sổ đăng nhập (sau màn "Chạm để bắt đầu"):
-      - Con có thẻ CES: nhập mã của con → máy hỏi PIN 4 số (tai-khoan-con.js).
-      - Con chưa có PIN: nhập HỌ VÀ TÊN. Web tìm tên trong lớp; tên đã có thì hỏi lại "Có phải con là … không?",
-        chưa có thì tạo tên mới cho con. Kết quả luyện tập lưu theo tên đó: đổi máy, nhập lại đúng họ tên là lấy lại bài.
-        Tên đã có PIN → web hỏi PIN. Hai bạn trùng họ tên → web nhờ thêm tên ở nhà để phân biệt.
-      - Máy đã đăng nhập: cửa sổ chào "Chào …!" kèm nút đổi bạn khác.
-      - "Học thử" (không đăng nhập): vẫn học Unit 1, kết quả chưa lưu theo tên con.
-   2) Unit đầu tiên (chặng đầu của bản đồ: tuần 1–3, ngày web 1–9) luôn mở cho mọi bạn; thứ tự mở ngày vẫn như cũ.
-      Từ unit thứ hai (và reader của các unit đó) phải đăng nhập bằng mã + PIN do CES cấp. Đăng nhập bằng tên chỉ mở Unit 1.
-      Chưa đủ → thông báo nhập mã, hoặc liên hệ CES qua hotline để lấy mã và PIN.
+   BẢN 30/11/2026 (chị quyết): ĐĂNG NHẬP DUY NHẤT BẰNG LINK RIÊNG của con (.../con/?k=MÃ hoặc quét QR trên thẻ). BỎ PIN,
+   bỏ nhập mã, bỏ đăng nhập bằng họ tên. Áp cho mọi tài khoản của Little Seed và Seedling.
+   1) Mở link riêng: ls-may-chu.js / seedling-may-chu.js (linkInit) ghi "đã đăng nhập" → không hiện hộp nào, học đủ mọi unit.
+   2) Chưa có link trên máy: hiện lời nhắc "mở link riêng" + hotline CES; "Học thử" vẫn học Unit 1, bài chưa lưu theo tên con.
+   3) Unit đầu tiên (tuần 1–3, ngày web 1–9) luôn mở cho mọi bạn; từ unit thứ hai (và reader) cần vào bằng link riêng.
    - Cô giáo (?gv=1) và bản xem thử không có máy chủ: mở hết, không hỏi đăng nhập.
-   - Chạy SAU các file *-bai-moi.js, *-reader.js (thay viewDay, viewReader). Cần máy chủ bản 6 (lệnh ten).
+   - Chạy SAU các file *-bai-moi.js, *-reader.js (thay viewDay, viewReader).
    ===================================================================== */
 (function () {
   const HOTLINE = '0974.840.845', TEL = 'tel:0974840845';
@@ -39,17 +34,6 @@
     if (r && (r.need === 'pin' || r.need === 'duyet')) return { ok: false, err: r.need === 'duyet' ? 'Máy này đang chờ cô duyệt.' : 'Con cần nhập PIN 4 số để học ở máy này.' };
     return { ok: false, err: (r && r.err) || 'Chưa đăng nhập được, thử lại nhé.' };
   }
-  /* nhận một bạn vào máy này. Bài con vừa học thử / học bằng tên đi theo con sang mã mới, không mất. */
-  function useKid(id, ten, cach) {
-    const d = getDn(), carry = (!P.kidId || (d.cach === 'ten' && d.id === P.kidId && cach === 'ma')) ? clPack(P) : null;
-    if (P.kidId !== id) clSwitch(id);
-    if (carry && P.kidId === id) { const m = clMerge(clPack(P), carry); m.kidId = id; m._sv = P._sv; P = m; }
-    if (ten) P.name = ten;
-    P.kidId = id; clStore(); setDn({ id, cach, ten: ten || P.name || '' });
-    try { const nm = document.getElementById('sdName'); if (nm && P.name) nm.textContent = P.name; if (window.lsTen) lsTen(); } catch (e) {}
-    try { clPull().then(() => coSync(true)); } catch (e) {}
-  }
-
   /* ---------- giao diện ---------- */
   function css() {
     if (document.getElementById('mu-css')) return; const s = document.createElement('style'); s.id = 'mu-css';
@@ -68,7 +52,7 @@
   }
   let ov = null;
   const close = () => { if (ov) { ov.remove(); ov = null; } };
-  const hot = `<div class="mu-hot">Chưa có thẻ hoặc quên PIN? Ba mẹ liên hệ <b>CES</b>:<br><a href="${TEL}">📞 Hotline ${HOTLINE}</a></div>`;
+  const hot = `<div class="mu-hot">Chưa có link riêng của con? Ba mẹ liên hệ <b>CES</b>:<br><a href="${TEL}">📞 Hotline ${HOTLINE}</a></div>`;
   const AVA = '../../seedling/tai-nguyen/nhan-vat/huou_huou1_a.webp';
   function box(html, kind) {
     css(); close(); ov = document.createElement('div'); ov.className = 'mu-ov'; ov.dataset.h = location.hash; ov.dataset.kind = kind || '';
@@ -82,115 +66,34 @@
   function welcome(done) {
     done = done || (() => {});
     const d = getDn();
-    if (signedIn()) {
+    if (loggedIn()) {
       const o = box(`<img class="mu-hi" src="${AVA}" alt=""><h3>👋 Chào ${esc(P.name || d.ten || 'con')}!</h3>
-        <p>Cô Hươu ghi nhận bài luyện tập của con hôm nay nhé.</p>${d.cach === 'ten' ? '<p style="color:#8a6d1a">Con đang học bằng tên. Từ Unit 2, con cần thẻ có mã và PIN của CES.</p>' : ''}
-        <button class="mu-btn" id="muGo" type="button">▶ Vào học</button>
-        <button class="mu-link" id="muOther" type="button">Không phải ${esc(P.name || d.ten || 'con')}? Đăng nhập bạn khác</button>`, 'chao');
+        <p>Cô Hươu ghi nhận bài luyện tập của con hôm nay nhé.</p>
+        <button class="mu-btn" id="muGo" type="button">▶ Vào học</button>`, 'chao');
       o.querySelector('#muGo').onclick = () => { close(); done(); };
-      o.querySelector('#muOther').onclick = () => choose(done);
       return;
     }
     choose(done);
   }
+  /* chưa vào bằng link riêng: chỉ nhắc mở link (không PIN, không nhập mã, không đăng nhập bằng tên) */
   function choose(done, why) {
-    const o = box(`<img class="mu-hi" src="${AVA}" alt=""><h3>Con đăng nhập để cô ghi nhận bài luyện tập nhé!</h3>
-      ${why ? `<p><b>${esc(why)}</b></p>` : '<p>Bài con học, sao con nhận sẽ lưu theo con, đổi máy cũng không mất.</p>'}
-      <button class="mu-btn pin" id="muPin" type="button">🔐 Con có mã PIN<small>Thẻ do CES cấp</small></button>
-      <button class="mu-btn" id="muTen" type="button">✏️ Con chưa có PIN<small>Nhập họ và tên của con</small></button>
-      ${hot}<button class="mu-link" id="muSkip" type="button">Học thử, chưa đăng nhập</button>`, 'chon');
-    o.querySelector('#muPin').onclick = () => byCode(done);
-    o.querySelector('#muTen').onclick = () => byName(done);
-    o.querySelector('#muSkip').onclick = () => { close(); try { toast('Con đang học thử: bài chưa lưu theo tên con.'); } catch (e) {} done(false); };
+    const o = box(`<img class="mu-hi" src="${AVA}" alt=""><h3>Con mở link riêng của con để học nhé!</h3>
+      ${why ? `<p>${why}</p>` : ''}<p>Mỗi bạn có <b>một link riêng</b> do CES gửi ba mẹ (hoặc quét mã QR trên thẻ). Mở link là vào học ngay, không cần mã hay PIN. Bài con học, sao con nhận lưu theo con, đổi máy cũng không mất.</p>
+      ${hot}<button class="mu-link" id="muSkip" type="button">Học thử Unit 1, chưa lưu bài</button>`, 'chon');
+    o.querySelector('#muSkip').onclick = () => { close(); try { toast('Con đang học thử: bài chưa lưu theo tên con.'); } catch (e) {} if (done) done(false); };
   }
 
-  /* đăng nhập bằng mã (+ PIN nếu con có) */
-  function byCode(done, why, back) {
-    const id0 = (getDn().cach === 'ma' && P.kidId) || '';
-    const o = box(`<h3>🔐 Nhập mã của con</h3>${why ? `<p>${why}</p>` : '<p>Mã in trên thẻ CES (ví dụ <b>ZTK2A7</b>). Sau đó web hỏi PIN 4 số.</p>'}
-      <input class="mu-in ma" id="muId" type="text" autocomplete="off" maxlength="12" placeholder="Mã của con" aria-label="Mã của con" value="${esc(id0)}">
-      <div class="mu-err" id="muErr"></div><button class="mu-btn pin" id="muOk" type="button">Đăng nhập</button>
-      ${hot}<button class="mu-btn o" id="muBack" type="button">${back ? esc(back[0]) : '← Quay lại'}</button>`, 'ma');
-    const inp = o.querySelector('#muId'), okB = o.querySelector('#muOk'); setTimeout(() => inp.focus(), 60);
-    const go = async () => {
-      const v = inp.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (v.length < 4) return err('Ba mẹ nhập mã in trên thẻ của con nhé.');
-      busy(okB, 1); err('Đang kiểm tra…'); close();   // để ô nhập PIN (nếu có) hiện rõ
-      const r = await verify(v);   // kiểm mã trước khi đổi tiến độ trên máy: gõ nhầm mã không làm mất bài
-      if (r.ok) { useKid(v, r.kid && r.kid.ten, 'ma'); try { toast(`Chào ${(r.kid && r.kid.ten) || 'con'}! Web đang lấy bài và sao của con…`); } catch (e) {} return done(true); }
-      byCode(done, why, back); err(r.err);
-    };
-    okB.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-    o.querySelector('#muBack').onclick = () => back ? back[1]() : choose(done);
-  }
-
-  /* đăng nhập bằng họ tên */
-  const ten = q => api(Object.assign({ action: 'ten' }, q)).then(r => (r && r.err === 'Lệnh không rõ')
-    ? { ok: false, err: 'Web đang được cô nâng cấp phần đăng nhập bằng tên. Con bấm "Học thử" trước, lát nữa thử lại nhé.' } : r);
-  function byName(done, msg, val) {
-    const o = box(`<h3>✏️ Họ và tên của con</h3><p>Nhập <b>cả họ và tên</b>, ví dụ <b>Nguyễn Minh An</b>. Lần sau ở máy khác, con nhập đúng tên này là lấy lại bài.</p>
-      <input class="mu-in" id="muName" type="text" autocomplete="off" maxlength="40" placeholder="Họ và tên" aria-label="Họ và tên của con" value="${esc(val || '')}">
-      <div class="mu-err" id="muErr">${esc(msg || '')}</div><button class="mu-btn" id="muOk" type="button">Tiếp tục</button>
-      <button class="mu-btn o" id="muBack" type="button">← Quay lại</button>`, 'ten');
-    const inp = o.querySelector('#muName'), okB = o.querySelector('#muOk'); setTimeout(() => inp.focus(), 60);
-    const go = async () => {
-      const v = inp.value.replace(/\s+/g, ' ').trim();
-      if (v.split(' ').length < 2 || v.length < 3) return err('Con nhập cả họ và tên nhé, ví dụ: Nguyễn Minh An.');
-      busy(okB, 1); err('Đang tìm tên của con…');
-      const r = await ten({ ten: v }); busy(okB, 0);
-      if (!r || !r.ok) return err((r && r.err) || 'Chưa nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.');
-      if (!r.tim.length) return confirmNew(done, v);
-      pick(done, v, r.tim, r.dung);
-    };
-    okB.onclick = go; inp.onkeydown = e => { if (e.key === 'Enter') go(); };
-    o.querySelector('#muBack').onclick = () => choose(done);
-  }
-  function pick(done, v, list, exact) {
-    const o = box(`<h3>Có phải con là…?</h3><p>Web đã có ${list.length > 1 ? 'các tên' : 'tên'} này trong lớp:</p>
-      ${list.map((k, i) => `<button class="mu-btn who" type="button" data-muk="${i}">👦👧 ${esc(k.ten)}${k.pin ? '<small>🔐 Bạn này có PIN</small>' : ''}</button>`).join('')}
-      <div class="mu-err" id="muErr"></div>
-      <button class="mu-btn o" id="muNo" type="button">Không phải con</button>`, 'chon-ten');
-    o.querySelectorAll('[data-muk]').forEach(b => b.onclick = async () => {
-      const k = list[+b.dataset.muk];
-      if (k.pin) {   // tên đã có PIN: phải nhập PIN mới vào được
-        close(); const r = await verify(k.id);
-        if (r.ok) { useKid(k.id, k.ten, 'ma'); try { toast(`Chào ${k.ten}! Web đang lấy bài của con…`); } catch (e) {} return done(true); }
-        pick(done, v, list, exact); return err(r.err);
-      }
-      useKid(k.id, k.ten, 'ten'); close(); try { toast(`Chào ${k.ten}! Web đang lấy bài của con…`); } catch (e) {} done(true);
-    });
-    o.querySelector('#muNo').onclick = () => exact
-      ? byName(done, 'Lớp đã có bạn trùng họ tên này. Con thêm tên ở nhà vào sau, ví dụ: Nguyễn Minh An Bin.', v + ' ')
-      : confirmNew(done, v, true);
-  }
-  function confirmNew(done, v, ep) {
-    const o = box(`<h3>Chào bạn mới! 🌱</h3><p>Web chưa có tên <b>${esc(v)}</b>. Con là bạn mới phải không?</p>
-      <div class="mu-err" id="muErr"></div><button class="mu-btn" id="muYes" type="button">Đúng rồi, lưu tên cho con</button>
-      <button class="mu-btn o" id="muRe" type="button">Gõ lại tên</button>`, 'moi');
-    const yes = o.querySelector('#muYes');
-    yes.onclick = async () => {
-      busy(yes, 1); err('Đang lưu tên…');
-      const r = await ten({ ten: v, tao: '1', ep: ep ? '1' : '' }); busy(yes, 0);
-      if (!r || !r.ok) return err((r && r.err) || 'Chưa nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.');
-      if (!r.id) return pick(done, v, r.tim || [], r.dung);   // vừa có bạn khác lưu cùng tên
-      useKid(r.id, r.ten, 'ten'); close(); try { toast(`Đã lưu tên ${r.ten}. Học vui nhé!`); } catch (e) {} done(true);
-    };
-    o.querySelector('#muRe').onclick = () => byName(done, '', v);
-  }
-
-  /* thông báo khi mở ngày/reader từ unit thứ hai mà chưa có mã + PIN */
+  /* thông báo khi mở ngày/reader từ unit thứ hai mà chưa vào bằng link riêng */
   function gate(then, why) {
     try { sfx.no(); } catch (e) {}
-    const byTen = signedIn() && getDn().cach === 'ten';
-    byCode(() => then(), `<b>Unit 1</b> mở cho mọi bạn. Từ <b>${esc(why || 'unit này')}</b> trở đi, con cần <b>mã của con</b> và <b>PIN</b> do CES cấp${byTen ? ' (đăng nhập bằng tên chỉ học được Unit 1)' : ''}.`,
-      ['Về Unit 1', () => { close(); location.hash = '#/ban-do/' + (first.key || ''); }]);
-    const h = $('h3'); if (h) h.textContent = '🔐 Ba mẹ đăng nhập để con học tiếp nhé';
+    choose(null, `<b>Unit 1</b> mở cho mọi bạn. Từ <b>${esc(why || 'unit này')}</b> trở đi, con cần mở <b>link riêng</b> của con.`);
+    const sk = $('#muSkip'); if (sk) { sk.textContent = 'Về Unit 1'; sk.onclick = () => { close(); location.hash = '#/ban-do/' + (first.key || ''); }; }
   }
   /* đã có mã CES trên máy nhưng chưa xác nhận (vd. ba mẹ nhập mã ở nút ❓) → hỏi máy chủ trước */
   async function need(then, why) {
     if (loggedIn()) return then();
     const id = P.kidId || '', d = getDn();
-    if (id && !(d.id === id && d.cach === 'ten')) {
+    if (id) {
       const r = await verify(id); if (r.ok) { setDn({ id, cach: 'ma', ten: (r.kid && r.kid.ten) || P.name || '' }); return then(); }
       if (r.net) { try { toast('Chưa nối được máy chủ 📶 Kiểm tra mạng rồi mở lại ngày này nhé.'); } catch (e) {} location.hash = '#/ban-do'; return; }
     }
@@ -217,10 +120,12 @@
   window.addEventListener('hashchange', () => { if (ov && ov.dataset.h !== location.hash && ov.dataset.kind === 'ma') close(); });
 
   /* ---------- vào web: chờ con chạm "bắt đầu" rồi hiện cửa sổ đăng nhập ---------- */
-  function start() {
+  async function start() {
     if (!on()) return;
+    if (typeof LINK_READY !== 'undefined') await LINK_READY;   // link riêng kiểm xong rồi mới quyết định
     if (ov) return;   // đang có thông báo khác (vd. mở thẳng một ngày bị khoá)
-    welcome();
+    if (loggedIn()) { try { toast('Chào ' + (P.name || getDn().ten || 'con') + '! Học vui nhé!'); } catch (e) {} return; }
+    choose();
   }
   (function waitSplash(t) {
     if (!document.querySelector('.splash')) return setTimeout(start, 250);

@@ -20,13 +20,18 @@ const WEB_KHOA = { ls: '../../little-seed/', sd: '../../seedling/' };
 function linkOf(id) { return id ? (sget(KEY + '-k@' + id, '') || '') : ''; }
 function sangKhoa(lop) { if (!WEB_KHOA[lop] || lop === LOP) return; const k = LINK_K || linkOf(P.kidId); location.replace(WEB_KHOA[lop] + (k ? '?k=' + k : '?con=' + (P.kidId || '')) + location.hash); }
 function lamMoi(id, ph) { const ten = P.name; P = clEmpty(); P.kidId = id; P._ph = ph; if (ten) P.name = ten; P.co = { awards: [], seen: {} }; CL.dirty = false; clStore(); }
-async function linkInit() {
+/* bản 11 (30/11/2026): link riêng là CÁCH DUY NHẤT để con vào học (bỏ PIN, bỏ đăng nhập bằng tên/mã).
+   LINK_READY: các cửa sổ đăng nhập chờ link kiểm xong rồi mới quyết định có hiện hay không. */
+let _linkFin; const LINK_READY = new Promise(r => { _linkFin = r; });
+async function linkInit() { try { await linkInit_(); } catch (e) {} finally { _linkFin(); } }
+async function linkInit_() {
   if (!LINK_K || !API_ON) return;
   const r = await apiRaw({ action: 'con_link', k: LINK_K });
   if (!r || !r.ok) { if (r && !r.net) try { toast(r.err || 'Link chưa đúng'); } catch (e) {} return; }
   sset(KEY + '-k@' + r.id, LINK_K); const m = sget(KEY + '-k2id', {}) || {}; m[LINK_K] = r.id; sset(KEY + '-k2id', m);
   if (r.lop !== LOP) return sangKhoa(r.lop);
   if (P.kidId !== r.id) clSwitch(r.id);
+  sset(KEY + '-dang-nhap', { id: r.id, cach: 'ma', ten: r.ten || P.name || '' });   // vào bằng link riêng = đã đăng nhập đủ quyền, không hỏi PIN
   if (!P.name && r.ten) { P.name = r.ten; clStore(); }
   CL.pulled = ''; CL.tryAt = 0; await clPull(); try { route(); } catch (e) {}
 }
