@@ -114,7 +114,7 @@ function viewOnPlay() {
         const how = await micTurn(body.querySelector('#mic'), my); if (how === 'gone' || my !== RUN) return;
         const a = body.querySelector('#onAns'); a.className = 'sx-onshow'; a.innerHTML = `${esc(it.en)} · <span class="zh">${esc(it.zh)}</span> <small>${esc(it.py)}</small>`;
         await hd('ans'); await model(); if (my !== RUN) return; S[it.k].due = S[it.k].due <= today() ? addDays(1) : S[it.k].due; save();
-        const el = document.getElementById('lsStars'); el.textContent = +el.textContent + 1; await hd('speak'); await wait(400); if (my === RUN) { qi++; ask(); } })();
+        if (how === 'rec') { const el = document.getElementById('lsStars'); el.textContent = +el.textContent + 1; } await afterSpeak(how); await wait(400); if (my === RUN) { qi++; ask(); } })();   // (07/12) chỉ khen, cộng sao khi micro thật sự nghe thấy con
     } else { const toZh = q.ty === 'en2zh', O = opts(sents, it, Math.min(3, sents.length)), u = toZh ? en(it.en, it.a_en) : zh(it.zh, it.a_zh);
       body.innerHTML = `<div class="ls-ask"><span class="ls-lab">${lab} · nghe ${toZh ? 'tiếng Anh, chọn câu tiếng Trung' : 'tiếng Trung, chọn câu tiếng Anh'}</span>
         <div class="sx-q">${it.e ? `<span class="sx-oe">${it.e}</span>` : ''}${toZh ? `<b>${esc(it.en)}</b>` : `<b class="zh">${esc(it.zh)}</b>`}</div>

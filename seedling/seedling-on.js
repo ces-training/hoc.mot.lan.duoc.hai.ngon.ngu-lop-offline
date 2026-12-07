@@ -131,7 +131,7 @@ function viewOnPlay() {
         await hd('ans'); await model(); if (my !== RUN) return;
         /* con tự nói được (hoặc máy không có micro) thì lên bậc; im lặng thì hẹn lại ngày web sau, không lên bậc */
         if (how === 'rec' || how === 'count') lvl(it, true, q.again); else { S[it.k].due = addDays(1); save(); }
-        const el = document.getElementById('lsStars'); el.textContent = +el.textContent + 1; await hd('speak'); await wait(400); if (my === RUN) { qi++; ask(); } })();
+        if (how === 'rec') { const el = document.getElementById('lsStars'); el.textContent = +el.textContent + 1; } await afterSpeak(how); await wait(400); if (my === RUN) { qi++; ask(); } })();   // (07/12) chỉ khen, cộng sao khi micro thật sự nghe thấy con
     } else { const toZh = q.ty === 'en2zh', O = opts(sents, it, Math.min(3, sents.length)), u = toZh ? en(it.en, it.a_en) : zh(it.zh, it.a_zh);
       body.innerHTML = `<div class="ls-ask"><span class="ls-lab">${lab} · nghe ${toZh ? 'tiếng Anh, chọn câu tiếng Trung' : 'tiếng Trung, chọn câu tiếng Anh'}</span>
         <div class="sx-q">${it.e ? `<span class="sx-oe">${it.e}</span>` : ''}${toZh ? `<b>${esc(it.en)}</b>` : `<b class="zh">${esc(it.zh)}</b>`}</div>

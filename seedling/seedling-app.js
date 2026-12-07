@@ -76,8 +76,16 @@ function recTake(o) { o = o || {};
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => { const blob = chunks.length ? new Blob(chunks, { type: rec.mimeType || 'audio/webm' }) : null; res(blob ? { url: URL.createObjectURL(blob), spoke } : null); };
     const hard = setTimeout(() => stop(false), o.maxMs || 5000);
-    const tick = () => { if (done) return; if (an) { an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); const lv = Math.min(1, m / 60); o.onLevel && o.onLevel(lv);
-        const now = Date.now(); if (lv > .18) { spoke = true; quiet = 0; } else if (spoke) { quiet = quiet || now; if (now - quiet > 1100 && now - t0 > 1200) return stop(false); } } raf = requestAnimationFrame(tick); };
+    /* (07/12) chỉ tính "con đã nói" khi có tiếng thật: 0,3 giây đầu đo tiếng ồn nền của phòng, sau đó tiếng phải to hơn nền
+       (gấp 2,5 lần, tối thiểu 0,02, tối đa 0,06) và cộng dồn đủ khoảng 0,45 giây. Tiếng gõ, tiếng động ngắn, tiếng ồn đều đều không tính. */
+    let floor = 0, nf = 0, voiced = 0, last = t0; const NEED = o.needMs || 450;
+    const tick = () => { if (done) return; if (an) { an.getByteTimeDomainData(buf); let m = 0, s2 = 0; for (const v of buf) { const d = v - 128; if (Math.abs(d) > m) m = Math.abs(d); s2 += d * d; }
+        const lv = Math.min(1, m / 60), rms = Math.sqrt(s2 / buf.length) / 128; o.onLevel && o.onLevel(lv);
+        const now = Date.now(), dt = Math.min(100, now - last); last = now;
+        if (now - t0 < 300) { floor += rms; nf++; }
+        else { const th = Math.max(.02, Math.min(.06, floor / Math.max(1, nf) * 2.5));
+          if (rms > th) { voiced += dt; quiet = 0; if (voiced >= NEED) spoke = true; }
+          else if (spoke) { quiet = quiet || now; if (now - quiet > 1100 && now - t0 > 1200) return stop(false); } } } raf = requestAnimationFrame(tick); };
     try { rec.start(); } catch (e) { return res(null); } tick(); });
 }
 const SVG = {
@@ -102,7 +110,8 @@ async function micTurn(mic, my) {
   return 'quiet';
 }
 /* lời sau lượt nói: chỉ khen khi thật sự nghe thấy con nói */
-function afterSpeak(how) { return hd(how === 'rec' ? 'speak' : how === 'quiet' ? 'quiet2' : 'next'); }
+/* (07/12) web chỉ biết con có lên tiếng, không biết con nói đúng hay rõ, nên khen "Cô nghe thấy con nói rồi!" thay cho "Con nói to và rõ quá!" */
+function afterSpeak(how) { return hd(how === 'rec' ? 'speak2' : how === 'quiet' ? 'quiet2' : 'next'); }
 
 /* ---------- tiến độ (lưu trên máy này) ---------- */
 let P = sget('sdl-progress', { days: {}, stars: 0, hop: {} });
