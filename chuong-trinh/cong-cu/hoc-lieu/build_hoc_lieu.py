@@ -24,6 +24,8 @@ FONT = next(f for f in ('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', '
 HAN = re.compile(r'[一-鿿]')
 import sys as _sy, os as _os; _sy.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..'))
 from pinyin_chuan import py as _PYC   # (12/11) pinyin chuẩn theo từ điển CC-CEDICT + luật chữ đa âm
+_sy.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import sua_0912 as SUA   # (09/12) sửa theo góp ý giáo viên: tên unit Trung, tranh thẻ, chữ Trung
 def PY(z):
     return _PYC(z, noi=True)
     out = []
@@ -36,12 +38,11 @@ def PY(z):
 
 LEVELS = {
     'LS': dict(web='little-seed', data='little-seed/little-seed-data.js', out='little-seed/day', mang='chuong-trinh/cong-cu/khung/grid/mang/ls48_mang.py',
-               title='Little Seed · Hạt giống nhỏ', units={'1': [1], '2': [2], '3': [3]}),
+               title='Little Seed · Hạt giống nhỏ', units={str(i): [i] for i in range(1, 13)}),
     'SD': dict(web='seedling', data='seedling/seedling-data.js', out='seedling/day/hoc-lieu', mang='chuong-trinh/cong-cu/khung/grid/mang/sd48_mang.py',
-               title='Seedling · Hạt mầm vươn cao', units={'1': [1, 4], '2': [2], '3': [3]}),
+               title='Seedling · Hạt mầm vươn cao', units={'1': [1, 4], **{str(i): [i] for i in (2, 3, 5, 6, 7, 8, 9, 10, 11, 12)}}),
 }
-UNIT_NAME = {'LS': {'1': ('Unit 1 · Greeting', '问好'), '2': ('Unit 2 · Name and age', '名字和年龄'), '3': ('Unit 3 · Family', '家人')},
-             'SD': {'1': ('Unit 1 + Body · Greeting and Body', '问好 + 身体'), '2': ('Unit 2 · Name and age', '名字和年龄'), '3': ('Unit 3 · Family', '家人')}}
+UNIT_NAME = SUA.UNIT_NAME   # (09/12) đủ 12 unit, có tiếng Trung; Seedling U1 ghi rõ "Unit 1 + Unit 4"
 PHOTO = {'LS': {'1': ("This is me!", '这是我！'), '2': ("Happy birthday!", '生日快乐！'), '3': ("This is my family.", '这是我的家人。')},
          'SD': {'1': ("This is me!", '这是我！'), '2': ("I'm ___ years old.", '我___岁。'), '3': ("This is my family.", '这是我的家人。')}}
 CRAFT = {
@@ -114,7 +115,9 @@ for L, C in LEVELS.items():
         return None
     HZD = {}
     def card(c):
-        img = R(c.get('img', ''))
+        img = SUA.IMG_FIX[L].get(c['en']) or R(c.get('img', ''))
+        c = dict(c, zh=SUA.CARD_ZH[L].get(c['en'], c.get('zh', '')))
+        if c['en'] in SUA.CARD_ZH[L]: c['py'] = PY(c['zh'])
         if not img or not os.path.exists(img):
             slug = re.sub(r'[^a-z0-9]+', '_', c['en'].lower()).strip('_')[:30]
             img = f"{web}/{'tai-nguyen-ls' if L == 'LS' else 'tai-nguyen'}/the/{slug}.webp"
@@ -194,7 +197,7 @@ for L, C in LEVELS.items():
             url = PAGES + web + f'/#/reader/{u}/1'
             readers.append({'u': u, 't': rd['t'], 'zh': rd['zh'], 'url': url, 'qr': qr_svg(url),
                             'pages': [{'img': R(x['img']), 'en': x['en'], 'zh': x.get('zh', ''), 'py': PY(x.get('zh', '')), 'part': x.get('part')} for x in rd['pages']]})
-        cr = dict(CRAFT[L][uk])
+        cr = dict(CRAFT[L].get(uk) or dict(kind='none', name='(chưa làm)', mat='', steps=[]))
         if cr['kind'] == 'necklace': cr['kids'] = [{'img': c['img'], 'line': c['line'], 'name': c['name']} for c in
                                                      [{'img': R(SD['who'][k][1]), 'line': LA(R(SD['who'][k][1])), 'name': SD['who'][k][0]} for k in ('bong', 'leo', 'anna', 'xiaomei')]]
         if cr['kind'] == 'cake': cr['cake'] = LA('seedling/tai-nguyen/tranh/cake.webp')
@@ -203,12 +206,16 @@ for L, C in LEVELS.items():
             cr['slots'] = [{'en': e, 'zh': z, 'line': LA(f'seedling/tai-nguyen/nhan-vat/{k}_a.webp')} for k, e, z in fam]
         if cr['kind'] == 'puppet': cr['face'] = LA('seedling/tai-nguyen/nhan-vat/kids_bong_a.webp')
         if cr['kind'] == 'crown': cr['nums'] = [{'n': n, 'en': e, 'zh': z} for n, e, z in [(4, 'four', '四'), (5, 'five', '五'), (6, 'six', '六'), (7, 'seven', '七'), (8, 'eight', '八'), (9, 'nine', '九')]]
-        un = UNIT_NAME[L][uk]
+        UQ = {str(q['u']): q['n'] for q in SD.get('units_q', [])}
+        un = UNIT_NAME[L].get(uk) or (UQ.get(uk, 'Unit ' + uk), '')
         units.append({'key': uk, 'name': un[0], 'name_zh': un[1], 'days': days, 'words': words, 'pics': [w['img'] for w in uniq(words)], 'chars': chars, 'bb': bbs, 've': ves, 'parts': parts,
-                      'strips': strips[:12], 'check': check, 'readers': readers, 'craft': cr, 'photo': PHOTO[L][uk]})
+                      'strips': strips[:12], 'check': check, 'readers': readers, 'craft': cr, 'photo': PHOTO[L].get(uk, ('', ''))})
     UK = {u['key']: u for u in units}
-    for k in range(1, 12):
-        Lp = SD['lop'][str(k)]; ds = Lp['days']; uk = unit_of(ds[0]); U = UK[uk]
+    for k in range(1, len(SD['lop']) + 1):
+        Lp = SD['lop'][str(k)]; ds = Lp['days']; uk = unit_of(ds[0])
+        if uk is None:   # buổi Ôn / thi: không có unit riêng
+            sessions.append({'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': 'Ôn', 'words': [], 'wb': None}); continue
+        U = UK[uk]
         sw, seen = [], set()
         for n in ds:
             for s in D[str(n)]['steps']:
@@ -261,9 +268,36 @@ for L, C in LEVELS.items():
             zm = [w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4][:3]
             S['wb'] = {'en': {'words': ewords, 'tick': tick}, 'zh': {'chars': zc[:2], 'match': [{'img': w['img'], 'zh': w['zh'], 'py': w['py']} for w in zm], 'order': [(i + 1) % len(zm) for i in range(len(zm))] if len(zm) > 1 else [0]}}
         sessions.append(S)
-    data = {'level': L, 'title': C['title'], 'web': web, 'units': units, 'sessions': sessions, 'hz': HZD,
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import wb2 as _wb2, copy as _cp   # (13/11) sách bài tập bản 2: Unit 1, 3
+    # (09/12) sách bài tập chỉ dùng tranh đúng nghĩa: bỏ tranh chữ, tranh dùng chung giữa 2 từ khác nghĩa, từ NO_PIC
+    OKPIC = SUA.loc_tranh(L, [w for u in units for w in u['words']] + [w for x in sessions for w in x['words']])
+    def wbw(ws): return [dict(w, img=OKPIC.get(w['en'], ''), line=(w['line'] if OKPIC.get(w['en']) == w['img'] else LA(OKPIC[w['en']]) if w['en'] in OKPIC else '')) for w in ws]
+    units_wb = [dict(u, words=wbw(u['words'])) for u in units]
+    sess_wb = [dict(x, words=wbw(x['words'])) for x in sessions]
+    for u, uw in zip(units, units_wb):
+        seen_i = set(); u['wbwords'] = []
+        for w in uw['words']:
+            if w['img'] and w['img'] not in seen_i and w['en'] not in SUA.DIVIDER_SKIP: seen_i.add(w['img']); u['wbwords'].append({'en': w['en'], 'zh': w['zh'], 'img': w['img']})
+    W2 = _wb2.build(L, units_wb, sess_wb, LA, PY, hz_data, SD['lop'])
+    for x, xw in zip(sessions, sess_wb):
+        if 'wb2' in xw: x['wb2'] = xw['wb2']
+    HZD.update({c: v for c, v in W2['hz'].items()})
+    data = {'level': L, 'title': C['title'], 'web': web, 'units': units, 'sessions': sessions, 'hz': HZD, 'wb2': {'pages': W2['unit_pages'], 'check': W2['check']},
             'root': '../../' if L == 'LS' else '../../../'}
-    open(f'{out}/hoc-lieu-data.js', 'w').write('window.HL=' + json.dumps(data, ensure_ascii=False) + ';\n')
+    # (09/12) trang vè trong sách: lấy lời vè từ chuong-trinh/ve48 (không dựng lại audio), sửa chữ Trung theo góp ý giáo viên
+    _v = open(f"chuong-trinh/ve48/ve48-{L.lower()}.js", encoding='utf8').read(); _v = json.loads(_v[_v.find('{'):_v.rfind('}') + 1])
+    VE = {}
+    for k, b in _v['bai'].items():
+        m = re.match(r'(ls|sd)(\d\d)([ab])$', k)
+        if not m: continue
+        uk = str(int(m.group(2))); uk = '1' if (L == 'SD' and uk == '4') else uk
+        VE.setdefault(uk, []).append(dict(id=f've-{L.lower()}-{m.group(2)}{m.group(3)}', ab=m.group(3).upper(), ten=b['ten'], ten_zh=b['ten_zh'],
+                                          en=[' '.join(d['w_en']) for d in b['dong']], zh=[''.join(d['w_zh']) for d in b['dong']], py=[d['py'] for d in b['dong']]))
+    data['ve'] = VE
+    nfix = SUA.ap_dung(data, PY)
+    print(L, 'sửa chữ Trung theo góp ý:', nfix, 'chỗ')
+    open(f'{out}/hoc-lieu-data.js', 'w').write('window.HL=' + json.dumps(data, ensure_ascii=False) + ';\nHL.ve=HL.ve||{};\n')
     here = os.path.dirname(os.path.abspath(__file__))
     for fn in ('hoc-lieu.js', 'hoc-lieu.css'): open(f'{out}/{fn}', 'w').write(open(os.path.join(here, fn)).read())
     VER = hashlib.md5(b''.join(open(f'{out}/{fn}', 'rb').read() for fn in ('hoc-lieu-data.js', 'hoc-lieu.js', 'hoc-lieu.css'))).hexdigest()[:8]
