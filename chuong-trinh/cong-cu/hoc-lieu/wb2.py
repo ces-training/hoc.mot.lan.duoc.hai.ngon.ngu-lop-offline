@@ -103,6 +103,24 @@ def build(L, units, sessions, LA, PY, hz_load, LOP=None):
             if len(pool) < 6: continue
             def sp(x): return {'img': x['img'], 'line': ''}
             yes = [(sp(pool[0]), pool[0]['en'], 1), (sp(pool[2]), pool[1]['en'], 0), (sp(pool[3]), pool[3]['en'], 1)]
+            # (09/12) như Read and tick: tranh = thẻ của đúng từ khoá trong câu; câu "no" dùng thẻ vật khác hẳn
+            cards = []
+            for w in u['words']:
+                if w['img'] and '/the/' not in w['img'] and w['img'] not in [c['img'] for c in cards] and re.fullmatch(r"[A-Za-z' ]{3,14}", w['en']): cards.append(w)
+            def toks(e): return [t.lower() for t in re.findall(r"[A-Za-z']+", e)]
+            def has(w, e): return all(t in toks(e) or t + 's' in toks(e) for t in toks(w['en']) if t not in ('a', 'an', 'the'))
+            yy, usedS = [], set()
+            for w in cards:
+                x = next((x for x in sc2 if x['en'] not in usedS and has(w, x['en']) and 3 <= len(x['en'].split()) <= 8), None)
+                if x: yy.append((w, x)); usedS.add(x['en'])
+                if len(yy) == 3: break
+            if len(yy) == 3:
+                yes = []
+                for i, (w, x) in enumerate(yy):
+                    if i != 1: yes.append(({'img': w['img'], 'line': w['line']}, x['en'], 1)); continue
+                    from sua_0912 import GENERIC
+                    o = next((v for v in cards if not has(v, x['en']) and v['en'] not in GENERIC | {'person', 'person / people', 'food'} and v['img'] not in [a['img'] for a, _ in yy]), None)
+                    yes.append(({'img': o['img'], 'line': o['line']}, x['en'], 0) if o else ({'img': w['img'], 'line': w['line']}, x['en'], 1))
             wl_ = [w for w in u['words'] if w['img'] and '/the/' not in w['img'] and re.fullmatch(r'[a-z]{4,9}', w['en'])]
             seenw, un = set(), []
             for w in wl_:

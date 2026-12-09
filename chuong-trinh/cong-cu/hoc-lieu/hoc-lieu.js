@@ -352,14 +352,13 @@ function key2(u) {
 /* ---------------- cả cuốn sách bài tập ---------------- */
 const CH = n => 'seedling/tai-nguyen/nhan-vat/' + n + '_a.webp';
 function cover() {
-  const bg = LS ? 'seedling/tai-nguyen/trang/ls_park.webp' : 'seedling/tai-nguyen/trang/ls_school.webp';
+  const bg = LS ? 'seedling/tai-nguyen/trang/bia_wb_ls.webp' : 'seedling/tai-nguyen/trang/bia_wb_sd.webp';   // (09/12) nền ghép sẵn, không lớp gradient trong suốt
   const sky = LS ? '#BFE6F7' : '#A9DDF5';
   const col = LS ? '#2E8B80' : '#C8372D', col2 = LS ? '#1F6E65' : '#9E2A22';
   const kids = LS ? [['huou_huou1', 112], ['kids_bong', 118], ['kids_xiaomei', 108]] : [['kids_leo', 112], ['kids_bong', 120], ['huou_huou2', 112], ['kids_anna', 112], ['kids_xiaomei', 106]];
   const star = (x, y, r, c = '#F2C14E') => `<svg viewBox="0 0 24 24" style="position:absolute;left:${x}mm;top:${y}mm;width:${r}mm;height:${r}mm;transform:rotate(${(x * 7) % 30 - 15}deg)"><path d="M12 1.5l3 7 7.5.6-5.7 4.9 1.8 7.4L12 17.4 5.4 21.4l1.8-7.4L1.5 9.1 9 8.5z" fill="${c}" stroke="#fff" stroke-width="1.2"/></svg>`;
   pg(`<div style="position:absolute;inset:0;background:${sky}"></div>
-  <img src="${esc(src(bg))}" style="position:absolute;left:0;right:0;bottom:0;width:210mm;height:210mm;object-fit:cover;object-position:50% 100%">
-  <div style="position:absolute;left:0;right:0;bottom:178mm;height:34mm;background:linear-gradient(${sky} 20%, rgba(255,255,255,0))"></div>
+  <img src="${esc(src(bg))}" style="position:absolute;inset:0;width:210mm;height:297mm;object-fit:cover">
   ${star(14, 14, 9)}${star(186, 10, 11)}${star(176, 52, 7, '#fff')}${star(24, 60, 6, '#fff')}${star(196, 98, 8)}${star(8, 104, 7)}
   <div style="position:absolute;left:14mm;right:14mm;top:15mm;text-align:center">
     <div style="display:inline-block;background:${col};color:#fff;border-radius:999px;padding:1.6mm 7mm;font-size:12.5pt;font-weight:800;letter-spacing:1.4mm;border:.8mm solid #fff;box-shadow:0 1mm 0 ${col2}">ANH · TRUNG · KIDS</div>
@@ -367,7 +366,7 @@ function cover() {
       <div style="font-size:50pt;font-weight:800;line-height:1;color:${col}">${LS ? 'Little Seed' : 'Seedling'}</div>
       <div style="display:inline-block;margin-top:3mm;background:#F2C14E;color:#2F463C;border-radius:4mm;padding:1mm 9mm;font-size:30pt;font-weight:800;line-height:1.15">Workbook</div>
       <div class="zh" style="font-size:21pt;font-weight:800;margin-top:3mm;color:#2F463C">${LS ? '小种子' : '小树苗'} · 练习册</div></div></div>
-  <div style="position:absolute;left:0;right:0;bottom:30mm;display:flex;justify-content:center;align-items:flex-end;gap:${LS ? 12 : 0}mm">${kids.map(([k, h]) => img(CH(k), `height:${h * (LS ? 1.1 : .86)}mm;filter:drop-shadow(0 1.2mm 1.2mm rgba(0,0,0,.25));margin:0 ${LS ? 0 : -3}mm`)).join('')}</div>
+  <div style="position:absolute;left:0;right:0;bottom:30mm;display:flex;justify-content:center;align-items:flex-end;gap:${LS ? 12 : 0}mm">${kids.map(([k, h]) => img(CH(k), `height:${h * (LS ? 1.1 : .86)}mm;margin:0 ${LS ? 0 : -3}mm`)).join('')}</div>
   <div style="position:absolute;left:22mm;right:22mm;bottom:12mm;background:#fff;border:1.2mm solid ${col};border-radius:6mm;padding:3mm 6mm;display:flex;align-items:center;gap:4mm;box-shadow:0 1.4mm 0 ${col2}">
     <div style="font-size:15pt;font-weight:800;color:${col};white-space:nowrap">My name · <span class="zh">我的名字</span></div>
     <div style="flex:1;border-bottom:.7mm solid #444;height:9mm"></div></div>

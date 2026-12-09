@@ -37,3 +37,13 @@ W = a.width + b.width + 40; im = Image.new('RGBA', (W, h + 40), (255, 255, 255, 
 im.alpha_composite(a, (10, 30)); im.alpha_composite(b, (a.width + 30, 30 + h - b.height))
 im.convert('RGB').save(T + 'tranh/two_dogs.webp', quality=90)
 print('xong: one…six, two_dogs')
+
+# Nền bìa sách bài tập (09/12): ghép sẵn trời + cảnh thành MỘT ảnh A4 (không dùng lớp CSS gradient trong suốt –
+# trình xem PDF trên máy Mac vẽ lớp đó thành dải hồng). Trời lấy đúng màu hàng trên cùng của cảnh nên không có vết nối.
+for src, out in (('ls_park', 'bia_wb_ls'), ('ls_school', 'bia_wb_sd')):
+    sc = Image.open(T + f'trang/{src}.webp').convert('RGB')
+    W, H = 1260, 1782; sc = sc.resize((W, W))
+    top = sc.crop((0, 0, W, 6)).resize((1, 1)).getpixel((0, 0))
+    im = Image.new('RGB', (W, H), top); im.paste(sc, (0, H - W))
+    im.save(T + f'trang/{out}.webp', quality=88)
+print('xong: nền bìa workbook')
