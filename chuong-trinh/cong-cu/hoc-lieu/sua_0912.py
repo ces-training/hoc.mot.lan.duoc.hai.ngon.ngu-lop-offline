@@ -24,9 +24,7 @@ T = 'seedling/tai-nguyen/'
 IMG_FIX = {
     'LS': {'dog': T + 'nhan-vat/pets_cun_dung_a.webp', 'cat': T + 'nhan-vat/pets_meo_dung_a.webp',
            'dogs': T + 'tranh/two_dogs.webp', 'two dogs': T + 'tranh/two_dogs.webp',
-           'mouse': T + 'tranh-moi/mouse.webp', 'little brother': T + 'little-seed/img/v3_n17_tu_little_brother_l1.webp',
-           'little sister': T + 'little-seed/img/v3_n16_tu_little_sister_l1.webp',
-           'he': T + 'little-seed/img/v3_n18_tu_he_l1.webp', 'she': T + 'little-seed/img/v3_n18_tu_she_l1.webp',
+           'mouse': T + 'tranh-moi/mouse.webp', 'little brother': T + 'nhan-vat/fam_anna_tom_a.webp',   # nhân vật tách nền, không dùng tranh khung ảnh (chị góp ý 09/12)
            'tree': T + 'tranh/forest.webp', 'mouth': T + 'tranh/open_your_mouth.webp',
            **{w: T + f'tranh/{w}.webp' for w in ('one', 'two', 'three', 'four', 'five', 'six')}},
     'SD': {'one man': T + 'tranh/one_man.webp', 'two men': T + 'tranh/two_men.webp', 'Ten people.': T + 'tranh/ten_people.webp',
@@ -39,7 +37,7 @@ IMG_FIX = {
 DIVIDER_SKIP = {'he', 'she', 'new', 'bag', 'I', 'you'}
 # Từ chỉ nhóm (animal, colour…) không làm đáp án bài khoanh tranh: tranh nhiễu nào cũng có thể "đúng"
 GENERIC = {'animal', 'colour', 'weather', 'food', 'family', 'body', 'number', 'clothes', 'toy', 'people', 'fruit'}
-NO_PIC = {'LS': {'game', 'how old', 'today', 'park', 'go home', 'Here it is!', 'fire', 'sun', 'desk', 'on', 'notebook', 'pencil',
+NO_PIC = {'LS': {'he', 'she', 'game', 'how old', 'today', 'park', 'go home', 'Here it is!', 'fire', 'sun', 'desk', 'on', 'notebook', 'pencil',
                  'see you', 'tomorrow', 'How do you feel?', 'Happy birthday!'},
           'SD': {'Hello, Grandpa!'}}
 
@@ -59,6 +57,9 @@ def loc_tranh(L, words):
         stem = os.path.basename(img).rsplit('.', 1)[0].lower()
         ens = list(dict.fromkeys(ens))
         if len(ens) == 1: ok[ens[0]] = img; continue
+        if set(ens) <= {'young', 'little sister'}:   # cùng tranh em gái nhỏ: "young" (小) dùng chung được
+            for e in ens: ok[e] = img
+            continue
         cs = [core(e) for e in ens]
         same = all(any(c == d or re.search(r'\b' + re.escape(c) + r'\b', d) or re.search(r'\b' + re.escape(d) + r'\b', c) for d in cs) for c in cs)
         if same:
