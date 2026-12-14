@@ -78,15 +78,7 @@ for L, (lv, C) in LV.items():
         if not img: return ''
         return os.path.normpath(os.path.join(web, img)).replace('\\', '/')
     def has_pic(p): return p and '/the/' not in p and os.path.exists(p)
-    def LA(p):   # tranh tô màu; tranh MỚI sinh: xoá viền đen do lọc cạnh ở mép ảnh (4 px)
-        if not has_pic(p): return ''
-        fn = f"{out}/to-mau/{hashlib.sha1(p.encode()).hexdigest()[:10]}.png"; new = not os.path.exists(fn)
-        r = lineart(p, out, '')
-        if new:
-            im = Image.open(fn).convert('L'); w, h = im.size; d = ImageDraw.Draw(im)
-            for box in ((0, 0, w, 3), (0, h - 4, w, h), (0, 0, 3, h), (w - 4, 0, w, h)): d.rectangle(box, fill=255)
-            im.convert('1').save(fn, optimize=True)
-        return r
+    def LA(p): return lineart(p, out, '') if has_pic(p) else ''
     def card(c):
         img = R(c.get('img', ''))
         moi = 'buoi/tranh-on/the/' + re.sub(r'\s+', '-', c['en'].lower().strip()) + '/p1.webp'   # thẻ đã vẽ tranh cho web dạy (thay thẻ chữ)

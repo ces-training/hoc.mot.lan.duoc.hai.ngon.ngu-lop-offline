@@ -70,14 +70,20 @@ CRAFT = {
                      slots=[('mother', '妈妈'), ('father', '爸爸'), ('older brother', '哥哥'), ('younger sister', '妹妹'), ('uncle', '叔叔'), ('aunt', '阿姨')])},
 }
 
-def lineart(src, outdir, rel_out):
+def lineart(src, outdir, rel_out, force=False):
+    """Tranh tô màu từ tranh màu (15/12, chị góp ý tranh cũ tô đặc tóc, nét rối): chỉ lấy NÉT VẼ (điểm tối hơn hẳn vùng quanh,
+    lọc "mũ đen") + viền ngoài của vùng rất tối, nên tóc đen thành đường viền để con tô; phóng to trước khi tách cho nét mịn khi in."""
     h = hashlib.sha1(src.encode()).hexdigest()[:10]; fn = f'{outdir}/to-mau/{h}.png'
-    if not os.path.exists(fn):
+    if force or not os.path.exists(fn):
         im = Image.open(src).convert('RGBA'); base = Image.new('RGBA', im.size, (255, 255, 255, 255)); base.alpha_composite(im)
-        if max(base.size) > 900: base.thumbnail((900, 900))
-        g = base.convert('L').filter(ImageFilter.GaussianBlur(1.1)); a = np.asarray(g).astype(float)
-        e = np.asarray(g.filter(ImageFilter.FIND_EDGES)).astype(float)
-        o = np.where((a < 75) | (e > 26), 0, 255).astype('uint8')
+        im = base.convert('RGB'); s = max(1, min(3, 1400 // max(im.size)))
+        im = im.resize((im.width * s, im.height * s), Image.LANCZOS); L = im.convert('L')
+        bg = L.filter(ImageFilter.MaxFilter(2 * ((3 * s) // 2) * 2 + 1)).filter(ImageFilter.GaussianBlur(2 * s))
+        a = np.asarray(L.filter(ImageFilter.GaussianBlur(0.6 * s))).astype(float); b = np.asarray(bg).astype(float)
+        line = (b - a) > 55
+        dark = Image.fromarray(((a < 70) * 255).astype('uint8')).filter(ImageFilter.MedianFilter(5))
+        edge = np.asarray(dark.filter(ImageFilter.FIND_EDGES)) > 0
+        o = np.where(line | edge, 0, 255).astype('uint8'); o[:3, :] = o[-3:, :] = 255; o[:, :3] = o[:, -3:] = 255
         os.makedirs(os.path.dirname(fn), exist_ok=True)
         Image.fromarray(o).filter(ImageFilter.MedianFilter(3)).convert('1').save(fn, optimize=True)
     return rel_out + f'to-mau/{h}.png'
