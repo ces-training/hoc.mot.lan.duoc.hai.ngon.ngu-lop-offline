@@ -39,6 +39,8 @@ const rel = p => path.relative('buoi', p).split(path.sep).join('/') +
 const miss = new Map(), stat = { file: 0, ghep: 0, may: 0 };
 function resolve(l, t, parts) {
   if (!t) return null;
+  // khung câu có chỗ trống (My name is ___.) hoặc ghi chú cho cô: không thu giọng, không đọc máy
+  if (/___|^\+\s/.test(t) || (l === 'en' && /[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỷỹđ]/i.test(t.replace(/Bông|Vũ/g, '')))) return { a: [], m: 'khung' };
   const hit = idx[l + ':' + norm(t)];
   if (hit) { stat.file++; return { a: [rel(hit[0])], m: 'file' }; }
   // không có mảnh khai báo: tự tách câu theo dấu câu (妈妈，早上好！ → 妈妈 + 早上好) rồi thử ghép

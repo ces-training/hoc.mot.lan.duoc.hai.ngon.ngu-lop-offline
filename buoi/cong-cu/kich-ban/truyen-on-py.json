@@ -1,0 +1,659 @@
+{
+"dinh": {
+"sd": {
+"1": 1,
+"2": 13,
+"3": 2,
+"4": 4,
+"5": 1,
+"6": 1,
+"7": 2,
+"8": 3,
+"9": 1,
+"10": 1,
+"11": 2,
+"12": 2
+},
+"ls": {
+"1": 7,
+"2": 1,
+"3": 1,
+"4": 9,
+"5": 1,
+"6": 2,
+"7": 1,
+"8": 1,
+"9": 3,
+"10": 1,
+"11": 1,
+"12": 1
+}
+},
+"ls": {
+"48": {
+"units": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"pages": [
+{
+"en": "Happy Birthday, Leo!",
+"zh": "Leo，生日快乐！",
+"py": "Leo, shēngrìkuàilè!",
+"cover": true
+},
+{
+"en": "Hello, everyone!",
+"zh": "大家好！",
+"py": "Dàjiā hǎo!",
+"ai": "Leo",
+"goi": 1
+},
+{
+"en": "My name is Leo! I'm five!",
+"zh": "我叫Leo！我五岁！",
+"py": "Wǒ jiào Leo! Wǒ wǔ suì!",
+"ai": "Leo",
+"goi": 2
+},
+{
+"en": "Happy birthday, Leo! What is this?",
+"zh": "Leo，生日快乐！这是什么？",
+"py": "Leo, shēngrìkuàilè! Zhè shì shénme?",
+"ai": "Bông",
+"goi": 6
+},
+{
+"en": "This is a book!",
+"zh": "这是书！",
+"py": "Zhè shì shū!",
+"ai": "Leo",
+"goi": 6
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?",
+"ai": "Anna",
+"goi": 6
+},
+{
+"en": "This is a ruler! A big ruler!",
+"zh": "这是尺子！大大的尺子！",
+"py": "Zhè shì chǐzi! Dàdà de chǐzi!",
+"ai": "Leo",
+"goi": 6
+},
+{
+"en": "How do you feel, Leo?",
+"zh": "Leo，你感觉怎么样？",
+"py": "Leo, nǐ gǎnjué zěnmeyàng?",
+"ai": "Anna",
+"goi": 5
+},
+{
+"en": "I am happy!",
+"zh": "我很开心！",
+"py": "Wǒ hěn kāixīn!",
+"ai": "Leo",
+"goi": 5
+},
+{
+"en": "Oh no! Where is my cake?",
+"zh": "哎呀！我的蛋糕在哪儿？",
+"py": "Āiyā! Wǒ de dàngāo zài nǎr?",
+"ai": "Leo",
+"goi": 7
+},
+{
+"en": "Is it under the table? Oh, it's Puppy!",
+"zh": "在桌子下面吗？啊，是小狗！",
+"py": "Zài zhuōzi xiàmiàn ma? A, shì xiǎogǒu!",
+"ai": "Anna",
+"goi": 7
+},
+{
+"en": "Touch your nose, Puppy! Ha ha!",
+"zh": "小狗，摸摸鼻子！哈哈！",
+"py": "Xiǎogǒu, mō mō bízi! Hāhā!",
+"ai": "Bông",
+"goi": 4
+},
+{
+"en": "Happy birthday, Leo!",
+"zh": "Leo，生日快乐！",
+"py": "Leo, shēngrìkuàilè!",
+"ai": "cả lớp",
+"goi": 12
+}
+]
+}
+},
+"sd": {
+"12": {
+"units": [
+1,
+2,
+3,
+4
+],
+"pages": [
+{
+"en": "Grandpa Is Seven!",
+"zh": "爷爷七岁！",
+"py": "Yéye qī suì!",
+"cover": true
+},
+{
+"en": "Good morning, Mrs Lan! Look at my family photo!",
+"zh": "Lan老师，早上好！看我的家庭照片！",
+"py": "Lan lǎoshī, zǎoshang hǎo! Kàn wǒ de jiātíng zhàopiàn!",
+"ai": "Bông",
+"goi": 1
+},
+{
+"en": "Who is she?",
+"zh": "她是谁？",
+"py": "Tā shì shéi?",
+"ai": "Leo",
+"goi": 3
+},
+{
+"en": "She is my mother.",
+"zh": "她是我妈妈。",
+"py": "Tā shì wǒ māma.",
+"ai": "Bông",
+"goi": 3
+},
+{
+"en": "Who is he? He is very tall!",
+"zh": "他是谁？他个子很高！",
+"py": "Tā shì shéi? Tā gèzi hěn gāo!",
+"ai": "Anna",
+"goi": 3
+},
+{
+"en": "He is my older brother. He is nine.",
+"zh": "他是我哥哥。他九岁。",
+"py": "Tā shì wǒ gēge. Tā jiǔ suì.",
+"ai": "Bông",
+"goi": 3
+},
+{
+"en": "Who is this little boy?",
+"zh": "这个小男孩是谁？",
+"py": "Zhè ge xiǎo nánhái shì shéi?",
+"ai": "Xiaomei",
+"goi": 3
+},
+{
+"en": "He is seven in this photo. He is… my grandpa!",
+"zh": "照片上他七岁。他是……我爷爷！",
+"py": "Zhàopiàn shàng tā qī suì. Tā shì… wǒ yéye!",
+"ai": "Bông"
+},
+{
+"en": "Really? Ha ha!",
+"zh": "真的吗？哈哈！",
+"py": "Zhēn de ma? Hāhā!",
+"ai": "cả lớp",
+"goi": 2
+},
+{
+"en": "Look! Grandpa is at the door!",
+"zh": "看！爷爷在门口！",
+"py": "Kàn! Yéye zài ménkǒu!",
+"ai": "Anna"
+},
+{
+"en": "Hello, Grandpa! How old are you?",
+"zh": "爷爷，您好！您多大年纪了？",
+"py": "Yéye, nín hǎo! Nín duō dà niánjì le?",
+"ai": "Mrs Lan",
+"goi": 2
+},
+{
+"en": "Ha ha! I'm seven!",
+"zh": "哈哈！我七岁！",
+"py": "Hāhā! Wǒ qī suì!",
+"ai": "Grandpa",
+"goi": 2
+},
+{
+"en": "Seven? OK! Touch your toes, Grandpa!",
+"zh": "七岁？好！爷爷，摸摸脚趾！",
+"py": "Qī suì? Hǎo! Yéye, mō mō jiǎozhǐ!",
+"ai": "Bông",
+"goi": 4
+},
+{
+"en": "Oh, my knees! Ha ha!",
+"zh": "哎哟，我的膝盖！哈哈！",
+"py": "Āiyō, wǒ de xīgài! Hāhā!",
+"ai": "Grandpa",
+"goi": 4
+}
+]
+},
+"29": {
+"units": [
+5,
+6
+],
+"pages": [
+{
+"en": "Close Your Eyes, Leo!",
+"zh": "Leo，闭上眼睛！",
+"py": "Leo, bìshang yǎnjing!",
+"cover": true
+},
+{
+"en": "It's Leo's birthday. Leo is at school.",
+"zh": "今天是Leo的生日。Leo在学校。",
+"py": "Jīntiān shì Leo de shēngrì. Leo zài xuéxiào.",
+"ai": "kể"
+},
+{
+"en": "Happy birthday, Leo! How do you feel?",
+"zh": "Leo，生日快乐！你感觉怎么样？",
+"py": "Leo, shēngrìkuàilè! Nǐ gǎnjué zěnmeyàng?",
+"ai": "Bông",
+"goi": 5
+},
+{
+"en": "I feel sleepy.",
+"zh": "我感觉很困。",
+"py": "Wǒ gǎnjué hěn kùn.",
+"ai": "Leo",
+"goi": 5
+},
+{
+"en": "Close your eyes, Leo!",
+"zh": "Leo，闭上眼睛！",
+"py": "Leo, bìshang yǎnjing!",
+"ai": "Bông",
+"goi": 6
+},
+{
+"en": "Bông opens her schoolbag.",
+"zh": "Bông打开她的书包。",
+"py": "Bông dǎkāi tā de shūbāo.",
+"ai": "kể"
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?",
+"ai": "Bông",
+"goi": 6
+},
+{
+"en": "Is it a pencil?",
+"zh": "是铅笔吗？",
+"py": "Shì qiānbǐ ma?",
+"ai": "Leo"
+},
+{
+"en": "No! Look!",
+"zh": "不是！看！",
+"py": "Bú shì! Kàn!",
+"ai": "Bông"
+},
+{
+"en": "These are crayons! My favourite! I feel excited!",
+"zh": "这些是蜡笔！是我最喜欢的！我感觉很兴奋！",
+"py": "Zhè xiē shì làbǐ! Shì wǒ zuì xǐhuan de! Wǒ gǎnjué hěn xīngfèn!",
+"ai": "Leo",
+"goi": 5
+},
+{
+"en": "Kids, write Leo's name on the board, please!",
+"zh": "小朋友们，请在黑板上写Leo的名字！",
+"py": "Xiǎopéngyoumen, qǐng zài hēibǎn shàng xiě Leo de míngzi!",
+"ai": "Mrs Lan",
+"goi": 6
+},
+{
+"en": "These are letters! L, E, O!",
+"zh": "这些是字母！L、E、O！",
+"py": "Zhè xiē shì zìmǔ! L, E, O!",
+"ai": "cả lớp",
+"goi": 6
+},
+{
+"en": "Thank you! Oh, I'm hungry. I want cake!",
+"zh": "谢谢！哎呀，我饿了。我要蛋糕！",
+"py": "Xièxie! Āiyā, wǒ è le. Wǒ yào dàngāo!",
+"ai": "Leo",
+"goi": 5
+},
+{
+"en": "Here you are, Leo! Happy birthday!",
+"zh": "Leo，给你！生日快乐！",
+"py": "Leo, gěi nǐ! Shēngrìkuàilè!",
+"ai": "Mrs Lan"
+}
+]
+},
+"30": {
+"units": [
+7,
+8
+],
+"pages": [
+{
+"en": "Where Is Puppy?",
+"zh": "小狗在哪儿？",
+"py": "Xiǎogǒu zài nǎr?",
+"cover": true
+},
+{
+"en": "This is our new flat!",
+"zh": "这是我们的新家！",
+"py": "Zhè shì wǒmen de xīn jiā!",
+"ai": "Leo",
+"goi": 7
+},
+{
+"en": "Oh no! Where is Puppy?",
+"zh": "哎呀！小狗在哪儿？",
+"py": "Āiyā! Xiǎogǒu zài nǎr?",
+"ai": "Anna",
+"goi": 7
+},
+{
+"en": "Is Puppy in the living room?",
+"zh": "小狗在客厅吗？",
+"py": "Xiǎogǒu zài kètīng ma?",
+"ai": "Leo",
+"goi": 7
+},
+{
+"en": "No! It's Kitten!",
+"zh": "不是！是小猫！",
+"py": "Bú shì! Shì xiǎomāo!",
+"ai": "Anna",
+"goi": 7
+},
+{
+"en": "Is Puppy under the bed?",
+"zh": "小狗在床下面吗？",
+"py": "Xiǎogǒu zài chuáng xiàmiàn ma?",
+"ai": "Leo",
+"goi": 7
+},
+{
+"en": "No! It's a mouse! Look at its long tail!",
+"zh": "不是！是一只老鼠！看它的长尾巴！",
+"py": "Bú shì! Shì yì zhī lǎoshǔ! Kàn tā de cháng wěiba!",
+"ai": "Anna",
+"goi": 8
+},
+{
+"en": "Can the mouse fly?",
+"zh": "老鼠会飞吗？",
+"py": "Lǎoshǔ huì fēi ma?",
+"ai": "Leo",
+"goi": 8
+},
+{
+"en": "No, it can't. It can run!",
+"zh": "不会。它会跑！",
+"py": "Bú huì. Tā huì pǎo!",
+"ai": "Anna",
+"goi": 8
+},
+{
+"en": "The mouse runs into the bathroom.",
+"zh": "老鼠跑进了卫生间。",
+"py": "Lǎoshǔ pǎo jìn le wèishēngjiān.",
+"ai": "kể"
+},
+{
+"en": "Oh no! Splash!",
+"zh": "哎呀！扑通！",
+"py": "Āiyā! Pūtōng!",
+"ai": "Leo",
+"goi": 8
+},
+{
+"en": "Look! Puppy is in the bathroom!",
+"zh": "看！小狗在卫生间！",
+"py": "Kàn! Xiǎogǒu zài wèishēngjiān!",
+"ai": "Anna"
+},
+{
+"en": "Can Puppy swim?",
+"zh": "小狗会游泳吗？",
+"py": "Xiǎogǒu huì yóuyǒng ma?",
+"ai": "Leo",
+"goi": 8
+},
+{
+"en": "Yes, he can! Ha ha!",
+"zh": "会！哈哈！",
+"py": "Huì! Hāhā!",
+"ai": "Anna",
+"goi": 8
+}
+]
+},
+"47": {
+"units": [
+9,
+10,
+11,
+12
+],
+"pages": [
+{
+"en": "A Party in the Park",
+"zh": "公园里的派对",
+"py": "Gōngyuán lǐ de pàiduì",
+"cover": true
+},
+{
+"en": "Let's have a party in the park!",
+"zh": "我们在公园开派对吧！",
+"py": "Wǒmen zài gōngyuán kāi pàiduì ba!",
+"ai": "Mrs Lan",
+"goi": 12
+},
+{
+"en": "What's the weather like today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?",
+"ai": "Bông",
+"goi": 10
+},
+{
+"en": "It's sunny and hot! Wear your hat!",
+"zh": "今天是晴天，很热！戴上帽子！",
+"py": "Jīntiān shì qíngtiān, hěn rè! Dài shàng màozi!",
+"ai": "Mrs Lan",
+"goi": 10
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?",
+"ai": "Leo",
+"goi": 11
+},
+{
+"en": "It's gold! A gold hat!",
+"zh": "它是金色的！一顶金色的帽子！",
+"py": "Tā shì jīnsè de! Yì dǐng jīnsè de màozi!",
+"ai": "Bông",
+"goi": 11
+},
+{
+"en": "Do you like bread, Vũ?",
+"zh": "Vũ，你喜欢面包吗？",
+"py": "Vũ, nǐ xǐhuan miànbāo ma?",
+"ai": "Anna",
+"goi": 9
+},
+{
+"en": "Yes, I do! It looks nice!",
+"zh": "喜欢！看起来很好吃！",
+"py": "Xǐhuan! Kànqǐlai hěn hǎochī!",
+"ai": "Vũ",
+"goi": 9
+},
+{
+"en": "Oh no! It's raining a lot!",
+"zh": "哎呀！下大雨了！",
+"py": "Āiyā! Xià dàyǔ le!",
+"ai": "Leo",
+"goi": 10
+},
+{
+"en": "Come under my big umbrella!",
+"zh": "到我的大雨伞下面来！",
+"py": "Dào wǒ de dà yǔsǎn xiàmiàn lái!",
+"ai": "Anna",
+"goi": 10
+},
+{
+"en": "Ha ha! Let's take a photo! How many people are there?",
+"zh": "哈哈！我们拍照吧！有几个人？",
+"py": "Hāhā! Wǒmen pāizhào ba! Yǒu jǐ ge rén?",
+"ai": "Mrs Lan",
+"goi": 12
+},
+{
+"en": "There are ten people!",
+"zh": "有十个人！",
+"py": "Yǒu shí ge rén!",
+"ai": "cả lớp",
+"goi": 12
+},
+{
+"en": "Smile!",
+"zh": "笑一笑！",
+"py": "Xiào yi xiào!",
+"ai": "Mrs Lan",
+"goi": 10
+}
+]
+},
+"48": {
+"units": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"pages": [
+{
+"en": "Happy Children's Day!",
+"zh": "六一儿童节快乐！",
+"py": "Liùyī értóngjié kuàilè!",
+"cover": true
+},
+{
+"en": "It's the first of June! Let's have a party!",
+"zh": "今天是六月一日！我们开派对吧！",
+"py": "Jīntiān shì liùyuè yí rì! Wǒmen kāi pàiduì ba!",
+"ai": "Mrs Lan",
+"goi": 12
+},
+{
+"en": "Hooray!",
+"zh": "耶！",
+"py": "Yē!",
+"ai": "cả lớp",
+"goi": 12
+},
+{
+"en": "How many people are there?",
+"zh": "有几个人？",
+"py": "Yǒu jǐ ge rén?",
+"ai": "Mrs Lan",
+"goi": 12
+},
+{
+"en": "Nine people. But where is Leo?",
+"zh": "九个人。可是Leo在哪儿？",
+"py": "Jiǔ ge rén. Kěshì Leo zài nǎr?",
+"ai": "Anna",
+"goi": 7
+},
+{
+"en": "Is he under the table?",
+"zh": "他在桌子下面吗？",
+"py": "Tā zài zhuōzi xiàmiàn ma?",
+"ai": "Bông",
+"goi": 7
+},
+{
+"en": "No! It's Puppy!",
+"zh": "不是！是小狗！",
+"py": "Bú shì! Shì xiǎogǒu!",
+"ai": "Xiaomei",
+"goi": 7
+},
+{
+"en": "Sorry, Mrs Lan! Look! A big cake!",
+"zh": "对不起，Lan老师！看！一个大蛋糕！",
+"py": "Duìbuqǐ, Lan lǎoshī! Kàn! Yí ge dà dàngāo!",
+"ai": "Leo",
+"goi": 1
+},
+{
+"en": "Wow! Happy Children's Day!",
+"zh": "哇！六一儿童节快乐！",
+"py": "Wā! Liùyī értóngjié kuàilè!",
+"ai": "cả lớp",
+"goi": 12
+},
+{
+"en": "Puppy jumps on the table.",
+"zh": "小狗跳到桌子上。",
+"py": "Xiǎogǒu tiào dào zhuōzi shàng.",
+"ai": "kể",
+"goi": 5
+},
+{
+"en": "Oh no! The cake!",
+"zh": "哎呀！蛋糕！",
+"py": "Āiyā! Dàngāo!",
+"ai": "cả lớp"
+},
+{
+"en": "Ha ha! Let's take a photo!",
+"zh": "哈哈！我们拍照吧！",
+"py": "Hāhā! Wǒmen pāizhào ba!",
+"ai": "Mrs Lan",
+"goi": 12
+},
+{
+"en": "Ten people… and one Puppy!",
+"zh": "十个人……还有一只小狗！",
+"py": "Shí ge rén… hái yǒu yì zhī xiǎogǒu!",
+"ai": "cả lớp",
+"goi": 12
+}
+]
+}
+}
+}

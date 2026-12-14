@@ -120,7 +120,7 @@
     } catch (e) { res(); }
   });
   async function say(item, l, btn) {
-    if (CHIEU || !item || !item[l]) return false;
+    if (CHIEU || !item || !item[l] || item['m_' + l] === 'khung') return false;
     stopAudio(); const my = tok;
     if (btn) { curBtn = btn; btn.classList.add('play'); }
     try {
@@ -271,7 +271,7 @@
       const veil = (m.doan || []).includes(st.p) && !(st.rv || {})[st.p];
       const tx = veil ? `<div class="a-wait">🤔 ${l === 'zh' ? '猜一猜！' : 'Guess!'} · Con đoán trước</div>` : p.cover ? `<div class="cover-t ${l}">${esc(lit(p, l))}</div>` : sent(p, 'sm', '', l, st.hide);
       return head(m) + `<div class="bk-h">${langTag(l)}<b>${esc(l === 'zh' ? (m.title_zh || m.title) : m.title)}</b><span>${st.p + 1}/${ps.length}</span></div>` +
-        `<div class="page-w"><img class="pic page${p.cover ? ' cv' : ''}${veil ? ' veil' : ''}" src="${esc(p.img)}" alt="">${veil ? '<div class="veil-q">?</div>' : ''}</div>` + `<div class="lines">${tx}</div>` +
+        `<div class="page-w"><img class="pic page${p.cover ? ' cv' : ''}${veil ? ' veil' : ''}" src="${esc(p.img)}" alt="">${veil ? '<div class="veil-q">?</div>' : ''}${p.goi && !veil ? `<div class="goi"><img src="${esc(p.goi.img)}" alt=""><b>${l === 'zh' ? '还记得吗？' : 'Remember?'}</b><small>${esc(p.goi.t)}</small></div>` : ''}</div>` + `<div class="lines">${tx}</div>` +
         (st.q && p.q ? `<div class="bk-q">${esc(lit(p.q, l) || p.q.vi || '')}</div>` : '') +
         `<div class="pg">${ps.map((_, i) => `<i class="${i === st.p ? 'on' : ''}"></i>`).join('')}</div>` +
         (m.books ? `<div class="bks">${m.books.map((bk, i) => `<button type="button" class="${i === (st.bi || 0) ? 'on' : ''}" data-bk="${i}" title="${esc(bk.title)}"><img src="${esc(bk.thumb || bk.pages[0].img)}" alt=""></button>`).join('')}</div>` : '') +

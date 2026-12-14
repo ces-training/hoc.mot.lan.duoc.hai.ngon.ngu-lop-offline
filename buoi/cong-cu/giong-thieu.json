@@ -1,10 +1,6 @@
 [
  [
   "en",
-  "+ 1 câu hỏi của unit trước"
- ],
- [
-  "en",
   "It is cold!"
  ],
  [
@@ -26,10 +22,6 @@
  [
   "en",
   "It is rainy."
- ],
- [
-  "en",
-  "Good morning, Mrs ___!"
  ],
  [
   "en",
@@ -201,19 +193,11 @@
  ],
  [
   "en",
-  "Hello! My name is ___. I'm ___. This is my ___. I like red!"
+  "Oh no! Where is my cake?"
  ],
  [
   "en",
-  "My name is ___. I'm ___."
- ],
- [
-  "en",
-  "I Am…"
- ],
- [
-  "en",
-  "I Can…"
+  "Is it under the table? Oh, it's Puppy!"
  ],
  [
   "en",
@@ -241,11 +225,31 @@
  ],
  [
   "en",
-  "Do You Like…?"
+  "A Party in the Park"
  ],
  [
   "en",
-  "How Many Are There?"
+  "Let's have a party in the park!"
+ ],
+ [
+  "en",
+  "It's sunny and hot! Wear your hat!"
+ ],
+ [
+  "en",
+  "It's gold! A gold hat!"
+ ],
+ [
+  "en",
+  "Yes, I do! It looks nice!"
+ ],
+ [
+  "en",
+  "Come under my big umbrella!"
+ ],
+ [
+  "en",
+  "There are ten people!"
  ],
  [
   "en",
@@ -253,15 +257,47 @@
  ],
  [
   "en",
-  "Hello, everyone! My name is ___. I'm ___."
- ],
- [
-  "en",
   "I feel excited!"
  ],
  [
   "en",
-  "Hello, teacher! I'm ___."
+  "Happy Children's Day!"
+ ],
+ [
+  "en",
+  "It's the first of June! Let's have a party!"
+ ],
+ [
+  "en",
+  "Nine people. But where is Leo?"
+ ],
+ [
+  "en",
+  "Is he under the table?"
+ ],
+ [
+  "en",
+  "No! It's Puppy!"
+ ],
+ [
+  "en",
+  "Sorry, Mrs Lan! Look! A big cake!"
+ ],
+ [
+  "en",
+  "Wow! Happy Children's Day!"
+ ],
+ [
+  "en",
+  "Puppy jumps on the table."
+ ],
+ [
+  "en",
+  "Oh no! The cake!"
+ ],
+ [
+  "en",
+  "Ten people… and one Puppy!"
  ],
  [
   "en",
@@ -293,10 +329,6 @@
  ],
  [
   "en",
-  "My name is ___. Happy birthday!"
- ],
- [
-  "en",
   "my NAME'S LE-o. I'm FIVE! And YOU?"
  ],
  [
@@ -314,14 +346,6 @@
  [
   "en",
   "Say more!"
- ],
- [
-  "en",
-  "Hello, everyone! My name is ___. I'm ___. Let's count! One, two, three!"
- ],
- [
-  "en",
-  "Good morning, Mrs Lan! I'm ___."
  ],
  [
   "en",
@@ -349,19 +373,7 @@
  ],
  [
   "en",
-  "Hello, everyone! My name is ___. I'm ___ years old. Nice to meet you!"
- ],
- [
-  "en",
-  "My name is ___. I'm ___ years old."
- ],
- [
-  "en",
   "Who is he? – It's Daddy!"
- ],
- [
-  "en",
-  "___, ___, WHO is SHE?"
  ],
  [
   "en",
@@ -381,31 +393,11 @@
  ],
  [
   "en",
-  "This is my ___!"
- ],
- [
-  "en",
-  "She is my ___!"
- ],
- [
-  "en",
   "She is my big sister!"
  ],
  [
   "en",
-  "Hello, everyone! This is my family. He is my ___! She is my ___!"
- ],
- [
-  "en",
   "My little sister! She is a baby!"
- ],
- [
-  "en",
-  "He is my ___!"
- ],
- [
-  "en",
-  "Good morning, Mrs ___! I'm ___."
  ],
  [
   "en",
@@ -433,10 +425,6 @@
  ],
  [
   "en",
-  "She is my ___."
- ],
- [
-  "en",
   "They are my family. I love them."
  ],
  [
@@ -446,10 +434,6 @@
  [
   "en",
   "This is my family. I love them!"
- ],
- [
-  "en",
-  "Hello, everyone! This is my family. This is my ___, and this is my ___. I love them!"
  ],
  [
   "en",
@@ -493,14 +477,6 @@
  ],
  [
   "en",
-  "U2: My name is ___. I'm ___."
- ],
- [
-  "en",
-  "U3: This is my ___!"
- ],
- [
-  "en",
   "U4: Hello! I am Robo! I have a big head!"
  ],
  [
@@ -509,19 +485,39 @@
  ],
  [
   "en",
-  "Touch Your…"
+  "Grandpa Is Seven!"
  ],
  [
   "en",
-  "Hello, everyone! I'm ___."
+  "Who is he? He is very tall!"
+ ],
+ [
+  "en",
+  "He is my older brother. He is nine."
+ ],
+ [
+  "en",
+  "Who is this little boy?"
+ ],
+ [
+  "en",
+  "He is seven in this photo. He is… my grandpa!"
+ ],
+ [
+  "en",
+  "Look! Grandpa is at the door!"
+ ],
+ [
+  "en",
+  "Seven? OK! Touch your toes, Grandpa!"
+ ],
+ [
+  "en",
+  "Oh, my knees! Ha ha!"
  ],
  [
   "en",
   "Hello, everyone! I've got ten fingers!"
- ],
- [
-  "en",
-  "This is my friend ___!"
  ],
  [
   "en",
@@ -553,10 +549,6 @@
  ],
  [
   "en",
-  "Hello, teacher! This is ___!"
- ],
- [
-  "en",
   "I am happy! Ha, ha, ha!"
  ],
  [
@@ -574,10 +566,6 @@
  [
   "en",
   "How do you feel? – I am sleepy."
- ],
- [
-  "en",
-  "Hello, everyone! My name is ___. I am happy! I am hungry!"
  ],
  [
   "en",
@@ -837,7 +825,75 @@
  ],
  [
   "en",
-  "Where Is Anna?"
+  "It's Leo's birthday. Leo is at school."
+ ],
+ [
+  "en",
+  "I feel sleepy."
+ ],
+ [
+  "en",
+  "Is it a pencil?"
+ ],
+ [
+  "en",
+  "These are crayons! My favourite! I feel excited!"
+ ],
+ [
+  "en",
+  "Kids, write Leo's name on the board, please!"
+ ],
+ [
+  "en",
+  "These are letters! L, E, O!"
+ ],
+ [
+  "en",
+  "Thank you! Oh, I'm hungry. I want cake!"
+ ],
+ [
+  "en",
+  "Is Puppy in the living room?"
+ ],
+ [
+  "en",
+  "No! It's Kitten!"
+ ],
+ [
+  "en",
+  "Is Puppy under the bed?"
+ ],
+ [
+  "en",
+  "No! It's a mouse! Look at its long tail!"
+ ],
+ [
+  "en",
+  "Can the mouse fly?"
+ ],
+ [
+  "en",
+  "No, it can't. It can run!"
+ ],
+ [
+  "en",
+  "The mouse runs into the bathroom."
+ ],
+ [
+  "en",
+  "Oh no! Splash!"
+ ],
+ [
+  "en",
+  "Look! Puppy is in the bathroom!"
+ ],
+ [
+  "en",
+  "Can Puppy swim?"
+ ],
+ [
+  "en",
+  "Yes, he can! Ha ha!"
  ],
  [
   "en",
@@ -942,10 +998,6 @@
  [
   "zh",
   "大家好！今天是晴天！我很开心！ + 1 câu unit trước: I like apples! ↔ 我喜欢苹果！"
- ],
- [
-  "zh",
-  "___老师，早上好！"
  ],
  [
   "zh",
@@ -1133,23 +1185,19 @@
  ],
  [
   "zh",
-  "大家好！我叫___。我___岁。这是我___。我喜欢红色！"
- ],
- [
-  "zh",
-  "我叫___。我___岁。"
- ],
- [
-  "zh",
   "我是兔子。我会跳！"
  ],
  [
   "zh",
-  "我很……"
+  "哎呀！我的蛋糕在哪儿？"
  ],
  [
   "zh",
-  "我会……"
+  "在桌子下面吗？啊，是小狗！"
+ ],
+ [
+  "zh",
+  "小狗，摸摸鼻子！哈哈！"
  ],
  [
   "zh",
@@ -1181,7 +1229,15 @@
  ],
  [
   "zh",
-  "你喜欢……吗？"
+  "公园里的派对"
+ ],
+ [
+  "zh",
+  "我们在公园开派对吧！"
+ ],
+ [
+  "zh",
+  "今天是晴天，很热！戴上帽子！"
  ],
  [
   "zh",
@@ -1189,7 +1245,27 @@
  ],
  [
   "zh",
-  "有几个……？"
+  "它是金色的！一顶金色的帽子！"
+ ],
+ [
+  "zh",
+  "哎呀！下大雨了！"
+ ],
+ [
+  "zh",
+  "到我的大雨伞下面来！"
+ ],
+ [
+  "zh",
+  "哈哈！我们拍照吧！有几个人？"
+ ],
+ [
+  "zh",
+  "有十个人！"
+ ],
+ [
+  "zh",
+  "笑一笑！"
  ],
  [
   "zh",
@@ -1197,19 +1273,47 @@
  ],
  [
   "zh",
-  "大家好！我叫___。我___岁。"
- ],
- [
-  "zh",
   "我会跳！"
  ],
  [
   "zh",
-  "它会飞吗？"
+  "六一儿童节快乐！"
  ],
  [
   "zh",
-  "老师好！我叫___。"
+  "今天是六月一日！我们开派对吧！"
+ ],
+ [
+  "zh",
+  "九个人。可是Leo在哪儿？"
+ ],
+ [
+  "zh",
+  "他在桌子下面吗？"
+ ],
+ [
+  "zh",
+  "不是！是小狗！"
+ ],
+ [
+  "zh",
+  "对不起，Lan老师！看！一个大蛋糕！"
+ ],
+ [
+  "zh",
+  "哇！六一儿童节快乐！"
+ ],
+ [
+  "zh",
+  "小狗跳到桌子上。"
+ ],
+ [
+  "zh",
+  "哈哈！我们拍照吧！"
+ ],
+ [
+  "zh",
+  "十个人……还有一只小狗！"
  ],
  [
   "zh",
@@ -1265,14 +1369,6 @@
  ],
  [
   "zh",
-  "大家好！我叫___。我___岁。我们数一数！一、二、三！"
- ],
- [
-  "zh",
-  "Lan老师，早上好！我是___。"
- ],
- [
-  "zh",
   "你几岁了？"
  ],
  [
@@ -1297,15 +1393,7 @@
  ],
  [
   "zh",
-  "大家好！我叫___。我___岁。很高兴认识你们！"
- ],
- [
-  "zh",
   "这是谁？– 是爸爸！"
- ],
- [
-  "zh",
-  "___，___，这是谁？"
  ],
  [
   "zh",
@@ -1317,10 +1405,6 @@
  ],
  [
   "zh",
-  "这是我___！"
- ],
- [
-  "zh",
   "这是我姐姐！"
  ],
  [
@@ -1329,19 +1413,11 @@
  ],
  [
   "zh",
-  "大家好！这是我的家人。这是我___！这是我___！"
- ],
- [
-  "zh",
   "我妹妹！是小宝宝！"
  ],
  [
   "zh",
   "嘘！宝宝，你好！"
- ],
- [
-  "zh",
-  "___老师，早上好！我是___。"
  ],
  [
   "zh",
@@ -1373,10 +1449,6 @@
  ],
  [
   "zh",
-  "她是我___。"
- ],
- [
-  "zh",
   "请坐好！"
  ],
  [
@@ -1386,10 +1458,6 @@
  [
   "zh",
   "这是我的家人。我爱他们！"
- ],
- [
-  "zh",
-  "大家好！这是我的家人。这是我___，这是我___。我爱他们！"
  ],
  [
   "zh",
@@ -1433,15 +1501,47 @@
  ],
  [
   "zh",
-  "大家好！我是___。"
+  "爷爷七岁！"
+ ],
+ [
+  "zh",
+  "他是谁？他个子很高！"
+ ],
+ [
+  "zh",
+  "他是我哥哥。他九岁。"
+ ],
+ [
+  "zh",
+  "这个小男孩是谁？"
+ ],
+ [
+  "zh",
+  "照片上他七岁。他是……我爷爷！"
+ ],
+ [
+  "zh",
+  "真的吗？哈哈！"
+ ],
+ [
+  "zh",
+  "看！爷爷在门口！"
+ ],
+ [
+  "zh",
+  "爷爷，您好！您多大年纪了？"
+ ],
+ [
+  "zh",
+  "七岁？好！爷爷，摸摸脚趾！"
+ ],
+ [
+  "zh",
+  "哎哟，我的膝盖！哈哈！"
  ],
  [
   "zh",
   "大家好！我有十个手指！"
- ],
- [
-  "zh",
-  "这是我的朋友___！"
  ],
  [
   "zh",
@@ -1485,10 +1585,6 @@
  ],
  [
   "zh",
-  "老师好！这是___！"
- ],
- [
-  "zh",
   "我很困。"
  ],
  [
@@ -1498,10 +1594,6 @@
  [
   "zh",
   "你感觉怎么样？– 我很难过。– 抱抱！"
- ],
- [
-  "zh",
-  "大家好！我叫___。我很开心！我很饿！ + 1 câu unit trước: Hello! I am Robo! I have a big head! ↔ 你好！我是Robo！我有大大的头！"
  ],
  [
   "zh",
@@ -1833,7 +1925,79 @@
  ],
  [
   "zh",
-  "Anna在哪儿？"
+  "今天是Leo的生日。Leo在学校。"
+ ],
+ [
+  "zh",
+  "我感觉很困。"
+ ],
+ [
+  "zh",
+  "是铅笔吗？"
+ ],
+ [
+  "zh",
+  "这些是蜡笔！是我最喜欢的！我感觉很兴奋！"
+ ],
+ [
+  "zh",
+  "小朋友们，请在黑板上写Leo的名字！"
+ ],
+ [
+  "zh",
+  "这些是字母！L、E、O！"
+ ],
+ [
+  "zh",
+  "谢谢！哎呀，我饿了。我要蛋糕！"
+ ],
+ [
+  "zh",
+  "Leo，给你！生日快乐！"
+ ],
+ [
+  "zh",
+  "小狗在客厅吗？"
+ ],
+ [
+  "zh",
+  "不是！是小猫！"
+ ],
+ [
+  "zh",
+  "小狗在床下面吗？"
+ ],
+ [
+  "zh",
+  "不是！是一只老鼠！看它的长尾巴！"
+ ],
+ [
+  "zh",
+  "老鼠会飞吗？"
+ ],
+ [
+  "zh",
+  "不会。它会跑！"
+ ],
+ [
+  "zh",
+  "老鼠跑进了卫生间。"
+ ],
+ [
+  "zh",
+  "哎呀！扑通！"
+ ],
+ [
+  "zh",
+  "看！小狗在卫生间！"
+ ],
+ [
+  "zh",
+  "小狗会游泳吗？"
+ ],
+ [
+  "zh",
+  "会！哈哈！"
  ],
  [
   "zh",

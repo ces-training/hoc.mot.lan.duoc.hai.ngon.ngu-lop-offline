@@ -174,5 +174,25 @@ def bigbook_py():
     print('big book:', {lv: len(v) for lv, v in out.items()})
 
 
+def truyen_on_py():
+    """Thêm pinyin cho truyện ôn (kich-ban/truyen-on.json → kich-ban/truyen-on-py.json)."""
+    src = json.load(open(os.path.join(HERE, 'kich-ban', 'truyen-on.json'), encoding='utf-8'))
+    out = {'dinh': src['dinh']}
+    for lv in ('ls', 'sd'):
+        out[lv] = {}
+        for b, st in src.get(lv, {}).items():
+            e, z = st['t'].split('|', 1)
+            pages = [dict(en=e, zh=z, py=pyin(z), cover=True)]
+            for pg in st['pages']:
+                pe, pz = pg['t'].split('|', 1)
+                d = dict(en=pe, zh=pz, py=pyin(pz), ai=pg['ai'])
+                if pg.get('goi'): d['goi'] = pg['goi']
+                pages.append(d)
+            out[lv][b] = dict(units=st['units'], pages=pages)
+    json.dump(out, open(os.path.join(HERE, 'kich-ban', 'truyen-on-py.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+    print('truyện ôn:', {lv: list(out[lv]) for lv in ('ls', 'sd')})
+
+
 if __name__ == '__main__':
     bigbook_py()
+    truyen_on_py()

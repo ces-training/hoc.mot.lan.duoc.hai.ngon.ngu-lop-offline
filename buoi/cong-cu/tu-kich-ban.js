@@ -18,6 +18,7 @@ const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..', '..');
 const KB = { ls: require('./kich-ban/ls48.json'), sd: require('./kich-ban/sd48.json') };
 const BBL = require('./kich-ban/bigbook.json');
+const TON = require('./kich-ban/truyen-on-py.json');
 const hl = f => { global.window = global; delete require.cache[require.resolve(path.join(ROOT, f))]; require(path.join(ROOT, f)); return global.window.HL; };
 const web = f => { global.window = global; delete require.cache[require.resolve(path.join(ROOT, f))]; require(path.join(ROOT, f)); return global.window.SD; };
 const HL = { ls: hl('little-seed/day/hoc-lieu-data.js'), sd: hl('seedling/day/hoc-lieu/hoc-lieu-data.js') };
@@ -269,6 +270,58 @@ function readingOn(bbs, X, k, avail, fin) {
   return out;
 }
 
+/* ---------- giờ đọc buổi ôn bằng TRUYỆN ÔN (chị Duyên chốt 14/12) ----------
+   Truyện mới gộp từ của chặng (kich-ban/truyen-on.json), trang có câu đinh của big book cũ hiện tranh nhỏ "Nhớ không?".
+   ① Bốn góc · Gợi lại truyện cũ: mỗi góc một trang big book cũ, máy chỉ đọc câu đinh của trang đó.
+   ② Truyện ôn: lượt tiếng Anh con nói trước (che chữ) · lượt tiếng Trung đọc to cùng máy.
+   ③ Vòng quay trang của truyện ôn.
+   Tranh: buoi/tranh-on/<lv><buổi>/pN.webp (bia.webp); chưa có thì tạm dùng trang big book cũ. */
+function readingStory(lv, b, X, k, avail, fin) {
+  const S = TON[lv][String(b)];
+  const a = Math.max(7, avail); let pre = a >= 12 ? 3 : 2, post = a >= 13 ? 3 : 2, wen = Math.max(2, Math.ceil((a - pre - post) * 0.6)), wzh = Math.max(1, a - pre - post - wen);
+  if (wen + wzh > 9) { post += wen + wzh - 9; wen = 5; wzh = 4; }
+  const P = p => ({ en: p.en, zh: p.zh, py: p.py, img: p.img });
+  const dinh = u => { const bb = bigbook(lv, u); if (!bb) return null; const i = Math.min(TON.dinh[lv][String(u)] || 1, bb.pages.length - 1); return { bb, pg: bb.pages[i] }; };
+  const dir = 'tranh-on/' + lv + b + '/';
+  const used = [...new Set(S.pages.map(p => p.goi).filter(Boolean))].sort((x, y) => x - y);
+  let lastTmp = null;
+  const pages = S.pages.map((p, i) => {
+    const own = dir + (i ? 'p' + i : 'bia') + '.webp';
+    // câu này có đúng là câu của big book cũ không: có thì hiện tranh nhỏ "Nhớ không?" của đúng trang đó
+    const bb = p.goi ? bigbook(lv, p.goi) : null, n = x => norm(x || '').replace(/[^a-z' ]/g, '').trim();
+    const old = bb && !p.cover ? bb.pages.slice(1).filter(q => n(q.en).length > 5 && (n(p.en) === n(q.en) || n(p.en).includes(n(q.en))))
+      .sort((x, y) => n(y.en).length - n(x.en).length)[0] : null;
+    const d = old ? { bb, pg: old } : p.goi ? dinh(p.goi) : null;
+    const tmp = d ? d.pg.img : lastTmp || (dinh(used[0]) || {}).pg.img;
+    if (d) lastTmp = d.pg.img;
+    return { en: p.en, zh: p.zh, py: p.py, img: exists(own) ? own : tmp, ...(p.cover ? { cover: true } : {}),
+      ...(old ? { goi: { img: old.img, t: bb.title } } : {}) };
+  });
+  if (!exists(dir + 'bia.webp')) pages[0].img = pages[1].img;
+  const title = pages[0].en, title_zh = pages[0].zh;
+  const corner = even(used, 4).map(dinh).filter(Boolean);
+  const chung = ['Vận động: đi bộ, không chạy; đứng tại chỗ khi làm động tác.'];
+  const base = (ph, id, type, t, p, vai, o) => ({ k, ph, id: 'doc-' + id, type, t, p, vai, ...o });
+  const ba = fin ? ' Ba mẹ đi cùng con.' : '';
+  const out = [];
+  out.push(base('pre', 'goc', 'goc', 'Bốn góc · Gợi lại truyện cũ', pre, 'giup', { lead: true, lang: 'xen',
+    items: corner.map(d => ({ en: d.pg.en, zh: d.pg.zh, py: d.pg.py, ten: d.bb.title, img: d.pg.img, a_en: d.pg.a_en, a_zh: d.pg.a_zh })),
+    con: `Mỗi góc lớp là một trang big book đã học. Máy đọc câu quen của một trang; con đi bộ tới góc có trang đó, làm động tác và nói theo.${ba}`,
+    note: ['Bấm 🎲 Gọi: máy đọc câu quen của một quyển. Lượt 1 tiếng Anh, lượt 2 tiếng Trung (🔀). 👀 Đáp án khi cả lớp đã đứng vào góc.',
+      '★ Bạn nhỏ: chạm tranh, nói từ · ★★ Bạn lớn: nói lại cả câu và tên sách.', `Hôm nay đọc truyện mới "${title}": các câu quen này sẽ xuất hiện trong truyện.`, ...chung] }));
+  const book = (lang, t, con, o, p) => base('while', 'doc-' + lang, 'book', t, p, 'nghe', { lang, title, title_zh, pages, con, ...o,
+    note: ['Trang có tranh nhỏ "Nhớ không?" là câu của big book cũ: cô chỉ tranh nhỏ, hỏi con nhớ truyện nào.', 'Đọc hết lượt tiếng Anh rồi mới sang lượt tiếng Trung, không trộn hai tiếng trên một trang.',
+      '★ Bạn nhỏ: chỉ tranh, nói từ cuối · ★★ Bạn lớn: nói cả câu trước máy.'] });
+  out.push(book('en', 'Truyện ôn · con nói trước máy', fin ? 'Con cầm sách, chỉ cho ba mẹ và nói lời trang trước; máy đọc sau để kiểm tra.' : 'Chữ che. Truyện mới nhưng toàn câu đã học: con đoán và nói trước, máy đọc sau để cả lớp kiểm tra. Bạn nhút nhát nói cùng bạn đôi.', { hide: true, off: true }, wen));
+  out.push(book('zh', 'Truyện ôn · đọc to cùng máy · 中文', fin ? 'Lượt tiếng Trung: con và ba mẹ đọc to cùng máy, ngón tay chỉ chữ.' : 'Lượt tiếng Trung: cả lớp đọc to cùng máy, ngón tay chỉ chữ; bạn lớn lật trang.', { off: true }, wzh));
+  const st = pages.filter(p => !p.cover && !/\?\s*$/.test(p.en));
+  out.push(base('post', 'quay', 'quay', 'Vòng quay trang truyện ôn', post, 'nghe', { lead: true, game: !fin, lang: 'en', items: even(st, 8).map(P),
+    task: fin ? 'Con đóng băng, ba mẹ đoán trang!' : 'Đóng băng như nhân vật, nói câu!',
+    con: fin ? 'Bạn nhỏ bấm Quay. Trang dừng ở đâu: con đóng băng thành nhân vật, ba mẹ đoán, con nói câu (lượt sau tiếng Trung).' : 'Bạn nhỏ bấm Quay. Trang dừng ở đâu: cả lớp đóng băng thành nhân vật trong tranh, rồi nói câu của trang (lượt sau tiếng Trung).',
+    note: ['Đổi tiếng sau mỗi 2 lượt (nút đổi tiếng).', '★ Bạn nhỏ: tạo dáng, nói từ · ★★ Bạn lớn: nói cả câu.', ...chung] }));
+  return out;
+}
+
 /* ---------- một buổi ---------- */
 function session(lv, b) {
   const s = KB[lv][b]; if (!s) return null;
@@ -306,7 +359,7 @@ function session(lv, b) {
     const k = MAN.find(isDoc).k;
     const others = MAN.filter(m => m.k === k && !isDoc(m));
     const avail = BUDGET[lv][k - 1] - others.filter(m => !m.du).reduce((x, m) => x + (m.p || 0), 0);
-    const doc = bbs.length ? readingOn(bbs, X, k, avail, fin) : [];
+    const doc = TON[lv] && TON[lv][String(b)] ? readingStory(lv, b, X, k, avail, fin) : bbs.length ? readingOn(bbs, X, k, avail, fin) : [];
     const keep = MAN.filter(m => !(m.k === k && isDoc(m)));
     const lastIdx = keep.map((m, i) => [m, i]).filter(([m]) => m.k === k && !m.du).map(([, i]) => i).pop();
     const at = lastIdx == null ? keep.findIndex(m => m.k > k) : lastIdx + 1;
