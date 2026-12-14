@@ -220,7 +220,7 @@ for L, (lv, C) in LV.items():
                     other = next((y for y in cand[3:] + cand[:i] if y['en'] != x['en'] and y['img'] != x['img']), None)
                     if other: e = other['en']
                     else: ok = True
-                tick.append({'line': LA(x['img']), 'en': e, 'ok': ok, 'goc': x['en']})
+                tick.append({'img': x['img'], 'en': e, 'ok': ok, 'goc': x['en']})   # tranh màu gốc: tranh tách nét của cảnh đông chi tiết khó nhìn (chị góp ý 14/12)
             for c in zc:
                 if c not in HZD: HZD[c] = hz_data(c)
             zm = [w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4][:3]

@@ -219,9 +219,9 @@ function wb(s) {
   const e = w.en, z = w.zh;
   pg(`${head(tag('Session ' + s.n) + ' · English', esc(u.name))}
     <div class="sec"><div class="lab">${ICON.pencil} Trace and write.</div>${e.words.map(x => `<div style="display:grid;grid-template-columns:28mm 1fr;gap:3mm;align-items:center;margin-bottom:3mm"><div class="cell" style="height:26mm;border:.3mm solid #eee;border-radius:3mm">${x.img ? img(x.img, 'max-height:24mm') : ''}</div>
-      <div>${guide(esc(x.w) + '\u2003\u2003' + esc(x.w))}${guide('')}</div></div>`).join('')}</div>
+      <div>${guide(x.w.length > 7 ? esc(x.w) : esc(x.w) + '\u2003\u2003' + esc(x.w))}${guide('')}</div></div>`).join('')}</div>
     <div class="sec"><div class="lab">${ICON.tick} Look and read. Tick ✓ or cross ✗.</div>${e.tick.map((t, i) => `<div style="display:grid;grid-template-columns:42mm 1fr 22mm;gap:4mm;align-items:center;border-bottom:.3mm solid #eee;padding:2mm 0">
-      <div class="cell" style="height:36mm">${img(t.line, 'max-height:35mm')}</div><div class="en" style="font-size:16pt;font-weight:600">${i + 1}. ${esc(t.en)}</div><div><span class="box">✓</span> <span class="box">✗</span></div></div>`).join('')}</div>`);
+      <div class="cell" style="height:36mm">${img(t.img || t.line, 'max-height:35mm;border-radius:2mm')}</div><div class="en" style="font-size:16pt;font-weight:600">${i + 1}. ${esc(t.en)}</div><div><span class="box">✓</span> <span class="box">✗</span></div></div>`).join('')}</div>`);
   pg(`${head(tag('Session ' + s.n) + ' · 中文', esc(u.name))}
     <div class="sec"><div class="lab">${ICON.pencil} <span class="zh">描一描，写一写</span></div>${z.chars.map(ch => { const n = ((H.hz || {})[ch] || []).length; return `<div style="margin-bottom:4mm">
       <div style="display:flex;align-items:center;gap:3mm;margin-bottom:2mm"><span class="zh" style="font-size:22pt;font-weight:700">${esc(ch)}</span><span class="py" style="font-size:13pt">${esc(pyOf(ch))}</span><span style="font-size:10pt;color:#888">${n} 笔</span>
