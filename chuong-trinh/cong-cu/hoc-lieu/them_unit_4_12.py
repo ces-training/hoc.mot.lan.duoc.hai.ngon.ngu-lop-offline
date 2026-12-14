@@ -17,6 +17,9 @@ exec(compile(_src[:_src.index('\nfor L, C in LEVELS.items():')], os.path.join(HE
 
 BB = json.load(open('buoi/cong-cu/kich-ban/bigbook.json', encoding='utf-8'))
 TON = json.load(open('buoi/cong-cu/kich-ban/truyen-on-py.json', encoding='utf-8'))
+STOP = {'touch', 'have', 'i', 'ha ha', 'feel', 'a pair', 'right', 'want', 'can', "can't", 'not', 'these', 'those', 'that', 'this', 'look',
+        'where', 'how many', 'how do you feel?', 'thank you', 'here it is!', 'it looks nice', 'nice', 'really', 'or', 'they', 'use', 'now', 'word', 'a lot', 'out',
+        'today', 'make', 'colour', 'weather', 'animal', 'game', 'new', 'in', 'on', 'under', 'come', 'go away', 'go out', 'close', 'open', 'read', 'write'}
 BBDIR = {'LS': 'little-seed/tai-nguyen-ls/bigbook', 'SD': 'seedling/tai-nguyen/bigbook'}
 
 # ---------- cấu hình theo unit (khoá = số unit trên web; Seedling U4 đã gộp vào U1 in) ----------
@@ -179,12 +182,28 @@ for L, (lv, C) in LV.items():
                         if not c.get('on') and c['en'] not in seen: seen.add(c['en']); sw.append(card(c))
         lines = [x for p in U['parts'] if p['day'] in ds for x in p['scenes']]
         S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
-        pics = uniq([w for w in sw if has_pic(w['img'])] or [w for w in U['words'] if has_pic(w['img'])])
-        if len(pics) < 3: pics = uniq(pics + [w for w in U['words'] if has_pic(w['img'])])
+        # (15/12, chị góp ý phiếu buổi 13 "quanh quẩn mỗi hình touch your nose") tranh nối: 3 TỪ KHÁC NGHĨA, tranh khác nhau;
+        # bỏ từ chức năng / động từ có tranh trùng ý (touch = tranh chạm mũi); buổi ôn không lặp từ của các buổi trước trong unit.
+        used = [w['en'] for x in sess.values() if x['unit'] == uk and x['n'] < k for w in (x['wb'].get('match') or x['wb'].get('zh', {}).get('match') or []) if 'en' in w]
+        used_img = {w['img'] for x in sess.values() if x['unit'] == uk and x['n'] < k for w in (x['wb'].get('match') or x['wb'].get('zh', {}).get('match') or [])}
+        ok = lambda w: has_pic(w['img']) and w['en'].lower() not in STOP
+        own = [w for w in sw if ok(w)]
+        rest = [w for w in U['words'] if ok(w) and w['img'] not in used_img and w['en'] not in used]
+        pics = uniq(own + rest)
+        if len(pics) < 3:   # thiếu thì thêm từ của unit, từ ít dùng trước
+            from collections import Counter
+            cnt = Counter(w['img'] for x in sess.values() if x['unit'] == uk and x['n'] < k for w in (x['wb'].get('match') or x['wb'].get('zh', {}).get('match') or []))
+            pics = uniq(pics + sorted([w for w in U['words'] if ok(w)], key=lambda w: (cnt[w['img']], -U['words'].index(w))))   # cùng số lần: từ học sau trước (buổi ôn trộn từ cả unit)
         if L == 'LS':
-            sc = next((x for x in lines if x['who'] != 'narr'), lines[0] if lines else None)
-            if sc is None: sc = U['parts'][min(len(U['parts']) - 1, k % max(1, len(U['parts'])))]['scenes'][0]
             m3 = pics[:3]
+            # tranh tô: câu có nhân vật nói, KHÔNG nhắc lại từ của phần nối; buổi ôn lấy cảnh của phần khác
+            pool = lines or [x for p in U['parts'][::-1] for x in p['scenes']]
+            used_sc = {x['wb']['scene']['en'] for x in sess.values() if x['unit'] == uk and x['n'] < k}
+            hit = lambda x: any(re.search(r'\b' + re.escape(w['en'].lower().rstrip('s')), x['en'].lower()) for w in m3)
+            good = lambda x: x['who'] != 'narr' and len(re.findall(r"[A-Za-z']+", x['en'])) >= 3 and '___' not in x['en']
+            sc = (next((x for x in pool if good(x) and x['en'] not in used_sc and not hit(x)), None)
+                  or next((x for x in pool if good(x) and x['en'] not in used_sc), None)
+                  or next((x for x in pool if x['who'] != 'narr' and x['en'] not in used_sc), None) or (pool[0] if pool else None))
             S['wb'] = {'scene': {'line': LA(sc['img']), 'en': sc['en'], 'zh': sc['zh']}, 'match': [{'img': w['img'], 'line': w['line'], 'en': w['en'], 'zh': w['zh']} for w in m3],
                        'order': [(i + 2) % len(m3) for i in range(len(m3))] if len(m3) > 1 else [0], 'photo': U['photo']}
         else:
