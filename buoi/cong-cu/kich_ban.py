@@ -111,7 +111,12 @@ def parse(path):
         if m:
             b = int(m.group(1))
             vai = m.group(2)
-            cur = sessions[b] = {'b': b, 'unit': unit, 'vai_buoi': vai, 'days': [int(x) for x in re.findall(r'\d+', m.group(3))],
+            u_b = unit
+            mo = re.match(r'^Ôn (U[\d–\-U]+)', vai)  # buổi ôn ghi rõ chặng (vd buổi 30 · Ôn U7–U8 nằm dưới tiêu đề Ôn U5–U6)
+            if unit and unit.get('on') and mo:
+                nums = [int(x) for x in re.findall(r'U(\d+)', mo.group(1))]
+                u_b = {'nhan': 'Ôn · Ôn ' + mo.group(1), 'units': nums, 'on': True}
+            cur = sessions[b] = {'b': b, 'unit': u_b,'vai_buoi': vai, 'days': [int(x) for x in re.findall(r'\d+', m.group(3))],
                                  'about': '', 'muc': [], 'loi_lop': '', 'bo': '', 'nha': '', 'cham': '', 'rows': []}
             nxt = lines[i + 1].strip() if i + 1 < len(lines) else ''
             cur['about'] = re.split(r'\.\s*Kế hoạch', nxt)[0].strip()

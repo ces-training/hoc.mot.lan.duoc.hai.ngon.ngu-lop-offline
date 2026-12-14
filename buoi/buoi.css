@@ -522,3 +522,13 @@ body.chieu .stage{aspect-ratio:auto;height:100vh}
 .hd .hd-l{display:flex;flex-direction:column;gap:12px}
 .hd .sent .tx .en{font-size:32px}.hd .sent .tx .zh{font-size:30px}.hd .sent .tx .py{font-size:17px}
 .fc .emo{flex:1;display:grid;place-items:center;font-size:110px;line-height:1}.zoom .emo{display:grid;place-items:center;font-size:260px;line-height:1.1}
+
+/* buổi ôn: chọn quyển trong màn đọc; góc lớp 2–3 quyển, có tên sách */
+.book .bks{position:absolute;left:900px;top:470px;width:346px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.book .bks button{border:0;padding:0;width:52px;height:40px;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 3px 0 rgba(58,42,26,.12);opacity:.55;cursor:pointer}
+.book .bks button img{width:100%;height:100%;object-fit:cover}
+.book .bks button.on{opacity:1;box-shadow:0 0 0 4px var(--yellow)}
+.goc .goc-g.n2,.goc .goc-g.n3{grid-template-rows:430px}
+.goc .goc-g.n2{grid-template-columns:1fr 1fr}.goc .goc-g.n3{grid-template-columns:1fr 1fr 1fr}
+.goc .goc-g.n2 .gc-call,.goc .goc-g.n3 .gc-call{top:452px}
+.goc .gc .gt{position:absolute;right:10px;top:10px;max-width:70%;background:var(--c);color:#fff;border-radius:14px;padding:4px 12px;font-family:var(--f-d);font-weight:800;font-size:22px;line-height:1.1;text-align:right}

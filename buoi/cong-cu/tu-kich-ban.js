@@ -235,6 +235,40 @@ function readingSet(role, bb, X, k, avail, hoi) {
   return out;
 }
 
+/* ---------- giờ đọc buổi ôn: nhiều quyển của chặng, con chọn quyển ----------
+   ① Bốn góc · Sách nào đây? (bìa các quyển ở góc; nghe 1 câu, đi bộ tới bìa quyển có câu đó; lượt cuối đứng vào góc quyển muốn đọc)
+   ② Quyển cả lớp chọn: lượt tiếng Anh con đọc trước máy (che chữ) · lượt tiếng Trung đọc to cùng máy
+   ③ Vòng quay trang cả chặng (trang trộn từ mọi quyển; đóng băng thành nhân vật, nói câu)
+   Buổi cuối khoá (ba mẹ dự): ba mẹ cùng chơi, ba mẹ đoán trang ở bước ③. */
+function readingOn(bbs, X, k, avail, fin) {
+  const a = Math.max(7, avail); let pre = a >= 12 ? 3 : 2, post = a >= 13 ? 3 : 2, wen = Math.max(2, Math.ceil((a - pre - post) * 0.6)), wzh = Math.max(1, a - pre - post - wen);
+  if (wen + wzh > 9) { post += wen + wzh - 9; wen = 5; wzh = 4; }
+  const P = p => ({ en: p.en, zh: p.zh, py: p.py, img: p.img, a_en: p.a_en, a_zh: p.a_zh });
+  const ansOf = bb => bb.pages.filter(p => !p.cover && !/\?\s*$/.test(p.en));
+  const corner = even(bbs, 4), names = bbs.map(b => b.title).join(' · ');
+  const chung = ['Vận động: đi bộ, không chạy; đứng tại chỗ khi làm động tác.'];
+  const base = (ph, id, type, t, p, vai, o) => ({ k, ph, id: 'doc-' + id, type, t, p, vai, ...o });
+  const ba = fin ? ' Ba mẹ đi cùng con.' : '';
+  const out = [];
+  out.push(base('pre', 'goc', 'goc', `Bốn góc · Sách nào đây?`, pre, 'giup', { lead: true, lang: 'xen',
+    items: corner.map(bb => ({ en: bb.title, zh: bb.title_zh, ten: bb.title, img: (bb.pages.find(p => !p.cover) || bb.pages[0]).img, calls: even(ansOf(bb), 4).map(P) })),
+    con: `Mỗi góc lớp dán một trang của ${corner.length} big book (có tên sách). Nghe một câu trong sách, đi bộ tới bìa quyển có câu đó, làm động tác và nói lại câu.${ba} Lượt cuối: mỗi đôi đứng vào góc quyển muốn đọc; góc đông nhất được đọc ở màn sau.`,
+    note: ['Bấm 🎲 Gọi: máy đọc một câu ngẫu nhiên của một quyển. Lượt 1 tiếng Anh, lượt 2 tiếng Trung (🔀). 👀 Đáp án khi cả lớp đã đứng vào góc.',
+      '★ Bạn nhỏ: chạm bìa, nói tên sách · ★★ Bạn lớn: nói lại cả câu.', ...(bbs.length > corner.length ? [`Ở góc là ${corner.length} quyển; màn sau chọn được mọi quyển của ${fin ? 'cả khoá' : 'chặng'}.`] : []), ...chung] }));
+  const books = bbs.map(bb => ({ title: bb.title, title_zh: bb.title_zh, thumb: (bb.pages.find(p => !p.cover) || bb.pages[0]).img, pages: bb.pages }));
+  const book = (lang, t, con, o, p) => base('while', 'doc-' + lang, 'book', t, p, 'nghe', { lang, books, title: books[0].title, title_zh: books[0].title_zh, con, ...o,
+    note: ['Chạm bìa nhỏ bên phải để chọn quyển cả lớp đã chọn ở màn trước. Đọc hết lượt tiếng Anh rồi mới sang lượt tiếng Trung, không trộn hai tiếng trên một trang.',
+      '★ Bạn nhỏ: chỉ tranh, nói từ cuối · ★★ Bạn lớn: nói cả câu trước máy.', `Các quyển: ${names}.`] });
+  out.push(book('en', `Con đọc trước máy · quyển cả lớp chọn`, fin ? 'Con cầm sách, chỉ cho ba mẹ và nói lời trang trước; máy đọc sau để kiểm tra.' : 'Chữ che. Mỗi trang một đôi nói trước theo trí nhớ, máy đọc sau để cả lớp kiểm tra. Bạn nhút nhát nói cùng bạn đôi.', { hide: true, off: true }, wen));
+  out.push(book('zh', `Đọc to cùng máy · 中文`, fin ? 'Lượt tiếng Trung: con và ba mẹ đọc to cùng máy, ngón tay chỉ chữ.' : 'Lượt tiếng Trung: cả lớp đọc to cùng máy, ngón tay chỉ chữ; bạn lớn lật trang.', { off: true }, wzh));
+  const mix = []; for (let i = 0; mix.length < 8 && i < 6; i++) for (const bb of bbs) { const an = even(ansOf(bb), 3); if (an[i] && mix.length < 8) mix.push(P(an[i])); }
+  out.push(base('post', 'quay', 'quay', `Vòng quay trang ${fin ? 'cả khoá' : 'cả chặng'}`, post, 'nghe', { lead: true, game: !fin, lang: 'en', items: even(mix, 8),
+    task: fin ? 'Con đóng băng, ba mẹ đoán trang!' : 'Đóng băng như nhân vật, nói câu!',
+    con: fin ? 'Bạn nhỏ bấm Quay. Trang dừng ở đâu: con đứng đóng băng thành nhân vật, ba mẹ đoán, con nói câu (lượt sau tiếng Trung).' : 'Bạn nhỏ bấm Quay. Trang của quyển nào trong chặng cũng có thể ra: cả lớp đóng băng thành nhân vật, nói câu, rồi gọi tên quyển (lượt sau tiếng Trung).',
+    note: ['Đổi tiếng sau mỗi 2 lượt (nút đổi tiếng).', '★ Bạn nhỏ: tạo dáng, nói từ · ★★ Bạn lớn: nói cả câu và tên quyển.', ...chung] }));
+  return out;
+}
+
 /* ---------- một buổi ---------- */
 function session(lv, b) {
   const s = KB[lv][b]; if (!s) return null;
@@ -245,7 +279,7 @@ function session(lv, b) {
   let MAN = [];
   s.rows.forEach((row, i) => { MAN.push(...rowToMan(row, X, i)); });
   const role = on ? null : /^Produce/.test(s.vai_buoi) ? 'D' : /^Practice/.test(s.vai_buoi) ? 'P' : /^Repeat/.test(s.vai_buoi) ? 'R' : /^Introduce/.test(s.vai_buoi) ? 'I' : null;
-  const bb = bigbook(lv, main);
+  const bb = bigbook(lv, main); let docOn = false;
   const isDoc = m => /^Nghe – chỉ sách|^Big book/.test(m.t.replace(/^Còn thời gian · /, ''));
   if (role && bb && MAN.some(isDoc)) {
     const k = MAN.find(isDoc).k, firstAt = MAN.findIndex(m => m.k === k);
@@ -265,6 +299,19 @@ function session(lv, b) {
     MAN = [...keep.slice(0, at < 0 ? keep.length : at), ...doc, ...keep.slice(at < 0 ? keep.length : at)];
     void firstAt;
   }
+  else if (on && MAN.some(isDoc)) {
+    // buổi ôn: giờ đọc 3 bước trên các quyển của chặng (cuối khoá: cả 12 quyển)
+    const fin = /cả khoá/i.test(s.vai_buoi);
+    const bbs = (fin ? Array.from({ length: 12 }, (_, i) => i + 1) : units).map(n => bigbook(lv, n)).filter(Boolean);
+    const k = MAN.find(isDoc).k;
+    const others = MAN.filter(m => m.k === k && !isDoc(m));
+    const avail = BUDGET[lv][k - 1] - others.filter(m => !m.du).reduce((x, m) => x + (m.p || 0), 0);
+    const doc = bbs.length ? readingOn(bbs, X, k, avail, fin) : [];
+    const keep = MAN.filter(m => !(m.k === k && isDoc(m)));
+    const lastIdx = keep.map((m, i) => [m, i]).filter(([m]) => m.k === k && !m.du).map(([, i]) => i).pop();
+    const at = lastIdx == null ? keep.findIndex(m => m.k > k) : lastIdx + 1;
+    if (doc.length) { MAN = [...keep.slice(0, at), ...doc, ...keep.slice(at)]; docOn = true; }
+  }
   else if (bb) MAN = MAN.map(m => isDoc(m) ? { ...m, type: 'book', lang: 'en', title: bb.title, title_zh: bb.title_zh, pages: bb.pages, lines: undefined, img: undefined } : m);
   // id không trùng
   const seen = {}; MAN.forEach(m => { seen[m.id] = (seen[m.id] || 0) + 1; if (seen[m.id] > 1) m.id += '-' + seen[m.id]; });
@@ -273,8 +320,8 @@ function session(lv, b) {
     .filter(k => MAN.some(m => m.k === k.n));
   const vaiB = /^Produce/.test(s.vai_buoi) ? 'nghe' : /^Introduce$/.test(s.vai_buoi) ? 'mau' : 'giup';
   const loi = s.loi_lop ? ` Lời lớp học mới: ${s.loi_lop}.` : '';
-  return { t: `Buổi ${b} · ${s.unit.nhan.replace(/^U(\d+)/, 'Unit $1')} · ${s.vai_buoi}`, vai: vaiB, days: s.days,
-    about: `${s.about}. ${s.muc.join(' ')}${loi}`.replace(/\.\./g, '.'), MAN, KHOI, docBB: !!(role && bb) };
+  return { t: `Buổi ${b} · ${(/cả khoá/i.test(s.vai_buoi) && s.unit.on ? 'Ôn · Cả khoá' : s.unit.nhan).replace(/^U(\d+)/, 'Unit $1')} · ${s.vai_buoi}`, vai: vaiB, days: s.days,
+    about: `${s.about}. ${s.muc.join(' ')}${loi}`.replace(/\.\./g, '.'), MAN, KHOI, docBB: !!(role && bb) || docOn };
 }
 
 module.exports = (from, to) => {

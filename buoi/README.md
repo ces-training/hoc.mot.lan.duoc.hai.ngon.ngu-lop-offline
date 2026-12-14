@@ -21,7 +21,11 @@ Màn "Nghe – chỉ sách" / "Big book" của kịch bản thành giờ đọc:
 | Produce | Mở ô bí mật | con kể trước máy, che chữ | Vòng quay trang |
 Trò lấy nguyên tắc và cách chơi từ Lingo Cub (Memory, Open the box, Spin wheel, Bingo, Four corners), dựng lại bằng
 tranh big book, nhân vật và màu CES. Giờ đọc giữ ngân sách phút của khối (màn ☆ của khối chuyển dự phòng khi thiếu giờ).
-Buổi ôn (Seedling 12, 29, 30, 47; buổi 48 hai lớp) giữ nguyên kịch bản, màn big book chỉ là sách để đọc.
+Buổi ôn (Seedling 12, 29, 30, 47; buổi 48 hai lớp) đọc trên nhiều quyển của chặng (buổi 48: cả 12 quyển), con chọn quyển:
+| ① Trước khi đọc | ② Trong khi đọc | ③ Sau khi đọc |
+|---|---|---|
+| Bốn góc · Sách nào đây? (mỗi góc một quyển; nghe câu, đi bộ tới quyển có câu đó; lượt cuối đứng vào góc quyển muốn đọc) | quyển cả lớp chọn (chạm bìa nhỏ để đổi quyển): con đọc trước máy, che chữ · rồi đọc to cùng máy tiếng Trung | Vòng quay trang cả chặng (trang trộn từ mọi quyển) |
+Buổi 48 ba mẹ cùng chơi; bước ③ ba mẹ đoán trang. Little Seed buổi 15, 31, 47 và 48: khối 6 dài 21′ (hơn khung 2′, chị Duyên đồng ý 14/12).
 Lời big book Unit 4–12: `cong-cu/kich-ban/bigbook-loi.json` (bản chị duyệt 13/11); tranh và giọng từng trang lấy trong kho.
 
 ## Nguyên tắc tổ chức buổi

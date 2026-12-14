@@ -41,7 +41,10 @@
   }
   load();
   const cur = () => MAN[S.i];
-  const ST = m => (S.st[m.id] = S.st[m.id] || init(m));
+  const useBook = (m, st) => { if (m.books) { const bk = m.books[Math.min(st.bi || 0, m.books.length - 1)]; m.pages = bk.pages; m.title = bk.title; m.title_zh = bk.title_zh; } return st; };
+  const ST = m => useBook(m, S.st[m.id] = S.st[m.id] || init(m));
+  MANS_FIX();
+  function MANS_FIX() { for (const lv of Object.values(D.lv)) for (const bu of Object.values(lv.buoi)) for (const m of bu.MAN) if (m.books && !m.pages) { m.pages = m.books[0].pages; } }
   function init(m) {
     const L = m.lang || 'en';
     switch (m.type) {
@@ -271,6 +274,7 @@
         `<div class="page-w"><img class="pic page${p.cover ? ' cv' : ''}${veil ? ' veil' : ''}" src="${esc(p.img)}" alt="">${veil ? '<div class="veil-q">?</div>' : ''}</div>` + `<div class="lines">${tx}</div>` +
         (st.q && p.q ? `<div class="bk-q">${esc(lit(p.q, l) || p.q.vi || '')}</div>` : '') +
         `<div class="pg">${ps.map((_, i) => `<i class="${i === st.p ? 'on' : ''}"></i>`).join('')}</div>` +
+        (m.books ? `<div class="bks">${m.books.map((bk, i) => `<button type="button" class="${i === (st.bi || 0) ? 'on' : ''}" data-bk="${i}" title="${esc(bk.title)}"><img src="${esc(bk.thumb || bk.pages[0].img)}" alt=""></button>`).join('')}</div>` : '') +
         `<div class="arrows"><button type="button" data-pg="-1">‹</button><button type="button" data-pg="1">›</button></div>`;
     },
     cua(m, st) {
@@ -368,8 +372,8 @@
         `<div class="wh-r">${it && st.show ? `<img class="wh-pic" src="${esc(it.img)}" alt="">${showLine(it, st.lang)}${m.task ? `<div class="task">🏃 ${esc(m.task)}</div>` : ''}` : `<div class="a-wait">${st.at < 0 ? '🎡 Bạn nhỏ bấm Quay!' : '⏳ …'}</div>`}</div>` + (m.game ? teams() : '');
     },
     goc(m, st) { // Bốn góc lớp: nghe câu, đi bộ tới góc có tranh đúng
-      const it = m.items[st.call], L = st.cl || (st.lang === 'xen' ? 'en' : st.lang);
-      return head(m) + `<div class="goc-g">${m.items.slice(0, 4).map((x, i) => `<div class="gc g${i}${st.show && i === st.call ? ' hit' : st.show ? ' dim' : ''}" style="--c:${COLORS[i]}"><i>${i + 1}</i><img src="${esc(x.img)}" alt=""></div>`).join('')}` +
+      const c0 = m.items[st.call], it = c0 && c0.calls && c0.calls.length ? c0.calls[st.ci || 0] : c0, L = st.cl || (st.lang === 'xen' ? 'en' : st.lang);
+      return head(m) + `<div class="goc-g n${Math.min(4, m.items.length)}">${m.items.slice(0, 4).map((x, i) => `<div class="gc g${i}${st.show && i === st.call ? ' hit' : st.show ? ' dim' : ''}" style="--c:${COLORS[i]}"><i>${i + 1}</i><img src="${esc(x.img)}" alt="">${x.ten ? `<b class="gt">${esc(x.ten)}</b>` : ''}</div>`).join('')}` +
         `<div class="gc-call">${it ? (st.show ? sent(it, '', '', L) : `<div class="a-wait">🔊 Nghe kỹ… đi bộ tới góc nào?</div>`) : `<div class="a-wait">🚶 Bấm 🎲 Gọi · đi bộ, không chạy</div>`}</div></div>`;
     },
     bingo(m, st) { // Bingo đứng: có tranh thì đứng lên làm động tác; đủ một hàng hô "Bingo!"
@@ -659,7 +663,8 @@
         if (a === 'qsay') { if (st.at >= 0) return say(m.items[st.at], st.lang); return; }
         return;
       case 'goc': {
-        if (a === 'ccall') { change(s => { s.n++; s.call = rnd(Math.min(4, m.items.length), s.call); s.show = false; s.cl = s.lang === 'xen' ? (s.n % 2 ? 'en' : 'zh') : s.lang; }); await sleep(250); return say(m.items[ST(m).call], ST(m).cl); }
+        if (a === 'ccall') { change(s => { s.n++; s.call = rnd(Math.min(4, m.items.length), m.items.length > 2 ? s.call : -1); const cs = m.items[s.call].calls; s.ci = cs && cs.length ? Math.floor(Math.random() * cs.length) : 0; s.show = false; s.cl = s.lang === 'xen' ? (s.n % 2 ? 'en' : 'zh') : s.lang; });
+          await sleep(250); const s2 = ST(m), c = m.items[s2.call]; return say(c.calls && c.calls.length ? c.calls[s2.ci] : c, s2.cl); }
         if (a === 'cshow') { if (st.call >= 0) { change(s => { s.show = true; }); chime(); } return; }
         return;
       }
@@ -731,6 +736,7 @@
       if (t.dataset.cmd != null) { const c = m.cmds[+t.dataset.cmd]; change(s => { s.c = +t.dataset.cmd; s.trap = false; s.show = false; }); (async () => { if (await say(c, 'en')) { await sleep(350); say(c, 'zh'); } })(); return; }
       if (t.dataset.fc != null) return showCard(+t.dataset.fc);
       if (t.dataset.pg) return turn(+t.dataset.pg);
+      if (t.dataset.bk != null && m.books) { seq++; stopAudio(); change(s => { s.bi = +t.dataset.bk; s.p = 0; s.rv = {}; s.q = false; }); return; }
       if (t.dataset.door != null) return openDoor(+t.dataset.door);
       if (t.dataset.tile != null) { const i = +t.dataset.tile; change(s => { if (!s.open.includes(i)) s.open = [...s.open, i]; }); blip(700, .08, 'triangle'); return; }
       if (t.dataset.ch != null) { const st = ST(m), i = +t.dataset.ch;
