@@ -21,7 +21,7 @@
      "goi": 3
     },
     {
-     "t": "Look! A man is at the door. He is very tall!|看！门口有一个男人。他个子很高！",
+     "t": "Look! A grandpa is at the door. He is very tall!|看！门口有一个爷爷。他个子很高！",
      "ai": "Anna",
      "goi": 1
     },
@@ -120,7 +120,7 @@
      "ai": "Bông"
     },
     {
-     "t": "These are crayons! My favourite! I feel excited!|这些是蜡笔！我最喜欢的！我感觉很兴奋！",
+     "t": "These are crayons! My favourite! I feel excited!|这些是蜡笔！是我最喜欢的！我感觉很兴奋！",
      "ai": "Leo",
      "goi": 5
     },
@@ -193,7 +193,7 @@
      "goi": 8
     },
     {
-     "t": "The mouse runs to the bathroom.|老鼠跑到卫生间。",
+     "t": "The mouse runs into the bathroom.|老鼠跑进了卫生间。",
      "ai": "kể"
     },
     {
