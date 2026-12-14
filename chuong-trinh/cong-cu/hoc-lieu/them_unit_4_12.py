@@ -222,16 +222,34 @@ for L, (lv, C) in LV.items():
             cand, _seen = [], set()
             for x in (lines or [s for p in U['parts'] for s in p['scenes']]):
                 if x['who'] != 'narr' and 3 <= len(x['en'].split()) <= 9 and '___' not in x['en'] and x['en'] not in _seen: _seen.add(x['en']); cand.append(x)
-            if not lines and cand: r = (k * 5) % len(cand); cand = cand[r:] + cand[:r]   # buổi ôn: không lặp câu của buổi đầu unit
-            # câu ✗ = câu đúng của một tranh KHÁC trong truyện (luôn đúng ngữ pháp; chị không phải sửa câu đổi từ như U1–3)
-            tick = []
-            for i, x in enumerate(cand[:3]):
-                ok = (i % 2 == 0); e = x['en']
-                if not ok:
-                    other = next((y for y in cand[3:] + cand[:i] if y['en'] != x['en'] and y['img'] != x['img']), None)
-                    if other: e = other['en']
-                    else: ok = True
-                tick.append({'img': x['img'], 'en': e, 'ok': ok, 'goc': x['en']})   # tranh màu gốc: tranh tách nét của cảnh đông chi tiết khó nhìn (chị góp ý 14/12)
+            if not lines and cand:   # buổi ôn: bỏ câu đã dùng ở các buổi trước của unit (còn đủ thì thôi)
+                old_t = {t['goc'] for x in sess.values() if x['unit'] == uk and x['n'] < k for t in x['wb']['en']['tick']}
+                new_c = [x for x in cand if x['en'] not in old_t]; cand = new_c if len(new_c) >= 3 else new_c + [x for x in cand if x not in new_c]
+            # câu ✗ (chị chốt 15/12): giữ câu đúng của tranh, đổi MỘT từ nhìn tranh là thấy sai: đồ vật (từ của unit) hoặc tên nhân vật.
+            # Đổi đồ vật thì giữ số ít/số nhiều và mạo từ a/an; không đổi được thì lấy câu khác trong buổi.
+            # cặp đổi nhìn tranh là thấy sai (cùng loại, cùng số, không sai ngữ pháp); tên bạn nhỏ KHÔNG đổi vì tranh hay có cả hai bạn
+            P = {'Mummy': 'Daddy', 'Daddy': 'Mummy', 'mother': 'father', 'father': 'mother', 'Grandpa': 'Grandma', 'Grandma': 'Grandpa',
+                 'water': 'milk', 'milk': 'water', 'juice': 'milk', 'cake': 'pizza', 'pizza': 'cake', 'apple': 'banana', 'banana': 'apple',
+                 'door': 'window', 'window': 'door', 'bed': 'sofa', 'sofa': 'bed', 'table': 'chair', 'chair': 'table',
+                 'dog': 'cat', 'cat': 'dog', 'duck': 'frog', 'frog': 'duck', 'fish': 'bird', 'bird': 'fish', 'ball': 'kite',
+                 'book': 'pen', 'pen': 'book', 'bag': 'box', 'happy': 'sad', 'sad': 'happy', 'sleepy': 'hungry', 'hungry': 'sleepy',
+                 'thirsty': 'sleepy', 'excited': 'sad', 'big': 'small', 'small': 'big', 'tall': 'small', 'hot': 'cold', 'cold': 'hot',
+                 'sunny': 'rainy', 'rainy': 'sunny', 'red': 'blue', 'blue': 'red', 'yellow': 'green', 'green': 'yellow',
+                 'one': 'three', 'two': 'three', 'three': 'two', 'four': 'two', 'five': 'two', 'eyes': 'ears', 'ears': 'eyes', 'hands': 'feet', 'feet': 'hands',
+                 'nose': 'mouth', 'mouth': 'nose', 'head': 'foot', 'cake.': 'pizza.', 'run': 'swim', 'swim': 'run', 'jump': 'fly', 'fly': 'jump'}
+            def doi(e):
+                for w, r in P.items():
+                    m = re.search(r'\b' + re.escape(w) + r'\b', e)
+                    if m and r not in e: return e[:m.start()] + r + e[m.end():], w, r
+                return None
+            tick, sai = [], False
+            for x in cand:
+                if len(tick) == 3: break
+                if len(tick) == 1 and not sai:
+                    d = doi(x['en'])
+                    if not d: continue
+                    tick.append({'img': x['img'], 'en': d[0], 'ok': False, 'goc': x['en']}); sai = True; continue
+                tick.append({'img': x['img'], 'en': x['en'], 'ok': True, 'goc': x['en']})   # tranh màu gốc (chị góp ý 14/12)
             for c in zc:
                 if c not in HZD: HZD[c] = hz_data(c)
             zm = [w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4][:3]
