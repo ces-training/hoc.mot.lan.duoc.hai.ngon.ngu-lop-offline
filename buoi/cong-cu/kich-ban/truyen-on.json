@@ -84,7 +84,7 @@
    { "t": "What colour is it? It's red!|它是什么颜色的？它是红色的！", "ai": "Xiaomei", "goi": 11 },
    { "t": "How many cakes? Ten cakes!|几个蛋糕？十个蛋糕！", "ai": "Vũ", "goi": 12 },
    { "t": "Oh no! Where is my cake?|哎呀！我的蛋糕在哪儿？", "ai": "Leo", "goi": 7 },
-   { "t": "Is it under the table? Puppy!|在桌子下面吗？小狗！", "ai": "Anna", "goi": 7 },
+   { "t": "Is it under the table? Oh, it's Puppy!|在桌子下面吗？啊，是小狗！", "ai": "Anna", "goi": 7 },
    { "t": "Touch your nose, Puppy! Ha ha!|小狗，摸摸鼻子！哈哈！", "ai": "Bông", "goi": 4 },
    { "t": "Happy birthday, Leo!|Leo，生日快乐！", "ai": "cả lớp", "goi": 12 }
   ] }
