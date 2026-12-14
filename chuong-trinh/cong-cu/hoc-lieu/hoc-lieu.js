@@ -55,18 +55,23 @@ const KIND = {
 
 /* ---------------- trang chủ ---------------- */
 function home() {
-  app.innerHTML = `<div class="top"><b>🖨 ${esc(H.title)} · Web dạy · Học liệu in</b><span class="sp"></span><a class="btn" href="${H.root}khai-giang/?lop=${LS ? 'ls' : 'sd'}">🎉 Buổi 0 · Khai giảng</a><a class="btn" href="${H.root}${H.web}/?gv=1">Web học của con</a>${LS ? '' : '<a class="btn" href="../">Web dạy 48 buổi</a>'}</div>
+  app.innerHTML = `<div class="top"><b>🖨 ${esc(H.title)} · Web dạy · Học liệu in</b><span class="sp"></span><a class="btn" href="${H.root}khai-giang/?lop=${LS ? 'ls' : 'sd'}">🎉 Buổi 0 · Khai giảng</a><a class="btn" href="${H.root}buoi/?lop=${LS ? 'ls' : 'sd'}&b=1">🧑‍🏫 Web dạy buổi 1–3</a><a class="btn" href="${H.root}${H.web}/?gv=1">Web học của con</a>${LS ? '' : '<a class="btn" href="../">Web dạy 48 buổi</a>'}</div>
   <div class="wrap">
-    <div class="note"><b>Mẫu Unit 1–3 (buổi 1–11) chờ chị duyệt.</b> Mở từng mục rồi bấm <b>In / Lưu PDF</b> (chọn khổ A4, lề "Không", bật "Đồ họa nền"). Tranh, từ, câu, big book, vè lấy đúng từ web học con đã gặp. Đồ của con không in chữ tiếng Việt.
+    <div class="note"><b>Unit ${H.units.filter(u => u.key !== 'on').map(u => u.key).join(', ')} · big book truyện ôn.</b> Mở từng mục rồi bấm <b>In / Lưu PDF</b> (chọn khổ A4, lề "Không", bật "Đồ họa nền"). Tranh, từ, câu, big book, vè lấy đúng từ web học con đã gặp. Đồ của con không in chữ tiếng Việt.
     ${LS ? 'Little Seed lớp offline có hiện chữ (NL-4).' : 'Sách bài tập Seedling: trang tiếng Anh khó hơn trang tiếng Trung (lớp đã có tiếng Anh Pre A1).'}</div>
-    ${H.units.map(u => `<div class="ucard"><h2>${esc(u.name)} · <span class="zh">${esc(u.name_zh)}</span></h2>
-      <div class="muted">Ngày web ${u.days[0]}–${u.days[u.days.length - 1]} · ${u.words.length} từ · truyện ${u.parts.length} phần · big book ${u.bb.map(b => esc(b.title)).join(', ')} · thủ công: ${esc(u.craft.name)}</div>
-      <div class="links">${Object.entries(KIND).filter(([k]) => k !== 'names' || u.key === '1').map(([k, [t, d]]) => `<a href="#/u/${u.key}/${k}" title="${esc(d)}">🖨 ${esc(t)}</a>`).join('')}</div>
-      <table class="ss"><tr><th>Buổi</th><th>Nội dung buổi</th><th>Ngày web</th><th>${LS ? 'Phiếu tô – dán' : 'Sách bài tập'}</th></tr>
+    ${H.units.map(u => `<div class="ucard"><h2>${u.only ? 'Truyện ôn · ' : ''}${esc(u.name)}${u.name_zh ? ` · <span class="zh">${esc(u.name_zh)}</span>` : ''}</h2>
+      <div class="muted">${u.only ? 'Big book in của truyện ôn: ' + u.bb.map(b => `buổi ${b.buoi} · ${esc(b.title)}`).join(' · ') : `Ngày web ${u.days[0]}–${u.days[u.days.length - 1]} · ${u.words.length} từ · truyện ${u.parts.length} phần · big book ${u.bb.map(b => esc(b.title)).join(', ')} · thủ công: ${esc(u.craft.name)}`}</div>
+      <div class="links">${Object.entries(KIND).filter(([k]) => (k !== 'names' || u.key === '1') && (!u.only || u.only.includes(k))).map(([k, [t, d]]) => `<a href="#/u/${u.key}/${k}" title="${esc(d)}">🖨 ${esc(t)}</a>`).join('')}</div>
+      ${u.only ? '' : `<table class="ss"><tr><th>Buổi</th><th>Nội dung buổi</th><th>Ngày web</th><th>${LS ? 'Phiếu tô – dán' : 'Sách bài tập'}</th></tr>
       ${H.sessions.filter(s => s.unit === u.key).map(s => `<tr><td><b>${s.n}</b></td><td>${esc(s.t.replace(/^Buổi \d+ trên lớp · /, ''))}<div class="muted">${esc(s.about)}</div></td><td>${s.days.join(', ')}</td>
-        <td><a href="#/b/${s.n}">🖨 Buổi ${s.n}</a><div class="muted">${LS ? 'tô tranh truyện · nối tranh · dán ảnh' : esc(s.wb.en.words.map(w => w.w).join(', ')) + ' · <span class="zh">' + esc(s.wb.zh.chars.join(' ')) + '</span>'}</div></td></tr>`).join('')}</table></div>`).join('')}
+        <td><a href="#/b/${s.n}">🖨 Buổi ${s.n}</a><div class="muted">${LS ? 'tô tranh truyện · nối tranh · dán ảnh' : esc(s.wb.en.words.map(w => w.w).join(', ')) + ' · <span class="zh">' + esc(s.wb.zh.chars.join(' ')) + '</span>'}</div></td></tr>`).join('')}</table>`}</div>`).join('')}
   </div>`;
 }
+
+/* bìa khung dán ảnh làm bằng trang in (truyện ôn, chị chọn 14/12): tranh bìa thu nhỏ + ô dán ảnh con */
+const coverFrame = b => `<div style="display:flex;gap:10mm;align-items:center;justify-content:center;width:100%;margin-bottom:6mm;height:118mm">${img(b.frame, 'max-height:112mm;max-width:150mm;border-radius:4mm')}
+  <div style="width:86mm;height:112mm;border:2mm solid #F2C14E;border-radius:6mm;padding:4mm;background:#fffdf5"><div style="height:100%;border:.6mm dashed #bbb;border-radius:3mm;display:flex;align-items:center;justify-content:center">
+  <svg viewBox="0 0 60 60" style="width:22mm;opacity:.35"><circle cx="30" cy="22" r="11" fill="none" stroke="#333" stroke-width="2.4"/><path d="M8 56 C 10 38, 50 38, 52 56" fill="none" stroke="#333" stroke-width="2.4"/></svg></div></div></div>`;
 
 /* ---------------- đồ dùng in theo unit ---------------- */
 function kit(u, kind) {
@@ -85,7 +90,7 @@ function kit(u, kind) {
     <div style="width:8mm;height:28mm;border:.4mm dashed #888;border-top:0;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div><div class="en" style="font-size:12pt">${esc(c.name)}</div></div>`).join('')}</div>`));
   if (kind === 'names') { const k4 = (u.craft.kids || u.chars.filter(c => ['bong', 'leo', 'anna', 'xiaomei'].includes(c.key))).slice(0, 4); const all = Array.from({ length: 8 }, (_, i) => k4[i % k4.length]);
     pg(`<div class="ph"><span>${tag('name tags')}</span>${ICON.scissors}</div><div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,66mm);gap:3mm">${all.map(c => `<div class="cut" style="border-radius:5mm;display:flex;align-items:center;gap:3mm;padding:3mm">${img(c.img, 'height:56mm')}<div><div class="en" style="font-size:16pt">My name is</div><div style="border-bottom:.5mm solid #333;height:12mm;width:50mm"></div><div class="zh" style="font-size:16pt;margin-top:3mm">我叫</div></div></div>`).join('')}</div>`); }
-  if (kind === 'bigbook') u.bb.forEach(b => { pg(`<div class="cell" style="height:100%">${b.cover ? `<div style="width:100%;margin-bottom:6mm">${img(b.cover, 'max-height:118mm;border-radius:4mm')}</div>` : ''}<div class="en" style="font-size:44pt;color:#C8372D">${esc(b.title)}</div><div class="zh" style="font-size:44pt;font-weight:700;margin-top:6mm">${esc(b.title_zh)}</div><div style="margin-top:10mm;font-size:14pt">${tag(u.name)} · Big Book</div></div>`, true);
+  if (kind === 'bigbook') u.bb.forEach(b => { pg(`<div class="cell" style="height:100%">${b.frame ? coverFrame(b) : ''}${b.cover ? `<div style="width:100%;margin-bottom:6mm">${img(b.cover, 'max-height:118mm;border-radius:4mm')}</div>` : ''}<div class="en" style="font-size:44pt;color:#C8372D">${esc(b.title)}</div><div class="zh" style="font-size:44pt;font-weight:700;margin-top:6mm">${esc(b.title_zh)}</div><div style="margin-top:10mm;font-size:14pt">${tag(u.name)} · Big Book</div></div>`, true);
     b.pages.forEach((p, i) => pg(`<div style="display:grid;grid-template-columns:1.25fr 1fr;height:100%;gap:6mm"><div class="cell">${img(p.img, 'max-height:175mm')}</div><div class="cell" style="align-items:flex-start;text-align:left">
       <div class="en" style="font-size:${p.en.length > 40 ? 26 : 34}pt;line-height:1.25">${esc(p.en).replace(/___/g, '<span style="display:inline-block;border-bottom:.8mm solid #333;width:45mm"></span>')}</div>
       <div class="zh" style="font-size:${p.zh.length > 14 ? 26 : 34}pt;font-weight:700;margin-top:8mm;line-height:1.3">${esc(p.zh).replace(/___/g, '<span style="display:inline-block;border-bottom:.8mm solid #333;width:40mm"></span>')}</div>
@@ -136,7 +141,55 @@ function craft(u) {
       <div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,48mm)">${c.nums.map(n => `<div class="cell"><div class="cut" style="width:44mm;height:44mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="en" style="font-size:30pt">${n.n}</div><div style="font-size:11pt">${esc(n.en)} <span class="zh">${esc(n.zh)}</span></div></div></div>`).join('')}</div>`); }
   if (c.kind === 'frame') pg(`<div style="text-align:center"><div class="en" style="font-size:26pt;color:#C8372D">Our Family Photos</div><div class="zh" style="font-size:22pt;font-weight:700">我们的家庭照片</div></div>
     <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5mm;height:240mm;margin-top:3mm">${c.slots.map(([en, zh]) => `<div style="border:1mm solid #F2C14E;border-radius:5mm;display:flex;flex-direction:column;padding:3mm">
-    <div style="flex:1;border:.5mm dashed #bbb;border-radius:3mm"></div><div style="text-align:center;margin-top:2mm"><span class="en" style="font-size:14pt">He / She is my ${esc(en)}.</span><br><span class="zh" style="font-size:14pt">他 / 她是我${esc(zh)}。</span></div></div>`).join('')}</div>`);
+    <div style="flex:1;border:.5mm dashed #bbb;border-radius:3mm"></div><div style="text-align:center;margin-top:2mm"><span class="en" style="font-size:14pt">He / She is my ${esc(en)}.</span><br><span class="zh" style="font-size:14pt">他 / 她是我${esc(zh)}。</span></div></div>`).join('')}</div>`);  if (c.kind === 'robot') robot(c);
+  if (c.kind === 'card') bcard(c);
+}
+
+/* Robo giấy (LS Unit 4): trang 1 thân Robo để tô và dán, trang 2 các chi tiết cắt sẵn (nhãn lấy đúng thẻ từ của unit) */
+function robot(c) {
+  const S = 'fill="#fff" stroke="#555" stroke-width="2"', D = 'stroke-dasharray="7 5"';
+  pg(`<div class="ph"><span>${tag('paper robot')}</span>${ICON.crayon}${ICON.glue}</div>
+    <svg viewBox="0 0 400 520" style="width:150mm;height:195mm;display:block;margin:2mm auto">
+      <rect x="105" y="6" width="190" height="150" rx="16" fill="none" stroke="#bbb" stroke-width="2" ${D}/>
+      <rect x="180" y="156" width="40" height="18" ${S}/>
+      <rect x="95" y="174" width="210" height="210" rx="22" ${S}/>
+      <circle cx="200" cy="235" r="30" ${S}/><circle cx="200" cy="235" r="12" ${S}/>
+      <rect x="130" y="290" width="140" height="60" rx="10" ${S}/>${[150, 180, 210, 240].map(x => `<circle cx="${x + 10}" cy="320" r="8" ${S}/>`).join('')}
+      <rect x="40" y="192" width="55" height="26" rx="8" ${S}/><rect x="305" y="192" width="55" height="26" rx="8" ${S}/>
+      <rect x="0" y="180" width="48" height="50" rx="10" fill="none" stroke="#bbb" stroke-width="2" ${D}/><rect x="352" y="180" width="48" height="50" rx="10" fill="none" stroke="#bbb" stroke-width="2" ${D}/>
+      <rect x="125" y="384" width="40" height="80" rx="8" ${S}/><rect x="235" y="384" width="40" height="80" rx="8" ${S}/>
+      <rect x="100" y="464" width="80" height="48" rx="10" fill="none" stroke="#bbb" stroke-width="2" ${D}/><rect x="220" y="464" width="80" height="48" rx="10" fill="none" stroke="#bbb" stroke-width="2" ${D}/>
+    </svg>
+    <div style="text-align:center"><div class="en" style="font-size:26pt">${esc(c.en)}</div><div class="zh" style="font-size:26pt;font-weight:700">${esc(c.zh)}</div></div>`);
+  const lab = p => `<div class="en" style="font-size:11pt;line-height:1.1">${esc(p.en)}</div><div class="zh" style="font-size:11pt">${esc(p.zh)}</div>`;
+  // cỡ chi tiết khớp ô dán trên thân Robo (thang 0,375 mm mỗi đơn vị): đầu 71 × 56 mm, bàn tay 18 mm, bàn chân 30 × 18 mm
+  const piece = (p, w, h, vw, vh, svg) => `<div class="cell" style="width:${Math.max(w, 18)}mm;margin:1.5mm"><svg viewBox="0 0 ${vw} ${vh}" style="width:${w}mm;height:${h}mm">${svg}</svg>${lab(p)}</div>`;
+  const P = Object.fromEntries(c.parts.map(p => [p.en, p]));
+  const cut = 'fill="#fff" stroke="#555" stroke-width="2.4" stroke-dasharray="8 5"', ln = 'fill="none" stroke="#555" stroke-width="2.4"';
+  const eye = piece(P.eye, 18, 18, 104, 104, `<circle cx="52" cy="52" r="48" ${cut}/><circle cx="52" cy="52" r="22" ${ln}/><circle cx="58" cy="46" r="7" fill="#555"/>`);
+  const ear = piece(P.ear, 13, 20, 88, 136, `<path d="M84 4 C 10 8, 4 128, 84 132 Z" ${cut}/><circle cx="60" cy="68" r="12" ${ln}/>`);
+  const hand = piece(P.hand, 18, 18, 136, 136, `<path d="M68 132 L68 88 C 20 84, 8 40, 30 10 L52 22 C 40 44, 52 64, 68 64 C 84 64, 96 44, 84 22 L106 10 C 128 40, 116 84, 68 88" ${cut}/>`);
+  const foot = piece(P.foot, 30, 18, 160, 96, `<path d="M20 4 L90 4 L90 50 C 140 50, 156 64, 156 92 L4 92 L4 20 C 4 10, 10 4, 20 4 Z" ${cut}/>`);
+  const set = `<div><div style="display:flex;justify-content:center;align-items:flex-end;margin-top:3mm">${piece(P.head, 71, 58, 360, 294, `<rect x="10" y="40" width="340" height="248" rx="36" ${cut}/><path d="M180 40 L180 16" ${ln}/><circle cx="180" cy="12" r="9" ${ln}/><rect x="34" y="64" width="292" height="200" rx="24" ${ln}/>`)}</div><div style="display:flex;justify-content:center;align-items:flex-end;margin-top:3mm">${piece(P.nose, 14, 13, 120, 112, `<path d="M60 8 L112 104 L8 104 Z" ${cut}/>`)}${piece(P.mouth, 40, 17, 224, 96, `<rect x="6" y="10" width="212" height="76" rx="30" ${cut}/>${[50, 90, 130, 170].map(x => `<path d="M${x} 20 L${x} 76" ${ln}/>`).join('')}`)}</div><div style="display:flex;justify-content:center;align-items:flex-end;margin-top:3mm">${eye}${eye}${ear}${ear}</div><div style="display:flex;justify-content:center;align-items:flex-end;margin-top:3mm">${hand}${hand}</div><div style="display:flex;justify-content:center;align-items:flex-end;margin-top:3mm">${foot}${foot}</div></div>`;
+  // 2 bộ chi tiết mỗi trang (2 con), cắt đôi theo vạch giữa
+  pg(`<div class="ph"><span>${tag('paper robot · cut out')}</span>${ICON.crayon}${ICON.scissors}</div><div style="display:grid;grid-template-columns:1fr 1fr"><div>${set}</div><div style="border-left:.5mm dashed #999">${set}</div></div>`);
+}
+
+/* Thiệp sinh nhật (SD Unit 5): A4 ngang gấp đôi; trang 1 mặt ngoài (sau | trước), trang 2 mặt trong (hộp quà để vẽ | dòng kẻ viết lời chúc) */
+function bcard(c) {
+  const fold = 'border-left:.6mm dashed #999';
+  const balloon = (x, col) => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="40" rx="26" ry="32" fill="none" stroke="#555" stroke-width="2.4"/><path d="M0 72 C 8 92, -8 108, 4 130" fill="none" stroke="#555" stroke-width="1.6"/></g>`;
+  pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%">
+    <div class="cell" style="justify-content:flex-end;padding-bottom:12mm"><svg viewBox="0 0 240 140" style="width:80mm">${balloon(60)}${balloon(120)}${balloon(180)}</svg>
+      <div style="display:flex;align-items:flex-end;gap:3mm;margin-top:10mm"><span class="en" style="font-size:18pt">From:</span><span style="border-bottom:.5mm solid #333;width:80mm;height:10mm;display:inline-block"></span></div></div>
+    <div class="cell" style="${fold}">${img(c.line, 'max-height:120mm;max-width:120mm;clip-path:inset(1.5%)')}
+      <div class="en" style="font-size:28pt;color:#C8372D;margin-top:4mm">${esc(c.en)}</div><div class="zh" style="font-size:26pt;font-weight:700;margin-top:2mm">${esc(c.zh)}</div></div></div>`, true);
+  pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%">
+    <div class="cell"><svg viewBox="0 0 300 300" style="width:115mm;height:115mm"><rect x="30" y="110" width="240" height="170" rx="10" fill="none" stroke="#555" stroke-width="3" stroke-dasharray="10 7"/>
+      <rect x="20" y="80" width="260" height="40" rx="8" fill="none" stroke="#555" stroke-width="3"/><path d="M150 80 C 110 20, 60 40, 100 78 M150 80 C 190 20, 240 40, 200 78" fill="none" stroke="#555" stroke-width="3"/></svg>
+      <div style="margin-top:2mm">${ICON.crayon}</div></div>
+    <div class="cell" style="${fold};align-items:flex-start;padding-left:8mm">${ICON.pencil}${guide('Happy birthday!', 125)}${guide('', 125)}${guide('', 125)}
+      <div class="zh" style="font-size:30pt;font-weight:700;margin-top:8mm">生日快乐！</div></div></div>`, true);
 }
 
 function reader(r, u) {
@@ -178,8 +231,9 @@ function wb(s) {
       ${z.match.map((x, i) => { const y = z.match[z.order[i]]; return `<div class="cell" style="height:30mm;flex-direction:row;justify-content:flex-end;gap:3mm">${img(x.img, 'max-height:28mm')}<span class="dot"></span></div><div></div>
       <div style="display:flex;align-items:center;gap:3mm"><span class="dot"></span><div><div class="zh" style="font-size:22pt;font-weight:700">${esc(y.zh)}</div><div class="py" style="font-size:12pt">${esc(y.py)}</div></div></div>`; }).join('')}</div></div>`);
 }
-function guide(t) {   // dòng kẻ 4 đường (đường chân chữ ở 11,4 mm), chữ mẫu xám để con tô
-  return `<svg viewBox="0 0 150 16" style="width:150mm;height:16mm;display:block"><line x1="0" x2="150" y1="3" y2="3" stroke="#9ec7e0" stroke-width=".3"/><line x1="0" x2="150" y1="7.6" y2="7.6" stroke="#e7b7b7" stroke-width=".25" stroke-dasharray="1.2 .8"/>
+function guide(t, w) {   // dòng kẻ 4 đường (đường chân chữ ở 11,4 mm), chữ mẫu xám để con tô; w = bề rộng (mm), mặc định 150
+  w = w || 150;
+  return `<svg viewBox="0 0 150 16" style="width:${w}mm;height:${(16 * w / 150).toFixed(1)}mm;display:block"><line x1="0" x2="150" y1="3" y2="3" stroke="#9ec7e0" stroke-width=".3"/><line x1="0" x2="150" y1="7.6" y2="7.6" stroke="#e7b7b7" stroke-width=".25" stroke-dasharray="1.2 .8"/>
     <line x1="0" x2="150" y1="11.4" y2="11.4" stroke="#e7b7b7" stroke-width=".3"/><line x1="0" x2="150" y1="15" y2="15" stroke="#9ec7e0" stroke-width=".3"/>
     ${t ? `<text x="2" y="11.4" font-size="11.5" fill="#BDBDBD" style="font-family:'Be Vietnam Pro',Arial,sans-serif;letter-spacing:1.4px">${t}</text>` : ''}</svg>`;
 }

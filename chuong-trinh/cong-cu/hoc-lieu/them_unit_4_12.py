@@ -1,0 +1,236 @@
+"""Học liệu in Unit 4–12 + big book in 6 truyện ôn cho lớp offline 48 buổi (Little Seed, Seedling) – chị Duyên chốt 14/12/2026.
+Cùng khuôn U1–3 (build_hoc_lieu.py) nhưng KHÔNG dựng lại U1–3: dữ liệu U1–3 đang chạy đã được vá sau build (chữ Trung, pinyin),
+nên công cụ này đọc hoc-lieu-data.js hiện có, thêm/thay đúng các unit và buổi được cấu hình bên dưới, giữ nguyên phần còn lại.
+  - Big book U4–12: lời đã duyệt (buoi/cong-cu/kich-ban/bigbook.json, có pinyin) + tranh, bìa khung ở tai-nguyen*/bigbook/uN/.
+  - Vè: lấy từ bước vè của web (giữ chữ hoa phách mạnh).
+  - Câu in trên thủ công, trang dán ảnh: chỉ câu đã duyệt (kịch bản 48 buổi, truyện, big book) – không thêm câu tiếng Trung mới.
+  - Seedling U1: big book thân thể đổi sang "Touch Your…" đã duyệt (bigbook.json sd/4), thay "This Is My Body" cũ (chị chọn 14/12).
+  - Truyện ôn (buoi/cong-cu/kich-ban/truyen-on-py.json, tranh buoi/tranh-on/<lớp><buổi>/): unit đặc biệt key "on", chỉ có big book in;
+    bìa là khung dán ảnh làm bằng trang in (tên truyện + ô ảnh + tranh bìa thu nhỏ), không vẽ thêm (chị chọn 14/12).
+Chạy ở gốc repo: python3 -I chuong-trinh/cong-cu/hoc-lieu/them_unit_4_12.py [thư mục hanzi-writer-data]
+"""
+import json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+# dùng lại các hàm của build_hoc_lieu.py (load_js, PY, lineart, the_chu, qr_svg, hz_data…) mà không chạy phần dựng U1–3
+_src = open(os.path.join(HERE, 'build_hoc_lieu.py'), encoding='utf-8').read()
+exec(compile(_src[:_src.index('\nfor L, C in LEVELS.items():')], os.path.join(HERE, 'build_hoc_lieu.py'), 'exec'))
+
+BB = json.load(open('buoi/cong-cu/kich-ban/bigbook.json', encoding='utf-8'))
+TON = json.load(open('buoi/cong-cu/kich-ban/truyen-on-py.json', encoding='utf-8'))
+BBDIR = {'LS': 'little-seed/tai-nguyen-ls/bigbook', 'SD': 'seedling/tai-nguyen/bigbook'}
+
+# ---------- cấu hình theo unit (khoá = số unit trên web; Seedling U4 đã gộp vào U1 in) ----------
+CFG = {
+    'LS': {
+        '4': dict(photo=('This is me!', '这是我！'),
+                  craft=dict(kind='robot', name='Robo giấy · I Have a Big Head!', mat='giấy bìa A4 (mẫu in trang sau), bút sáp, kéo đầu tròn, keo khô',
+                             steps=['Trước buổi: cô in trang Robo và trang chi tiết, cắt sẵn (hoặc bế sẵn) theo sĩ số; mỗi rổ nhóm một bộ.',
+                                    'Con tô màu thân Robo và các chi tiết: đầu, mắt, mũi, miệng, tai, tay, chân.',
+                                    'Con dán từng chi tiết lên thân Robo, vừa dán vừa nói: "I have two eyes! 我有两只眼睛！"',
+                                    'Bạn lớn chỉ cách một lần, không làm hộ. Phần trang trí thêm làm ở nhà.',
+                                    'Dùng Robo: đôi bạn chỉ từng bộ phận và nói câu; nhóm cầm Robo, mỗi bạn nói một câu cho một bộ phận.'],
+                             en='I have two eyes!', zh='我有两只眼睛！',
+                             parts=['head', 'eye', 'nose', 'mouth', 'ear', 'hand', 'foot'])),
+    },
+    'SD': {
+        '5': dict(photo=('Happy birthday, Leo!', 'Leo，生日快乐！'),
+                  craft=dict(kind='card', name='Thiệp sinh nhật cho Leo · Happy Birthday, Leo!', mat='giấy A4 (in 2 mặt, lật cạnh ngắn; hoặc in 2 tờ dán lưng vào nhau), bút sáp, bút chì',
+                             steps=['Trước buổi: cô in thiệp, gấp đôi theo nét đứt (bế sẵn theo sĩ số).',
+                                    'Con tô màu Leo ở mặt trước thiệp.',
+                                    'Mở thiệp: con vẽ món quà tặng Leo vào hộp quà.',
+                                    'Bạn lớn tô rồi tự viết "Happy birthday!" trên dòng kẻ; bạn nhỏ tô chữ mẫu. Viết tên mình ở dòng From.',
+                                    'Dùng thiệp: tặng Leo (rối tay), nói "Happy birthday, Leo! Leo，生日快乐！". Bạn lớn chỉ cách 1 lần, bạn nhỏ tự làm.'],
+                             en='Happy birthday, Leo!', zh='Leo，生日快乐！', who='leo')),
+    },
+}
+# Truyện ôn có big book in: buổi của từng lớp (truyen-on-py.json)
+ON = {'LS': ['48'], 'SD': ['12', '29', '30', '47', '48']}
+LV = {'LS': ('ls', LEVELS['LS']), 'SD': ('sd', LEVELS['SD'])}
+
+def read_hl(p):
+    s = open(p, encoding='utf-8').read()
+    return json.loads(s[s.index('=') + 1:s.rindex(';')])
+
+def bb_unit(L, k):   # big book đã duyệt của unit k (bìa khung + trang pN)
+    base = f'{BBDIR[L]}/u{k}/'
+    P = BB[LV[L][0]][str(k)]
+    pages = [{'en': p['en'], 'zh': p['zh'], 'py': p.get('py') or PY(p['zh']), 'img': base + f'p{i}.webp', 'line': ''} for i, p in enumerate(P) if i]
+    miss = [p['img'] for p in pages if not os.path.exists(p['img'])]
+    if miss: raise SystemExit(f'{L} U{k}: thiếu tranh big book {miss}')
+    for i, p in enumerate(pages, 1):   # giọng từng trang (web dạy dùng; trang in bỏ qua)
+        for l in ('en', 'zh'):
+            if os.path.exists(base + f'am/{l}_p{i}.mp3'): p['a_' + l] = base + f'am/{l}_p{i}.mp3'
+    b = {'title': P[0]['en'], 'title_zh': P[0]['zh'], 'pages': pages}
+    if os.path.exists(base + 'bia_khung.webp'): b['cover'] = base + 'bia_khung.webp'
+    return b
+
+def bb_on(L, b):    # big book truyện ôn (bìa = khung dán ảnh làm bằng trang in)
+    S = TON[LV[L][0]][b]; d = f'buoi/tranh-on/{LV[L][0]}{b}/'
+    pages = [{'en': p['en'], 'zh': p['zh'], 'py': p.get('py') or PY(p['zh']), 'img': d + f'p{i}.webp', 'line': ''} for i, p in enumerate(S['pages']) if i]
+    miss = [p['img'] for p in pages if not os.path.exists(p['img'])]
+    if miss: raise SystemExit(f'{L} truyện ôn buổi {b}: thiếu tranh {miss}')
+    return {'title': S['pages'][0]['en'], 'title_zh': S['pages'][0]['zh'], 'pages': pages, 'frame': d + 'bia.webp', 'buoi': int(b)}
+
+for L, (lv, C) in LV.items():
+    SD = load_js(C['data']); D = SD['days']; out = C['out']; web = C['web']
+    hl_path = f'{out}/hoc-lieu-data.js'; HLD = read_hl(hl_path)
+    def R(img):
+        if not img: return ''
+        return os.path.normpath(os.path.join(web, img)).replace('\\', '/')
+    def has_pic(p): return p and '/the/' not in p and os.path.exists(p)
+    def LA(p):   # tranh tô màu; tranh MỚI sinh: xoá viền đen do lọc cạnh ở mép ảnh (4 px)
+        if not has_pic(p): return ''
+        fn = f"{out}/to-mau/{hashlib.sha1(p.encode()).hexdigest()[:10]}.png"; new = not os.path.exists(fn)
+        r = lineart(p, out, '')
+        if new:
+            im = Image.open(fn).convert('L'); w, h = im.size; d = ImageDraw.Draw(im)
+            for box in ((0, 0, w, 3), (0, h - 4, w, h), (0, 0, 3, h), (w - 4, 0, w, h)): d.rectangle(box, fill=255)
+            im.convert('1').save(fn, optimize=True)
+        return r
+    def card(c):
+        img = R(c.get('img', ''))
+        moi = 'buoi/tranh-on/the/' + re.sub(r'\s+', '-', c['en'].lower().strip()) + '/p1.webp'   # thẻ đã vẽ tranh cho web dạy (thay thẻ chữ)
+        if (not img or not os.path.exists(img)) and os.path.exists(moi): img = moi
+        if not img or not os.path.exists(img):
+            slug = re.sub(r'[^a-z0-9]+', '_', c['en'].lower()).strip('_')[:30]
+            img = f"{web}/{'tai-nguyen-ls' if L == 'LS' else 'tai-nguyen'}/the/{slug}.webp"
+            if not os.path.exists(img): the_chu(c['en'], c.get('zh', ''), img)
+        return {'en': c['en'], 'zh': c.get('zh', ''), 'py': c.get('py') or PY(c.get('zh', '')), 'img': img, 'line': LA(img)}
+    def uniq(ws):
+        seen_i, o = set(), []
+        for w in ws:
+            if w['img'] in seen_i: continue
+            seen_i.add(w['img']); o.append(w)
+        return o
+    UNITS = {u['key']: u for u in HLD['units']}
+    for uk, cf in CFG[L].items():
+        days = sorted(int(k) for k, d in D.items() if str(d.get('unit')) == uk)
+        words, seen = [], set()
+        for n in days:
+            for s in D[str(n)]['steps']:
+                if s['type'] == 'the':
+                    for c in s['cards']:
+                        if c.get('on') or c['en'] in seen: continue
+                        seen.add(c['en']); words.append(card(c))
+        parts = []
+        for n in days:
+            if D[str(n)].get('kind') not in ('Phần', 'phan'): continue
+            tr = next((s for s in D[str(n)]['steps'] if s['type'] == 'truyen' and not s.get('lab')), None)
+            if not tr: continue
+            sc = tr.get('scenes') or tr.get('scenes_en')
+            parts.append({'day': n, 'title': tr.get('title', ''), 'scenes': [{'who': x['who'], 'img': R(x['img']), 'en': x['en'], 'zh': x.get('zh', ''), 'py': x.get('py') or PY(x.get('zh', ''))} for x in sc]})
+        # vè của unit trên web (bỏ vè chào đầu buổi)
+        ves, vseen = [], set()
+        for n in days:
+            for s in D[str(n)]['steps']:
+                if s['type'] == 've' and not re.search(r'chào', s.get('title', ''), re.I):
+                    key = tuple(x['en'] for x in s['lines'])
+                    if key in vseen: continue
+                    vseen.add(key); ves.append({'lines': [{'en': x.get('raw') or x['en'], 'zh': x['zh'], 'py': x.get('py') or PY(x['zh']), 'van': ''} for x in s['lines']]})
+        bbs = [bb_unit(L, uk)]
+        who = []
+        for p in parts:
+            for x in p['scenes']:
+                if x['who'] not in who and x['who'] in SD['who'] and x['who'] != 'narr': who.append(x['who'])
+        chars = [{'key': k, 'name': SD['who'][k][0], 'img': R(SD['who'][k][1]), 'line': LA(R(SD['who'][k][1]))} for k in who if os.path.exists(R(SD['who'][k][1]))]
+        strips, st_seen = [], set()
+        for p in parts:
+            for x in p['scenes']:
+                e = x['en'].strip()
+                if x['who'] == 'narr' or '___' in e or len(e.split()) < (2 if L == 'LS' else 3) or e in st_seen: continue
+                st_seen.add(e); strips.append({'en': e, 'zh': x['zh'], 'py': x['py']})
+        pics = uniq([w for w in words if has_pic(w['img'])])
+        check = []
+        for i, w in enumerate(pics[:6]):
+            others = [x for x in pics if x is not w]
+            o = [others[(i * 3 + 1) % len(others)], others[(i * 3 + 2) % len(others)]] if len(others) >= 2 else others
+            opts = [w] + [x for x in o if x is not w][:2]
+            r = i % 3; opts = opts[r:] + opts[:r]
+            check.append({'say': w['en'] if i < 3 else w['zh'], 'l': 'en' if i < 3 else 'zh', 'opts': [x['img'] for x in opts], 'ans': opts.index(w)})
+        readers = []
+        rd = SD['reader'].get(uk)
+        if rd:
+            url = PAGES + web + f'/#/reader/{uk}/1'
+            readers.append({'u': int(uk), 't': rd['t'], 'zh': rd['zh'], 'url': url, 'qr': qr_svg(url),
+                            'pages': [{'img': R(x['img']), 'en': x['en'], 'zh': x.get('zh', ''), 'py': x.get('py') or PY(x.get('zh', '')), 'part': x.get('part')} for x in rd['pages']]})
+        cr = dict(cf['craft'])
+        if cr['kind'] == 'robot':   # chi tiết Robo: nhãn lấy đúng thẻ từ của unit
+            W = {w['en']: w for w in words}
+            cr['parts'] = [{'en': k, 'zh': W[k]['zh'], 'py': W[k]['py']} for k in cr['parts']]
+        if cr['kind'] == 'card': cr['line'] = LA(R(SD['who'][cr['who']][1]))
+        tr0 = next(s for n in days for s in D[str(n)]['steps'] if s['type'] == 'truyen')
+        t_en, t_zh = tr0['title'].split(' · ')[0], (tr0.get('title_zh') or '').split(' · ')[0].strip()
+        UNITS[uk] = {'key': uk, 'name': f'Unit {uk} · {t_en}', 'name_zh': t_zh, 'days': days, 'words': words, 'pics': [w['img'] for w in uniq(words)],
+                     'chars': chars, 'bb': bbs, 've': ves, 'parts': parts, 'strips': strips[:12], 'check': check, 'readers': readers, 'craft': cr, 'photo': list(cf['photo'])}
+    # Seedling U1: big book thân thể "Touch Your…" đã duyệt thay "This Is My Body" cũ
+    if L == 'SD' and '1' in UNITS:
+        u1 = UNITS['1']; t4 = bb_unit('SD', 4)
+        u1['bb'] = [b for b in u1['bb'] if b['title'] not in ('This Is My Body', t4['title'])] + [t4]
+    # truyện ôn: một mục riêng, chỉ có big book in
+    UNITS['on'] = {'key': 'on', 'name': 'Review Stories', 'name_zh': '', 'only': ['bigbook'], 'days': [], 'words': [], 'pics': [], 'chars': [],
+                   'bb': [bb_on(L, b) for b in ON[L]], 've': [], 'parts': [], 'strips': [], 'check': [], 'readers': [], 'craft': None, 'photo': None}
+    order = lambda k: (k == 'on', int(k) if k.isdigit() else 99)
+    HLD['units'] = [UNITS[k] for k in sorted(UNITS, key=order)]
+    # sách bài tập / phiếu tô – dán theo buổi của các unit vừa thêm
+    UK = HLD['units']; sess = {s['n']: s for s in HLD['sessions']}; HZD = HLD.setdefault('hz', {})
+    for k in range(1, 49):
+        Lp = SD['lop'].get(str(k))
+        if not Lp: continue
+        uk = next((str(D[str(n)].get('unit')) for n in Lp['days'] if str(D[str(n)].get('unit')) in CFG[L]), None)
+        if not uk or k in sess and sess[k]['unit'] != uk: continue
+        U = UNITS[uk]; ds = Lp['days']
+        sw, seen = [], set()
+        for n in ds:
+            for s in D[str(n)]['steps']:
+                if s['type'] == 'the':
+                    for c in s['cards']:
+                        if not c.get('on') and c['en'] not in seen: seen.add(c['en']); sw.append(card(c))
+        lines = [x for p in U['parts'] if p['day'] in ds for x in p['scenes']]
+        S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
+        pics = uniq([w for w in sw if has_pic(w['img'])] or [w for w in U['words'] if has_pic(w['img'])])
+        if len(pics) < 3: pics = uniq(pics + [w for w in U['words'] if has_pic(w['img'])])
+        if L == 'LS':
+            sc = next((x for x in lines if x['who'] != 'narr'), lines[0] if lines else None)
+            if sc is None: sc = U['parts'][min(len(U['parts']) - 1, k % max(1, len(U['parts'])))]['scenes'][0]
+            m3 = pics[:3]
+            S['wb'] = {'scene': {'line': LA(sc['img']), 'en': sc['en'], 'zh': sc['zh']}, 'match': [{'img': w['img'], 'line': w['line'], 'en': w['en'], 'zh': w['zh']} for w in m3],
+                       'order': [(i + 2) % len(m3) for i in range(len(m3))] if len(m3) > 1 else [0], 'photo': U['photo']}
+        else:
+            wb = Lp.get('wb', ['', ''])
+            ew = [x.strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', wb[0])) if x.strip()]
+            zc = HAN.findall(wb[1] if len(wb) > 1 and not wb[1].startswith('(') else '')
+            if not ew or not zc:   # buổi ôn trong unit: lấy lại từ, chữ của các buổi trước
+                prev = [x for x in sorted(sess.values(), key=lambda s: s['n']) if x['unit'] == uk and x['n'] < k]
+                ew = ew or [w['w'] for x in prev for w in x['wb']['en']['words']][-3:]
+                zc = zc or [c for x in prev for c in x['wb']['zh']['chars']][-2:]
+            def pic_of(w):
+                for c in sw + U['words']:
+                    if re.search(r'\b' + re.escape(w.lower()), c['en'].lower()) and has_pic(c['img']): return c['img']
+                return ''
+            ewords = [{'w': w, 'img': pic_of(w)} for w in ew[:3]]
+            cand, _seen = [], set()
+            for x in (lines or [s for p in U['parts'] for s in p['scenes']]):
+                if x['who'] != 'narr' and 3 <= len(x['en'].split()) <= 9 and '___' not in x['en'] and x['en'] not in _seen: _seen.add(x['en']); cand.append(x)
+            if not lines and cand: r = (k * 5) % len(cand); cand = cand[r:] + cand[:r]   # buổi ôn: không lặp câu của buổi đầu unit
+            # câu ✗ = câu đúng của một tranh KHÁC trong truyện (luôn đúng ngữ pháp; chị không phải sửa câu đổi từ như U1–3)
+            tick = []
+            for i, x in enumerate(cand[:3]):
+                ok = (i % 2 == 0); e = x['en']
+                if not ok:
+                    other = next((y for y in cand[3:] + cand[:i] if y['en'] != x['en'] and y['img'] != x['img']), None)
+                    if other: e = other['en']
+                    else: ok = True
+                tick.append({'line': LA(x['img']), 'en': e, 'ok': ok, 'goc': x['en']})
+            for c in zc:
+                if c not in HZD: HZD[c] = hz_data(c)
+            zm = [w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4][:3]
+            S['wb'] = {'en': {'words': ewords, 'tick': tick}, 'zh': {'chars': zc[:2], 'match': [{'img': w['img'], 'zh': w['zh'], 'py': w['py']} for w in zm], 'order': [(i + 1) % len(zm) for i in range(len(zm))] if len(zm) > 1 else [0]}}
+        sess[k] = S
+    HLD['sessions'] = [sess[n] for n in sorted(sess)]
+    open(hl_path, 'w', encoding='utf-8').write('window.HL=' + json.dumps(HLD, ensure_ascii=False) + ';\n')
+    for fn in ('hoc-lieu.js', 'hoc-lieu.css'): open(f'{out}/{fn}', 'w', encoding='utf-8').write(open(os.path.join(HERE, fn), encoding='utf-8').read())
+    VER = hashlib.md5(b''.join(open(f'{out}/{fn}', 'rb').read() for fn in ('hoc-lieu-data.js', 'hoc-lieu.js', 'hoc-lieu.css'))).hexdigest()[:8]
+    idx = open(f'{out}/index.html', encoding='utf-8').read()
+    open(f'{out}/index.html', 'w', encoding='utf-8').write(re.sub(r'\?v=[0-9a-f]+', '?v=' + VER, idx))
+    print(L, 'unit', [(u['key'], len(u['words']), len(u['parts']), len(u['strips']), len(u['bb'])) for u in HLD['units']], 'buổi', [s['n'] for s in HLD['sessions']],
+          'thiếu nét', [c for c, v in HZD.items() if not v])

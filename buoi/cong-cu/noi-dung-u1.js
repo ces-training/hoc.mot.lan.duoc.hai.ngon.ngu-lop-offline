@@ -22,7 +22,7 @@ const wordsOf = u => Object.fromEntries(u.words.map(w => [w.en, { en: w.en, zh: 
 const cards = (W, list) => list.map(k => { if (!W[k]) throw new Error('Thiếu từ ' + k); return W[k]; });
 // cảnh truyện theo ngày web → trang sách
 const scenes = (u, days) => u.parts.filter(p => days.includes(p.day)).flatMap(p => p.scenes.map(s => ({ en: s.en, zh: s.zh, py: s.py, img: r(s.img), who: s.who })));
-const bbPages = (b, from, to, cover) => (cover ? [cover] : []).concat(b.pages.slice(from, to).map(p => ({ en: p.en, zh: p.zh, py: p.py, img: r(p.img) })));
+const bbPages = (b, from, to, cover) => (cover ? [cover] : []).concat(b.pages.slice(from, to).map(p => ({ en: p.en, zh: p.zh, py: p.py, img: r(p.img), ...(p.a_en ? { a_en: [r(p.a_en)] } : {}), ...(p.a_zh ? { a_zh: [r(p.a_zh)] } : {}) })));
 const veLines = (v, idx, mv) => idx.map((i, k) => ({ ...v.lines[i], mv: mv[k] || '' }));
 
 // lệnh vận động (lời lớp học + động tác) dùng chung
@@ -468,7 +468,7 @@ function seedling() {
           { h: 'Bảng con · tiếng Anh', words: ['arm', 'leg', 'toe'] }, { h: 'Bảng con · tiếng Trung', zh: true, words: ['个', '子'] }],
         con: 'Vẽ thanh, nói âm, viết bảng con.', note: ['Ôn thanh 1 và âm s trước (một bạn lớn dẫn ôn).'] },
 
-      ngheChi('nghe-chi', 6, 7, bbU4, bbPages(bbU4, 0, 7), 'mau', 'Đôi bạn lật big book mới, chỉ theo giọng đọc; gặp bộ phận nào thì chạm vào người mình.', ['Big book mới của Unit 4: lượt đầu chỉ nghe – chỉ.']),
+      ngheChi('nghe-chi', 6, 7, bbU4, bbPages(bbU4, 0, bbU4.pages.length), 'mau', 'Đôi bạn lật big book mới, chỉ theo giọng đọc; gặp bộ phận nào thì chạm vào người mình.', ['Big book mới của Unit 4: lượt đầu chỉ nghe – chỉ.']),
       { k: 6, id: 'ghep-u1', type: 'chon', t: 'Nhóm xếp tranh · Greeting', p: 5, vai: 'nghe', lead: true, off: true, lang: 'en', xep: true, items: S1.filter((_, i) => [1, 2, 7, 9, 11, 13].includes(i)), cue: 'Nhóm xếp tranh theo truyện!',
         con: 'Nhóm 4 bạn xếp thẻ tranh theo truyện, lần lượt nói câu của từng tranh.', note: ['Tắt chiếu, mỗi nhóm một bộ thẻ. Xong thì cô bấm 🔊 Câu tiếp để cả lớp kiểm tra.'] },
       { k: 6, id: 'lam', type: 'lam', t: 'Thủ công · ' + u.craft.name + ' (bước 1)', p: 8, vai: 'giup', off: true, img: W.body.img, ten: u.craft.name, mat: u.craft.mat, steps: u.craft.steps,
@@ -519,7 +519,7 @@ function seedling() {
         con: 'Nhóm diễn rối trước lớp, tự nói lời nhân vật; màn hiện tranh làm phông.', note: ['Lời che sẵn. Mỗi nhóm diễn 1 lượt tiếng Anh, 1 lượt tiếng Trung (bấm đổi tiếng).', 'Chấm 4 đầu ra Unit 1 (giao tiếp, đọc, thuyết trình, viết), 0–2 điểm mỗi đầu ra, ghi vào Bảng của cô.'] },
       { k: 6, id: 'body-show', type: 'chao', t: 'Body Show nhỏ với người giấy', p: 5, vai: 'nghe', lead: true, img: W.body.img, lines: [L('This is my body.', '这是我的身体。', 'Zhè shì wǒ de shēntǐ.'), L('Touch your knees!', '摸摸膝盖！', 'Mōmō xīgài!')],
         con: 'Từng con cầm người giấy giới thiệu "This is my body", ra một lệnh cho lớp; bạn lớn nói thêm 1 câu về tóc.', note: ['Mỗi con 30 giây, khán giả làm theo lệnh của bạn.'] },
-      ngheChi('nghe-chi', 6, 3, bbU4, bbPages(bbU4, 0, 7), 'nghe', 'Cả lớp đọc to theo giọng máy, chỉ ngón tay theo chữ.', []),
+      ngheChi('nghe-chi', 6, 3, bbU4, bbPages(bbU4, 0, bbU4.pages.length), 'nghe', 'Cả lớp đọc to theo giọng máy, chỉ ngón tay theo chữ.', []),
       { k: 6, id: 'kt', type: 'kt', t: 'Phiếu cuối unit · nghe và khoanh', p: 4, vai: 'nghe', off: true, items: u.check.map(c => ({ say: { t: c.say, l: c.l }, opts: c.opts.map(r), ans: c.ans })), cue: 'Nghe và khoanh vào phiếu!',
         con: 'Nghe, khoanh tranh đúng.', note: ['Tắt chiếu. Phát phiếu in, đọc mỗi câu 2 lần. Thu phiếu.'], print: [pr('sd', '#/u/1/check', 'Phiếu cuối Unit 1')] },
 

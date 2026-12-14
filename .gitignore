@@ -3,3 +3,6 @@ __pycache__/
 
 # lưới tranh gốc 4K của truyện ôn (lớn, chỉ để cắt lại khi cần)
 buoi/cong-cu/tranh-on-tho/
+
+# lưới tranh gốc 4K của mẫu thủ công (chỉ để cắt lại khi cần)
+chuong-trinh/cong-cu/hoc-lieu/tranh-tho/
