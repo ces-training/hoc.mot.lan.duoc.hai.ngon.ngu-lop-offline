@@ -4,8 +4,8 @@ Khoá Gemini chỉ qua biến môi trường GEMINI_API_KEY, không ghi vào kho
 
   GEMINI_API_KEY=... python3 buoi/cong-cu/giong_truyen_on.py [danh_sach.json]
 
-- Bông Leda · Leo Fenrir · Anna Laomedeia (nâng ×1,15) · Xiaomei Aoede (nâng) · Vũ Puck (nâng)
-  Lan老师 Erinome · ông Algenib · người kể và tên truyện: cô Hươu Sulafat
+- Bông Leda · Leo Fenrir · Anna Laomedeia (nâng ×1,15) · Xiaomei Aoede (nâng) · Vũ Zubenelgenubi (nâng)
+  Lan老师 Callirrhoe · ông Rasalgethi (bộ giọng chị Duyên chọn 13/11 trên trang chọn giọng) · người kể và tên truyện: cô Hươu Sulafat
 - "cả lớp": chồng 3 bản Bông + Leo + Anna, lệch nhau 30 ms.
 - Ghi buoi/giong/<l>_<md5>.mp3 và bảng buoi/cong-cu/giong-map-truyen.json (build.js đọc cả bảng này).
 """
@@ -17,8 +17,8 @@ import ia
 
 OUT = os.path.join(ROOT, 'buoi', 'giong'); MAP = os.path.join(HERE, 'giong-map-truyen.json')
 NANG = 1.15
-VOI = {'Bông': ('leda', 1), 'Leo': ('fenrir', 1), 'Anna': ('laomedeia', NANG), 'Xiaomei': ('aoede', NANG), 'Vũ': ('puck', NANG),
-       'Mrs Lan': ('erinome', 1), 'Grandpa': ('algenib', 1), 'kể': ('sulafat', 1), 'bìa': ('sulafat', 1)}
+VOI = {'Bông': ('leda', 1), 'Leo': ('fenrir', 1), 'Anna': ('laomedeia', NANG), 'Xiaomei': ('aoede', NANG), 'Vũ': ('zubenelgenubi', NANG),
+       'Mrs Lan': ('callirrhoe', 1), 'Grandpa': ('rasalgethi', 1), 'kể': ('sulafat', 1), 'bìa': ('sulafat', 1)}
 LOP = [('leda', 1, 0), ('fenrir', 1, 30), ('laomedeia', NANG, 60)]
 TRE = {'Bông', 'Leo', 'Anna', 'Xiaomei', 'Vũ', 'cả lớp'}
 STYLE = {('en', 'tre'): 'in English only, a cheerful young child speaking slowly and clearly, natural and expressive',
