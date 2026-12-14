@@ -533,9 +533,9 @@
 "goi": 12
 },
 {
-"en": "There are ten people!",
-"zh": "有十个人！",
-"py": "Yǒu shí ge rén!",
+"en": "There are six people!",
+"zh": "有六个人！",
+"py": "Yǒu liù ge rén!",
 "ai": "cả lớp",
 "goi": 12
 },
@@ -592,9 +592,9 @@
 "goi": 12
 },
 {
-"en": "Nine people. But where is Leo?",
-"zh": "九个人。可是Leo在哪儿？",
-"py": "Jiǔ ge rén. Kěshì Leo zài nǎr?",
+"en": "Five people. But where is Leo?",
+"zh": "五个人。可是Leo在哪儿？",
+"py": "Wǔ ge rén. Kěshì Leo zài nǎr?",
 "ai": "Anna",
 "goi": 7
 },
@@ -647,9 +647,9 @@
 "goi": 12
 },
 {
-"en": "Ten people… and one Puppy!",
-"zh": "十个人……还有一只小狗！",
-"py": "Shí ge rén… hái yǒu yì zhī xiǎogǒu!",
+"en": "Six people… and one Puppy!",
+"zh": "六个人……还有一只小狗！",
+"py": "Liù ge rén… hái yǒu yì zhī xiǎogǒu!",
 "ai": "cả lớp",
 "goi": 12
 }

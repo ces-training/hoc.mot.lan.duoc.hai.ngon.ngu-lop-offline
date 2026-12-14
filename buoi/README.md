@@ -61,3 +61,11 @@ Unit sau: thêm `noi-dung-u2.js` (cùng cấu trúc), thêm `<script src="data-u
 
 Giọng còn thiếu: tạo theo lô bằng Gemini TTS (khoá chị cấp, xoá sau khi dùng):
 `GEMINI_API_KEY=... python3 seedling/cong-cu/gemini/gen_audio.py buoi/cong-cu/giong-thieu.json buoi/giong buoi/cong-cu/giong-map.json`, rồi chạy lại build.
+
+
+## Truyện ôn, tranh và giọng (14/12/2026)
+- Lời: `cong-cu/kich-ban/truyen-on.json` (chị Duyên duyệt 14/12); pinyin tự sinh vào `truyen-on-py.json` bằng `kich_ban.py`.
+- Tranh: `tranh-on/<lớp><buổi>/pN.webp` (bia.webp là bìa). Vẽ lưới 3×3 bằng `cong-cu/ve_truyen_on.py` theo mô tả `kich-ban/ve-truyen-on.json` (Nano Banana 2.1, kèm tờ mẫu nhân vật); trang đông người ghép từ lớp nhân vật bằng `cong-cu/ghep_truyen_on.py`. Lưới gốc 4K ở `cong-cu/tranh-on-tho/` không đưa vào kho.
+- Thẻ từ trước dùng emoji (feel, right, right hand, a pair, nice): `tranh-on/the/<từ>/p1.webp`.
+- Giọng: màn buổi bằng `seedling/cong-cu/gemini/gen_audio.py` (giọng cô) → `giong/` + `cong-cu/giong-map.json`; truyện ôn theo vai bằng `cong-cu/giong_truyen_on.py` → `cong-cu/giong-map-truyen.json` (Bông Leda, Leo Fenrir, Anna Laomedeia nâng ×1,15, Xiaomei Aoede nâng, Vũ Puck nâng, Lan老师 Erinome, ông Algenib, người kể Sulafat; "cả lớp" chồng 3 giọng lệch 30 ms). Tất cả đã kiểm bằng chép lời.
+- Khung câu có chỗ trống (`___`) không thu giọng, không đọc máy.

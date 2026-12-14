@@ -29,7 +29,7 @@ for (const [dir, f] of [['little-seed', 'little-seed/little-seed-data.js'], ['se
   walk(SD);
 }
 // giọng của Buổi 0 (đã tạo ngày 12/11) và giọng riêng của web dạy buổi
-for (const [dir, mapf] of [['khai-giang', 'khai-giang/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map.json']]) {
+for (const [dir, mapf] of [['khai-giang', 'khai-giang/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map-truyen.json']]) {
   const mp = path.join(ROOT, mapf); if (!fs.existsSync(mp)) continue;
   for (const [k, f] of Object.entries(JSON.parse(fs.readFileSync(mp, 'utf8')))) { const i = k.indexOf(':'); add(k.slice(0, i), k.slice(i + 1), 'giong/' + f, dir); }
 }

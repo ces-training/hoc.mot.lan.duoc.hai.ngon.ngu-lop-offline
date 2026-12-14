@@ -49,7 +49,7 @@ function unitM(lv, k) {
   const words = [], seen = new Set();
   const addW = w => { const id = (w.en || '') + '|' + (w.zh || ''); if (seen.has(id) || !(w.img || w.e)) return; seen.add(id); words.push(w); };
   if (h) (h.words || []).forEach(w => w.img && addW({ en: w.en, zh: w.zh || '', py: w.py || '', img: r(w.img) }));
-  steps.filter(x => x.type === 'the').forEach(st => (st.cards || []).forEach(c => addW({ en: c.en, zh: c.zh, py: c.py, img: W_(lv, c.img), e: c.e || '', a_en: c.a_en ? [W_(lv, c.a_en)] : undefined, a_zh: c.a_zh ? [W_(lv, c.a_zh)] : undefined })));
+  steps.filter(x => x.type === 'the').forEach(st => (st.cards || []).forEach(c => addW({ en: c.en, zh: c.zh, py: c.py, img: W_(lv, c.img) || theMoi(c.en), e: c.e || '', a_en: c.a_en ? [W_(lv, c.a_en)] : undefined, a_zh: c.a_zh ? [W_(lv, c.a_zh)] : undefined })));
   // truyện: các phần theo thứ tự ngày web
   let parts = [];
   if (h && h.parts) parts = h.parts.map(p => p.scenes.map(x => ({ en: x.en, zh: x.zh, py: x.py, img: r(x.img), who: x.who })));
@@ -98,7 +98,9 @@ const partsIn = t => { const m = String(t).match(/phần\s*(\d+)(?:\s*[–-]\s*(
 const even = (a, n) => a.length <= n ? a : Array.from({ length: n }, (_, i) => a[Math.round(i * (a.length - 1) / (n - 1))]);
 
 /* ---------- câu trong kịch bản ---------- */
-const cau = row => row.cau.filter(x => x.en || x.zh).map(x => ({ en: x.en, zh: x.zh, py: x.py, ...(x.note ? { nt: x.note } : {}), ...(x.star ? { star: x.star } : {}) }));
+// bỏ nhãn ghi chú của kịch bản khỏi lời đọc: "U11: I like red!" → "I like red!", "… + 1 câu unit trước: …" → phần trước dấu +
+const sach = t => t && String(t).replace(/^U\d+\s*:\s*/, '').replace(/\s*\+\s*\d+\s*câu[^]*$/, '').trim();
+const cau = row => row.cau.filter(x => x.en || x.zh).map(x => ({ en: sach(x.en), zh: sach(x.zh), py: x.py && x.py.replace(/\s*\+\s*\d+\s*câu[^]*$/, ''), ...(x.note ? { nt: x.note } : {}), ...(x.star ? { star: x.star } : {}) }));
 const tu = row => row.cau.filter(x => x.kind === 'tu');
 const IC = [[/gậy/, '🦯'], [/đấm lưng/, '👵'], [/ru em|bế/, '👶'], [/tay lên miệng|suỵt/, '🤫'], [/chụp ảnh/, '📸'], [/tim/, '🫶'], [/vẫy/, '👋'], [/vỗ tay/, '👏'],
   [/nhảy/, '🦘'], [/chạy/, '🏃'], [/bay|vỗ cánh/, '🕊️'], [/bơi/, '🏊'], [/ngủ|ngáp/, '😴'], [/ăn/, '😋'], [/uống/, '🥤'], [/mưa/, '🌧️'], [/nắng/, '☀️'], [/gió/, '💨'], [/lạnh|run/, '🥶'],
@@ -321,6 +323,9 @@ function readingStory(lv, b, X, k, avail, fin) {
     note: ['Đổi tiếng sau mỗi 2 lượt (nút đổi tiếng).', '★ Bạn nhỏ: tạo dáng, nói từ · ★★ Bạn lớn: nói cả câu.', ...chung] }));
   return out;
 }
+
+// thẻ từ trước chỉ có emoji, nay có tranh vẽ (buoi/tranh-on/the/<từ>/p1.webp)
+function theMoi(en) { const f = 'tranh-on/the/' + String(en || '').toLowerCase().trim().replace(/\s+/g, '-') + '/p1.webp'; return exists(f) ? f : undefined; }
 
 /* ---------- một buổi ---------- */
 function session(lv, b) {
