@@ -8,41 +8,50 @@
     3,
     4
    ],
-   "t": "Who Is at the Door?|谁在门口？",
+   "t": "Grandpa Is Seven!|爷爷七岁！",
    "pages": [
     {
-     "t": "Good morning, class! Look at your family photos!|小朋友们，早上好！看看你们的家庭照片！",
-     "ai": "Mrs Lan",
-     "goi": 1
-    },
-    {
-     "t": "Oh no! My photo!|哎呀！我的照片！",
+     "t": "Good morning, Mrs Lan! Look at my family photo!|Lan老师，早上好！看我的家庭照片！",
      "ai": "Bông",
-     "goi": 3
-    },
-    {
-     "t": "Look! A grandpa is at the door. He is very tall!|看！门口有一个爷爷。他个子很高！",
-     "ai": "Anna",
      "goi": 1
     },
     {
-     "t": "Who is he?|他是谁？",
+     "t": "Who is she?|她是谁？",
      "ai": "Leo",
      "goi": 3
     },
     {
-     "t": "He is my grandpa!|他是我爷爷！",
+     "t": "She is my mother.|她是我妈妈。",
      "ai": "Bông",
      "goi": 3
     },
     {
-     "t": "Hello, kids! Bông, your photo!|小朋友们，你们好！Bông，你的照片！",
-     "ai": "Grandpa"
+     "t": "Who is he? He is very tall!|他是谁？他个子很高！",
+     "ai": "Anna",
+     "goi": 3
     },
     {
-     "t": "Thank you, Grandpa! Look at my family photo!|谢谢爷爷！看我的家庭照片！",
+     "t": "He is my older brother. He is nine.|他是我哥哥。他九岁。",
      "ai": "Bông",
      "goi": 3
+    },
+    {
+     "t": "Who is this little boy?|这个小男孩是谁？",
+     "ai": "Xiaomei",
+     "goi": 3
+    },
+    {
+     "t": "He is seven. He is… my grandpa!|他七岁。他是……我爷爷！",
+     "ai": "Bông"
+    },
+    {
+     "t": "Really? Ha ha!|真的吗？哈哈！",
+     "ai": "cả lớp",
+     "goi": 2
+    },
+    {
+     "t": "Look! Grandpa is at the door!|看！爷爷在门口！",
+     "ai": "Anna"
     },
     {
      "t": "Hello, Grandpa! How old are you?|爷爷，您好！您多大年纪了？",
@@ -55,24 +64,14 @@
      "goi": 2
     },
     {
-     "t": "Really? Ha ha! Try again, Grandpa!|真的吗？哈哈！爷爷，再说一次！",
-     "ai": "cả lớp",
-     "goi": 2
-    },
-    {
-     "t": "Touch your knees!|摸摸膝盖！",
-     "ai": "Mrs Lan",
+     "t": "Seven? Then… touch your toes, Grandpa!|七岁？那……爷爷，摸摸脚趾！",
+     "ai": "Bông",
      "goi": 4
     },
     {
-     "t": "Oh, my knees!|哎哟，我的膝盖！",
+     "t": "Oh, my knees! Ha ha!|哎哟，我的膝盖！哈哈！",
      "ai": "Grandpa",
      "goi": 4
-    },
-    {
-     "t": "Ha ha! Goodbye, Grandpa!|哈哈！爷爷再见！",
-     "ai": "cả lớp",
-     "goi": 1
     }
    ]
   },
