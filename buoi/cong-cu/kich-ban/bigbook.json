@@ -1,0 +1,1257 @@
+{
+"ls": {
+"4": [
+{
+"en": "I Have…",
+"zh": "我有……",
+"py": "Wǒ yǒu…"
+},
+{
+"en": "Look, Grandpa! I have a head.",
+"zh": "爷爷，你看！我有一个头。",
+"py": "Yéye, nǐ kàn! Wǒ yǒu yí gètóu."
+},
+{
+"en": "I have two eyes.",
+"zh": "我有两只眼睛。",
+"py": "Wǒ yǒu liǎng zhī yǎnjing."
+},
+{
+"en": "I have a mouth. Ha ha!",
+"zh": "我有一张嘴巴。哈哈！",
+"py": "Wǒ yǒu yì zhāng zuǐba. Hāhā!"
+},
+{
+"en": "I have a small nose.",
+"zh": "我有一个小小的鼻子。",
+"py": "Wǒ yǒu yí ge xiǎoxiǎo de bízi."
+},
+{
+"en": "I have two ears.",
+"zh": "我有两只耳朵。",
+"py": "Wǒ yǒu liǎng zhī ěrduo."
+},
+{
+"en": "I have two hands.",
+"zh": "我有两只手。",
+"py": "Wǒ yǒu liǎng zhī shǒu."
+},
+{
+"en": "I have two feet.",
+"zh": "我有两只脚。",
+"py": "Wǒ yǒu liǎng zhī jiǎo."
+},
+{
+"en": "Oh no! The nose!",
+"zh": "哎呀！鼻子呢？",
+"py": "Āiyā! Bízi ne?"
+},
+{
+"en": "Puppy! Touch your nose!",
+"zh": "小狗！摸摸鼻子！",
+"py": "Xiǎogǒu! Mō mō bízi!"
+},
+{
+"en": "Ha ha! Two noses!",
+"zh": "哈哈！两个鼻子！",
+"py": "Hāhā! Liǎng ge bízi!"
+},
+{
+"en": "Touch your nose, Grandpa!",
+"zh": "爷爷，摸摸鼻子！",
+"py": "Yéye, mō mō bízi!"
+},
+{
+"en": "I have a nose! Ha ha!",
+"zh": "我有鼻子了！哈哈！",
+"py": "Wǒ yǒu bízi le! Hāhā!"
+}
+],
+"5": [
+{
+"en": "I Am…",
+"zh": "我很……",
+"py": "Wǒ hěn…"
+},
+{
+"en": "How do you feel, Leo?",
+"zh": "Leo，你感觉怎么样？",
+"py": "Leo, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I am angry!",
+"zh": "我很生气！",
+"py": "Wǒ hěn shēngqì!"
+},
+{
+"en": "How do you feel, Anna?",
+"zh": "Anna，你感觉怎么样？",
+"py": "Anna, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I am sad.",
+"zh": "我很难过。",
+"py": "Wǒ hěn nánguò."
+},
+{
+"en": "How do you feel, Vũ?",
+"zh": "Vũ，你感觉怎么样？",
+"py": "Vũ, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I am tired.",
+"zh": "我很累。",
+"py": "Wǒ hěn lèi."
+},
+{
+"en": "How do you feel, Grandpa?",
+"zh": "爷爷，您感觉怎么样？",
+"py": "Yéye, nín gǎnjué zěnmeyàng?"
+},
+{
+"en": "Zzz… I am sleepy.",
+"zh": "呼……我很困。",
+"py": "Hū… wǒ hěn kùn."
+},
+{
+"en": "How do you feel, Puppy?",
+"zh": "小狗，你感觉怎么样？",
+"py": "Xiǎogǒu, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "Woof… I am scared!",
+"zh": "汪……我很害怕！",
+"py": "Wāng… wǒ hěn hàipà!"
+},
+{
+"en": "How do you feel, Bông?",
+"zh": "Bông，你感觉怎么样？",
+"py": "Bông, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I am hungry! Ha ha!",
+"zh": "我很饿！哈哈！",
+"py": "Wǒ hěn è! Hāhā!"
+},
+{
+"en": "Smile!",
+"zh": "笑一笑！",
+"py": "Xiào yi xiào!"
+},
+{
+"en": "I am happy!",
+"zh": "我很开心！",
+"py": "Wǒ hěn kāixīn!"
+}
+],
+"6": [
+{
+"en": "What Is This?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "Look! A new schoolbag!",
+"zh": "看！新书包！",
+"py": "Kàn! Xīn shūbāo!"
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "This is a book.",
+"zh": "这是书。",
+"py": "Zhè shì shū."
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "This is a pen.",
+"zh": "这是笔。",
+"py": "Zhè shì bǐ."
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "This is an eraser.",
+"zh": "这是橡皮。",
+"py": "Zhè shì xiàngpí."
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "This is a ruler! A big ruler!",
+"zh": "这是尺子！大大的尺子！",
+"py": "Zhè shì chǐzi! Dàdà de chǐzi!"
+},
+{
+"en": "What is this?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "This is… Puppy!",
+"zh": "这是……小狗！",
+"py": "Zhè shì… xiǎogǒu!"
+},
+{
+"en": "What is that?",
+"zh": "那是什么？",
+"py": "Nà shì shénme?"
+},
+{
+"en": "That is my pencil case!",
+"zh": "那是我的铅笔盒！",
+"py": "Nà shì wǒ de qiānbǐhé!"
+}
+],
+"7": [
+{
+"en": "Is It on the Bed?",
+"zh": "在床上吗？",
+"py": "Zài chuáng shàng ma?"
+},
+{
+"en": "Oh no! Where is my book?",
+"zh": "哎呀！我的书在哪儿？",
+"py": "Āiyā! Wǒ de shū zài nǎr?"
+},
+{
+"en": "Is it on the bed?",
+"zh": "在床上吗？",
+"py": "Zài chuáng shàng ma?"
+},
+{
+"en": "Not on the bed.",
+"zh": "不在床上。",
+"py": "Bú zài chuáng shàng."
+},
+{
+"en": "Is it on the sofa?",
+"zh": "在沙发上吗？",
+"py": "Zài shāfā shàng ma?"
+},
+{
+"en": "Not on the sofa.",
+"zh": "不在沙发上。",
+"py": "Bú zài shāfā shàng."
+},
+{
+"en": "Is it on the table?",
+"zh": "在桌子上吗？",
+"py": "Zài zhuōzi shàng ma?"
+},
+{
+"en": "Not on the table.",
+"zh": "不在桌子上。",
+"py": "Bú zài zhuōzi shàng."
+},
+{
+"en": "Is it on the chair?",
+"zh": "在椅子上吗？",
+"py": "Zài yǐzi shàng ma?"
+},
+{
+"en": "Not on the chair.",
+"zh": "不在椅子上。",
+"py": "Bú zài yǐzi shàng."
+},
+{
+"en": "Is it under the chair?",
+"zh": "在椅子下面吗？",
+"py": "Zài yǐzi xiàmiàn ma?"
+},
+{
+"en": "Yes! Here it is!",
+"zh": "对！在这儿！",
+"py": "Duì! Zài zhèr!"
+},
+{
+"en": "Thank you, Puppy!",
+"zh": "谢谢你，小狗！",
+"py": "Xièxie nǐ, xiǎogǒu!"
+}
+],
+"8": [
+{
+"en": "I Can…",
+"zh": "我会……",
+"py": "Wǒ huì…"
+},
+{
+"en": "I am a dog. I can run!",
+"zh": "我是狗。我会跑！",
+"py": "Wǒ shì gǒu. Wǒ huì pǎo!"
+},
+{
+"en": "I am a bird. I can fly!",
+"zh": "我是鸟。我会飞！",
+"py": "Wǒ shì niǎo. Wǒ huì fēi!"
+},
+{
+"en": "I am a fish. I can swim!",
+"zh": "我是鱼。我会游泳！",
+"py": "Wǒ shì yú. Wǒ huì yóuyǒng!"
+},
+{
+"en": "I am a rabbit. I can jump!",
+"zh": "我是兔子。我会跳！",
+"py": "Wǒ shì tùzi. Wǒ huì tiào!"
+},
+{
+"en": "I am a duck. I can run, fly and swim!",
+"zh": "我是鸭子。我会跑、会飞、会游泳！",
+"py": "Wǒ shì yāzi. Wǒ huì pǎo, huì fēi, huì yóuyǒng!"
+},
+{
+"en": "I am a dog. I can fly!",
+"zh": "我是小狗。我会飞！",
+"py": "Wǒ shì xiǎogǒu. Wǒ huì fēi!"
+},
+{
+"en": "Oh no!",
+"zh": "哎呀！",
+"py": "Āiyā!"
+},
+{
+"en": "I can't fly!",
+"zh": "我不会飞！",
+"py": "Wǒ bú huì fēi!"
+},
+{
+"en": "I can swim!",
+"zh": "我会游泳！",
+"py": "Wǒ huì yóuyǒng!"
+},
+{
+"en": "I am a mouse. I can run!",
+"zh": "我是老鼠。我会跑！",
+"py": "Wǒ shì lǎoshǔ. Wǒ huì pǎo!"
+},
+{
+"en": "Run, run, run!",
+"zh": "跑，跑，跑！",
+"py": "Pǎo, pǎo, pǎo!"
+},
+{
+"en": "I can run! I am happy!",
+"zh": "我会跑！我很开心！",
+"py": "Wǒ huì pǎo! Wǒ hěn kāixīn!"
+}
+],
+"9": [
+{
+"en": "I Like…",
+"zh": "我喜欢……",
+"py": "Wǒ xǐhuan…"
+},
+{
+"en": "Picnic time! What do you like, Leo?",
+"zh": "野餐啦！Leo，你喜欢什么？",
+"py": "Yěcān la! Leo, nǐ xǐhuan shénme?"
+},
+{
+"en": "I like bananas!",
+"zh": "我喜欢香蕉！",
+"py": "Wǒ xǐhuan xiāngjiāo!"
+},
+{
+"en": "What do you like, Anna?",
+"zh": "Anna，你喜欢什么？",
+"py": "Anna, nǐ xǐhuan shénme?"
+},
+{
+"en": "I like apples!",
+"zh": "我喜欢苹果！",
+"py": "Wǒ xǐhuan píngguǒ!"
+},
+{
+"en": "What do you like, Vũ?",
+"zh": "Vũ，你喜欢什么？",
+"py": "Vũ, nǐ xǐhuan shénme?"
+},
+{
+"en": "I like pizza!",
+"zh": "我喜欢比萨！",
+"py": "Wǒ xǐhuan bǐsà!"
+},
+{
+"en": "What do you like, Xiaomei?",
+"zh": "Xiaomei，你喜欢什么？",
+"py": "Xiaomei, nǐ xǐhuan shénme?"
+},
+{
+"en": "I like eggs!",
+"zh": "我喜欢鸡蛋！",
+"py": "Wǒ xǐhuan jīdàn!"
+},
+{
+"en": "What do you drink, Puppy?",
+"zh": "小狗，你喝什么？",
+"py": "Xiǎogǒu, nǐ hē shénme?"
+},
+{
+"en": "Woof! I drink… milk!",
+"zh": "汪！我喝……牛奶！",
+"py": "Wāng! Wǒ hē… niúnǎi!"
+},
+{
+"en": "What do you like, Bông?",
+"zh": "Bông，你喜欢什么？",
+"py": "Bông, nǐ xǐhuan shénme?"
+},
+{
+"en": "I like rice!",
+"zh": "我喜欢米饭！",
+"py": "Wǒ xǐhuan mǐfàn!"
+},
+{
+"en": "Picnic time! Yay!",
+"zh": "野餐啦！耶！",
+"py": "Yěcān la! Yē!"
+}
+],
+"10": [
+{
+"en": "It Is … Today",
+"zh": "今天……",
+"py": "Jīntiān…"
+},
+{
+"en": "What is the weather today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It is sunny today. It is hot!",
+"zh": "今天是晴天。很热！",
+"py": "Jīntiān shì qíngtiān. Hěn rè!"
+},
+{
+"en": "What is the weather today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It is windy today!",
+"zh": "今天刮风了！",
+"py": "Jīntiān guāfēng le!"
+},
+{
+"en": "What is the weather today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It is rainy today!",
+"zh": "今天下雨了！",
+"py": "Jīntiān xiàyǔ le!"
+},
+{
+"en": "It is cloudy today.",
+"zh": "今天多云。",
+"py": "Jīntiān duōyún."
+},
+{
+"en": "What is the weather today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It is snowy today?",
+"zh": "今天下雪了？",
+"py": "Jīntiān xiàxuě le?"
+},
+{
+"en": "No! It is not snowy! Ha ha!",
+"zh": "不是下雪！哈哈！",
+"py": "Bú shì xiàxuě! Hāhā!"
+},
+{
+"en": "It is sunny today! Let's play in the park!",
+"zh": "今天是晴天！我们去公园玩吧！",
+"py": "Jīntiān shì qíngtiān! Wǒmen qù gōngyuán wán ba!"
+},
+{
+"en": "Let's go home!",
+"zh": "回家吧！",
+"py": "Huíjiā ba!"
+}
+],
+"11": [
+{
+"en": "What Colour Is It?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "Look! What colour is it?",
+"zh": "看！它是什么颜色的？",
+"py": "Kàn! Tā shì shénme yánsè de?"
+},
+{
+"en": "It's green!",
+"zh": "它是绿色的！",
+"py": "Tā shì lǜsè de!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's red!",
+"zh": "它是红色的！",
+"py": "Tā shì hóngsè de!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's yellow!",
+"zh": "它是黄色的！",
+"py": "Tā shì huángsè de!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's blue!",
+"zh": "它是蓝色的！",
+"py": "Tā shì lánsè de!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's orange! Ha ha!",
+"zh": "它是橙色的！哈哈！",
+"py": "Tā shì chéngsè de! Hāhā!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's rainbow-coloured! Wow!",
+"zh": "它是彩虹色的！哇！",
+"py": "Tā shì cǎihóng sè de! Wā!"
+}
+],
+"12": [
+{
+"en": "How Many?",
+"zh": "几个？",
+"py": "Jǐ ge?"
+},
+{
+"en": "How many cakes?",
+"zh": "几个蛋糕？",
+"py": "Jǐ ge dàngāo?"
+},
+{
+"en": "Ten cakes!",
+"zh": "十个蛋糕！",
+"py": "Shí ge dàngāo!"
+},
+{
+"en": "How many friends?",
+"zh": "几个朋友？",
+"py": "Jǐ ge péngyou?"
+},
+{
+"en": "Ten friends! Ten cakes! Yay!",
+"zh": "十个朋友！十个蛋糕！耶！",
+"py": "Shí ge péngyou! Shí ge dàngāo! Yē!"
+},
+{
+"en": "How many cakes?",
+"zh": "几个蛋糕？",
+"py": "Jǐ ge dàngāo?"
+},
+{
+"en": "Nine cakes! Oh no!",
+"zh": "九个蛋糕！哎呀！",
+"py": "Jiǔ ge dàngāo! Āiyā!"
+},
+{
+"en": "How many dogs?",
+"zh": "几只狗？",
+"py": "Jǐ zhī gǒu?"
+},
+{
+"en": "Two dogs! Puppy and a big dog!",
+"zh": "两只狗！小狗和大狗！",
+"py": "Liǎng zhī gǒu! Xiǎogǒu hé dà gǒu!"
+},
+{
+"en": "How many cakes?",
+"zh": "几个蛋糕？",
+"py": "Jǐ ge dàngāo?"
+},
+{
+"en": "Eight cakes! Oh no!",
+"zh": "八个蛋糕！哎呀！",
+"py": "Bā ge dàngāo! Āiyā!"
+},
+{
+"en": "How many big cakes?",
+"zh": "几个大蛋糕？",
+"py": "Jǐ ge dà dàngāo?"
+},
+{
+"en": "One big cake! Happy birthday, Leo!",
+"zh": "一个大蛋糕！Leo，生日快乐！",
+"py": "Yí ge dà dàngāo! Leo, shēngrìkuàilè!"
+}
+]
+},
+"sd": {
+"4": [
+{
+"en": "Touch Your…",
+"zh": "摸摸……",
+"py": "Mō mō…"
+},
+{
+"en": "Look! The man is very tall!",
+"zh": "看！那个叔叔好高！",
+"py": "Kàn! Nà ge shūshu hǎo gāo!"
+},
+{
+"en": "Hello, kids! Touch your head!",
+"zh": "小朋友们好！摸摸头！",
+"py": "Xiǎopéngyoumen hǎo! Mō mō tóu!"
+},
+{
+"en": "Touch your shoulders!",
+"zh": "摸摸肩膀！",
+"py": "Mō mō jiānbǎng!"
+},
+{
+"en": "Touch your knees!",
+"zh": "摸摸膝盖！",
+"py": "Mō mō xīgài!"
+},
+{
+"en": "Oh, my knees!",
+"zh": "哎哟，我的膝盖！",
+"py": "Āiyō, wǒ de xīgài!"
+},
+{
+"en": "Open your mouth!",
+"zh": "张大嘴巴！",
+"py": "Zhāng dàzuǐba!"
+},
+{
+"en": "Look at your feet.",
+"zh": "看看你的脚。",
+"py": "Kànkan nǐ de jiǎo."
+},
+{
+"en": "I've got ten toes!",
+"zh": "我有十个脚趾！",
+"py": "Wǒ yǒu shí ge jiǎozhǐ!"
+},
+{
+"en": "Clap your hands!",
+"zh": "拍拍手！",
+"py": "Pāi pāishǒu!"
+},
+{
+"en": "Stamp your feet!",
+"zh": "跺跺脚！",
+"py": "Duò duòjiǎo!"
+},
+{
+"en": "Sorry, Grandpa!",
+"zh": "对不起，爷爷！",
+"py": "Duìbuqǐ, yéye!"
+},
+{
+"en": "Touch your toes!",
+"zh": "摸摸脚趾！",
+"py": "Mō mō jiǎozhǐ!"
+},
+{
+"en": "Ha ha! Long legs! It's fun!",
+"zh": "哈哈！长长的腿！真好玩！",
+"py": "Hāhā! Chángcháng de tuǐ! Zhēn hǎo wán!"
+}
+],
+"5": [
+{
+"en": "How Do You Feel?",
+"zh": "你感觉怎么样？",
+"py": "Nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "How do you feel, Leo?",
+"zh": "Leo，你感觉怎么样？",
+"py": "Leo, nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I feel sleepy.",
+"zh": "我感觉很困。",
+"py": "Wǒ gǎnjué hěn kùn."
+},
+{
+"en": "Happy birthday! How do you feel?",
+"zh": "生日快乐！你感觉怎么样？",
+"py": "Shēngrìkuàilè! Nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I feel excited!",
+"zh": "我感觉很兴奋！",
+"py": "Wǒ gǎnjué hěn xīngfèn!"
+},
+{
+"en": "Close your eyes, please.",
+"zh": "请闭上眼睛。",
+"py": "Qǐng bìshang yǎnjing."
+},
+{
+"en": "Wow! A toy dog! My favourite toy!",
+"zh": "哇！玩具狗！我最喜欢的玩具！",
+"py": "Wā! Wánjù gǒu! Wǒ zuì xǐhuan de wánjù!"
+},
+{
+"en": "How do you feel?",
+"zh": "你感觉怎么样？",
+"py": "Nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I'm hungry. I want cake!",
+"zh": "我饿了。我要蛋糕！",
+"py": "Wǒ è le. Wǒ yào dàngāo!"
+},
+{
+"en": "How do you feel?",
+"zh": "你感觉怎么样？",
+"py": "Nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I'm thirsty. I want water!",
+"zh": "我渴了。我要水！",
+"py": "Wǒ kě le. Wǒ yào shuǐ!"
+},
+{
+"en": "How do you feel?",
+"zh": "你感觉怎么样？",
+"py": "Nǐ gǎnjué zěnmeyàng?"
+},
+{
+"en": "I'm tired. Tell me a story, please!",
+"zh": "我累了。请给我讲个故事吧！",
+"py": "Wǒ lèi le. Qǐng gěi wǒ jiǎng ge gùshi ba!"
+}
+],
+"6": [
+{
+"en": "What Is This?",
+"zh": "这是什么？",
+"py": "Zhè shì shénme?"
+},
+{
+"en": "Close your eyes, Bông. What is this?",
+"zh": "Bông，闭上眼睛。这是什么？",
+"py": "Bông, bìshang yǎnjing. Zhè shì shénme?"
+},
+{
+"en": "It's a pencil!",
+"zh": "是铅笔！",
+"py": "Shì qiānbǐ!"
+},
+{
+"en": "Close your eyes, Anna. What is this?",
+"zh": "Anna，闭上眼睛。这是什么？",
+"py": "Anna, bìshang yǎnjing. Zhè shì shénme?"
+},
+{
+"en": "It's a crayon!",
+"zh": "是蜡笔！",
+"py": "Shì làbǐ!"
+},
+{
+"en": "Close your eyes, Vũ. What is this?",
+"zh": "Vũ，闭上眼睛。这是什么？",
+"py": "Vũ, bìshang yǎnjing. Zhè shì shénme?"
+},
+{
+"en": "These are scissors!",
+"zh": "这是剪刀！",
+"py": "Zhè shì jiǎndāo!"
+},
+{
+"en": "Close your eyes, Leo. What is this?",
+"zh": "Leo，闭上眼睛。这是什么？",
+"py": "Leo, bìshang yǎnjing. Zhè shì shénme?"
+},
+{
+"en": "It's… glue! Oh no!",
+"zh": "是……胶水！哎呀！",
+"py": "Shì… jiāoshuǐ! Āiyā!"
+},
+{
+"en": "What are these?",
+"zh": "这些是什么？",
+"py": "Zhè xiē shì shénme?"
+},
+{
+"en": "These are letters! L, E, O!",
+"zh": "这些是字母！L、E、O！",
+"py": "Zhè xiē shì zìmǔ! L, E, O!"
+},
+{
+"en": "Look at the board. Write your name!",
+"zh": "看黑板。写你的名字！",
+"py": "Kàn hēibǎn. Xiě nǐ de míngzi!"
+},
+{
+"en": "Those are our names!",
+"zh": "那些是我们的名字！",
+"py": "Nà xiē shì wǒmen de míngzi!"
+}
+],
+"7": [
+{
+"en": "Where Is Anna?",
+"zh": "Anna在哪儿？",
+"py": "Anna zài nǎr?"
+},
+{
+"en": "This is our new flat!",
+"zh": "这是我们的新家！",
+"py": "Zhè shì wǒmen de xīn jiā!"
+},
+{
+"en": "Let's play! Where is Anna?",
+"zh": "我们玩吧！Anna在哪儿？",
+"py": "Wǒmen wán ba! Anna zài nǎr?"
+},
+{
+"en": "Is she in the living room?",
+"zh": "她在客厅吗？",
+"py": "Tā zài kètīng ma?"
+},
+{
+"en": "No! It's Puppy!",
+"zh": "不是！是小狗！",
+"py": "Bú shì! Shì xiǎogǒu!"
+},
+{
+"en": "Is she in the dining room?",
+"zh": "她在餐厅吗？",
+"py": "Tā zài cāntīng ma?"
+},
+{
+"en": "No! It's Kitten!",
+"zh": "不是！是小猫！",
+"py": "Bú shì! Shì xiǎomāo!"
+},
+{
+"en": "Is she in the bedroom?",
+"zh": "她在卧室吗？",
+"py": "Tā zài wòshì ma?"
+},
+{
+"en": "No! It's Mummy!",
+"zh": "不是！是妈妈！",
+"py": "Bú shì! Shì māma!"
+},
+{
+"en": "Is she under the bed?",
+"zh": "她在床下面吗？",
+"py": "Tā zài chuáng xiàmiàn ma?"
+},
+{
+"en": "No! It's… my ball! It's right under the bed!",
+"zh": "不是她！是……我的球！就在床下面！",
+"py": "Bú shì tā! Shì… wǒ de qiú! Jiù zài chuáng xiàmiàn!"
+},
+{
+"en": "Where is Anna? Is she in the bathroom or in the kitchen?",
+"zh": "Anna在哪儿？她在卫生间还是在厨房？",
+"py": "Anna zài nǎr? Tā zài wèishēngjiān háishi zài chúfáng?"
+},
+{
+"en": "I'm here, Leo! Ha ha!",
+"zh": "Leo，我在这儿！哈哈！",
+"py": "Leo, wǒ zài zhèr! Hāhā!"
+}
+],
+"8": [
+{
+"en": "Can It Fly?",
+"zh": "它会飞吗？",
+"py": "Tā huì fēi ma?"
+},
+{
+"en": "Can we go on the boat?",
+"zh": "我们能坐船吗？",
+"py": "Wǒmen néng zuò chuán ma?"
+},
+{
+"en": "Yes, you can!",
+"zh": "能！",
+"py": "Néng!"
+},
+{
+"en": "Can the duck fly?",
+"zh": "鸭子会飞吗？",
+"py": "Yāzi huì fēi ma?"
+},
+{
+"en": "Yes, it can! Look at its wings!",
+"zh": "会！看它的翅膀！",
+"py": "Huì! Kàn tā de chìbǎng!"
+},
+{
+"en": "Can the frog fly?",
+"zh": "青蛙会飞吗？",
+"py": "Qīngwā huì fēi ma?"
+},
+{
+"en": "No, it can't. It can hop!",
+"zh": "不会。它会跳！",
+"py": "Bú huì. Tā huì tiào!"
+},
+{
+"en": "Can the mouse fly?",
+"zh": "老鼠会飞吗？",
+"py": "Lǎoshǔ huì fēi ma?"
+},
+{
+"en": "No, it can't. It can run!",
+"zh": "不会。它会跑！",
+"py": "Bú huì. Tā huì pǎo!"
+},
+{
+"en": "Can the polar bear swim?",
+"zh": "北极熊会游泳吗？",
+"py": "Běijíxióng huì yóuyǒng ma?"
+},
+{
+"en": "Yes, it can! Really!",
+"zh": "会！真的！",
+"py": "Huì! Zhēn de!"
+},
+{
+"en": "Can your daddy swim, Leo?",
+"zh": "Leo，你爸爸会游泳吗？",
+"py": "Leo, nǐ bàba huì yóuyǒng ma?"
+},
+{
+"en": "Oh no! Splash!",
+"zh": "哎呀！扑通！",
+"py": "Āiyā! Pūtōng!"
+},
+{
+"en": "Yes, he can! Ha ha!",
+"zh": "会！哈哈！",
+"py": "Huì! Hāhā!"
+}
+],
+"9": [
+{
+"en": "Do You Like…?",
+"zh": "你喜欢……吗？",
+"py": "Nǐ xǐhuan… ma?"
+},
+{
+"en": "Do you like bread, Vũ?",
+"zh": "Vũ，你喜欢面包吗？",
+"py": "Vũ, nǐ xǐhuan miànbāo ma?"
+},
+{
+"en": "Yes, I do! It looks nice!",
+"zh": "喜欢！看起来很好吃！",
+"py": "Xǐhuan! Kànqǐlai hěn hǎochī!"
+},
+{
+"en": "Do you like juice?",
+"zh": "你喜欢果汁吗？",
+"py": "Nǐ xǐhuan guǒzhī ma?"
+},
+{
+"en": "Yes, I do!",
+"zh": "喜欢！",
+"py": "Xǐhuan!"
+},
+{
+"en": "Do you like noodles?",
+"zh": "你喜欢面条吗？",
+"py": "Nǐ xǐhuan miàntiáo ma?"
+},
+{
+"en": "No, I don't.",
+"zh": "不喜欢。",
+"py": "Bù xǐhuan."
+},
+{
+"en": "Look! It looks nice!",
+"zh": "看！看起来很好吃！",
+"py": "Kàn! Kànqǐlai hěn hǎochī!"
+},
+{
+"en": "Mmm! I like noodles!",
+"zh": "嗯！我喜欢面条！",
+"py": "ǹg! Wǒ xǐhuan miàntiáo!"
+},
+{
+"en": "Do you like candy?",
+"zh": "你喜欢糖果吗？",
+"py": "Nǐ xǐhuan tángguǒ ma?"
+},
+{
+"en": "No, thank you! I don't like candy.",
+"zh": "不，谢谢！我不喜欢糖果。",
+"py": "Bù, xièxie! Wǒ bù xǐhuan tángguǒ."
+},
+{
+"en": "Do you like chips?",
+"zh": "你喜欢薯条吗？",
+"py": "Nǐ xǐhuan shǔtiáo ma?"
+},
+{
+"en": "Yes, I do!",
+"zh": "喜欢！",
+"py": "Xǐhuan!"
+},
+{
+"en": "Candy? Put a cross!",
+"zh": "糖果？画个叉！",
+"py": "Tángguǒ? Huà ge chā!"
+}
+],
+"10": [
+{
+"en": "What's the Weather Like?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "What's the weather like today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It's sunny and hot! Wear your hat!",
+"zh": "今天是晴天，很热！戴上帽子！",
+"py": "Jīntiān shì qíngtiān, hěn rè! Dài shàng màozi!"
+},
+{
+"en": "Ha ha! No coat, Leo!",
+"zh": "哈哈！Leo，不要穿外套！",
+"py": "Hāhā! Leo, bú yào chuān wàitào!"
+},
+{
+"en": "What's the weather like today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It's raining a lot. Here is your umbrella!",
+"zh": "下大雨了！给你雨伞！",
+"py": "Xià dàyǔ le! Gěi nǐ yǔsǎn!"
+},
+{
+"en": "Stay at home, please.",
+"zh": "今天在家里玩吧。",
+"py": "Jīntiān zài jiālǐ wán ba."
+},
+{
+"en": "What's the weather like today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It's cold and windy. Wear your coat!",
+"zh": "很冷，风很大！穿上外套！",
+"py": "Hěn lěng, fēng hěn dà! Chuān shàng wàitào!"
+},
+{
+"en": "What's the weather like today?",
+"zh": "今天天气怎么样？",
+"py": "Jīntiān tiānqì zěnmeyàng?"
+},
+{
+"en": "It's snowing!",
+"zh": "下雪了！",
+"py": "Xiàxuě le!"
+},
+{
+"en": "Let's go out and make a snowman!",
+"zh": "我们出去堆雪人吧！",
+"py": "Wǒmen chūqù duī xuěrén ba!"
+},
+{
+"en": "Smile, snowman!",
+"zh": "雪人，笑一笑！",
+"py": "Xuěrén, xiào yi xiào!"
+},
+{
+"en": "Go away, sun!",
+"zh": "太阳，走开！",
+"py": "Tài yang, zǒukāi!"
+}
+],
+"11": [
+{
+"en": "What Colour Is It?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "Look at the clothes!",
+"zh": "看这些衣服！",
+"py": "Kàn zhè xiē yīfu!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's brown. It's a brown jacket. Cool!",
+"zh": "它是棕色的！是一件棕色的夹克。真酷！",
+"py": "Tā shì zōngsè de! Shì yí jiàn zōngsè de jiākè. Zhēn kù!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's gold! A gold dress!",
+"zh": "它是金色的！一条金色的裙子！",
+"py": "Tā shì jīnsè de! Yì tiáo jīnsè de qúnzi!"
+},
+{
+"en": "What colour are they?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "They're white shorts!",
+"zh": "是白色的短裤！",
+"py": "Shì báisè de duǎnkù!"
+},
+{
+"en": "What colour are they?",
+"zh": "它们是什么颜色的？",
+"py": "Tāmen shì shénme yánsè de?"
+},
+{
+"en": "They're red and green socks! Ha ha!",
+"zh": "是红色和绿色的袜子！哈哈！",
+"py": "Shì hóngsè hé lǜsè de wàzi! Hāhā!"
+},
+{
+"en": "What colour is it?",
+"zh": "它是什么颜色的？",
+"py": "Tā shì shénme yánsè de?"
+},
+{
+"en": "It's silver! It's Mrs Lan's bag!",
+"zh": "银色的！是Lan老师的包！",
+"py": "Yínsè de! Shì Lan lǎoshī de bāo!"
+},
+{
+"en": "What colour do you like?",
+"zh": "你喜欢什么颜色？",
+"py": "Nǐ xǐhuan shénme yánsè?"
+},
+{
+"en": "I like gold!",
+"zh": "我喜欢金色！",
+"py": "Wǒ xǐhuan jīnsè!"
+}
+],
+"12": [
+{
+"en": "How Many Are There?",
+"zh": "有几个……？",
+"py": "Yǒu jǐ ge…?"
+},
+{
+"en": "It's the first of June! Let's have a party!",
+"zh": "今天是六月一日！我们开派对吧！",
+"py": "Jīntiān shì liùyuè yí rì! Wǒmen kāi pàiduì ba!"
+},
+{
+"en": "How many people are there?",
+"zh": "有几个人？",
+"py": "Yǒu jǐ ge rén?"
+},
+{
+"en": "There are nine people.",
+"zh": "有九个人。",
+"py": "Yǒu jiǔ ge rén."
+},
+{
+"en": "How many pairs of shoes are there?",
+"zh": "有几双鞋？",
+"py": "Yǒu jǐ shuāng xié?"
+},
+{
+"en": "There are nine pairs of shoes!",
+"zh": "有九双鞋！",
+"py": "Yǒu jiǔ shuāng xié!"
+},
+{
+"en": "How many rackets are there?",
+"zh": "有几个球拍？",
+"py": "Yǒu jǐ ge qiúpāi?"
+},
+{
+"en": "There are two rackets… and one tennis racket! Ha ha!",
+"zh": "有两个球拍……还有一个网球拍！哈哈！",
+"py": "Yǒu liǎng ge qiúpāi… hái yǒu yí ge wǎngqiú pāi! Hāhā!"
+},
+{
+"en": "How many cakes are there?",
+"zh": "有几个蛋糕？",
+"py": "Yǒu jǐ ge dàngāo?"
+},
+{
+"en": "There are ten cakes!",
+"zh": "有十个蛋糕！",
+"py": "Yǒu shí ge dàngāo!"
+},
+{
+"en": "Let's take a photo! How many people are there?",
+"zh": "我们拍照吧！有几个人？",
+"py": "Wǒmen pāizhào ba! Yǒu jǐ ge rén?"
+},
+{
+"en": "Nine people… and one Puppy! Ha ha!",
+"zh": "九个人……还有一只小狗！哈哈！",
+"py": "Jiǔ ge rén… hái yǒu yì zhī xiǎogǒu! Hāhā!"
+},
+{
+"en": "Happy Children's Day!",
+"zh": "六一儿童节快乐！",
+"py": "Liùyī értóngjié kuàilè!"
+}
+]
+}
+}

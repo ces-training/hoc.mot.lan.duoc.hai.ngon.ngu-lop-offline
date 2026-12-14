@@ -3,8 +3,26 @@
 Link: https://anh-trung-kids-ces.github.io/hoc.mot.lan.duoc.hai.ngon.ngu/buoi/?lop=ls&b=1 (`lop` = `ls` | `sd`, `b` = số buổi).
 Nối tiếp Buổi 0 (`khai-giang/`, nút "Buổi 1 ›"); trang học liệu in của hai lớp có nút "Web dạy buổi 1–3".
 
-**Làm từng unit, chị duyệt từng unit (12/11/2026).** Hiện có Unit 1 = buổi 1–3 của cả hai lớp
-(Seedling tuần 1–3 gồm Unit 1 Greeting + Unit 4 Body như khung v8.1).
+**Đủ 48 buổi cả hai lớp (14/12/2026).** Buổi 1–7 soạn tay (`cong-cu/noi-dung-u1.js`, `noi-dung-u2.js`, chị đã xem).
+Buổi 8–48 dựng THẲNG TỪ KỊCH BẢN ĐÃ CHỐT bằng `cong-cu/tu-kich-ban.js` (mỗi dòng bảng kịch bản = một màn, giữ khối, phút,
+vai cô, con dẫn, tắt chiếu, câu dùng). Sửa nội dung thì sửa kịch bản `cong-cu/kich-ban/LS48.md`, `SD48.md` rồi chạy:
+    python3 -W ignore buoi/cong-cu/kich_ban.py      (đọc kịch bản → JSON, sinh pinyin theo từ điển; cần jieba pycccedict pypinyin)
+    node buoi/cong-cu/build.js                      (ghép tranh, giọng → data-u3.js … data-u12.js)
+`data-uN.js` chứa nhóm buổi: u3 = 8–11, u4 = 12–15, … u12 = 44–48 (Seedling cùng số buổi).
+
+## Giờ đọc big book 3 bước (chị chốt 14/12/2026)
+Màn "Nghe – chỉ sách" / "Big book" của kịch bản thành giờ đọc: ① Trước khi đọc (trò vận động) → ② Trong khi đọc
+(cả lượt tiếng Anh rồi cả lượt tiếng Trung) → ③ Sau khi đọc (trò vận động; "Hỏi về con" cùng khối nối vào đây).
+| Vai buổi | ① Trước | ② Trong (EN rồi ZH) | ③ Sau |
+|---|---|---|---|
+| Introduce | Nhớ tranh | nghe – chỉ, dừng đoán 2 trang (tranh mờ) | Bốn góc lớp (đi bộ) |
+| Repeat | Mảnh ghép bí mật | đọc nhắc từng trang | Vòng quay trang · đóng băng thành tranh |
+| Practice | Xếp trang tiếp sức | đôi bạn đọc cho nhau, che chữ | Bingo đứng (phiếu in: `in-bingo.html?lop=ls&b=10`) |
+| Produce | Mở ô bí mật | con kể trước máy, che chữ | Vòng quay trang |
+Trò lấy nguyên tắc và cách chơi từ Lingo Cub (Memory, Open the box, Spin wheel, Bingo, Four corners), dựng lại bằng
+tranh big book, nhân vật và màu CES. Giờ đọc giữ ngân sách phút của khối (màn ☆ của khối chuyển dự phòng khi thiếu giờ).
+Buổi ôn (Seedling 12, 29, 30, 47; buổi 48 hai lớp) giữ nguyên kịch bản, màn big book chỉ là sách để đọc.
+Lời big book Unit 4–12: `cong-cu/kich-ban/bigbook-loi.json` (bản chị duyệt 13/11); tranh và giọng từng trang lấy trong kho.
 
 ## Nguyên tắc tổ chức buổi
 Tài liệu "GrapeSEED và Budding Bean: nguyên tắc tổ chức buổi học offline" (Docs, 12/11/2026). Tóm tắt:
@@ -24,7 +42,9 @@ từ (thẻ tranh) chỉ đi kèm văn bản dạy ngay sau; vai cô theo buổi
 chao · song (YouTube) · ve (vè, nhịp, hát to – nhỏ, đổi tiếng) · hoi (hỏi – đáp mẫu) · flash (thẻ tranh, "Cô trước" / "Con trước")
 · book (truyện, big book; che chữ; câu hỏi theo trang) · cua (Cửa lớp thần kỳ / chào đúng người) · chon (chỉ tranh; `xep` = xếp tranh theo thứ tự)
 · says (Leo says / Xiaomei says) · cau (cầu nối Leo – Xiaomei; `pdn` = Phiên dịch nhí) · dien (diễn, kịch, có vai) · move (chuyển tiếp vận động)
-· lam (làm tay, tắt chiếu, link trang in) · nghi (đồng hồ nghỉ) · tong (tổng kết, việc ở nhà) · kt (phiếu cuối unit nghe – khoanh) · chu (chữ và âm).
+· lam (làm tay, tắt chiếu, link trang in) · nghi (đồng hồ nghỉ) · tong (tổng kết, việc ở nhà) · kt (phiếu cuối unit nghe – khoanh) · chu (chữ và âm)
+· nho (Nhớ tranh) · ghep (Mảnh ghép bí mật) · hop (Mở ô bí mật) · quay (Vòng quay) · goc (Bốn góc lớp) · bingo (Bingo đứng) · hd (hoạt động chung theo kịch bản).
+Màn có `ph` = pre | while | post hiện nhãn bước đọc; sách có `doan` (trang che tranh để đoán) và `nhac` (dừng cho con nhắc).
 
 Lời cô bên phải: Việc của con, vai cô, câu trên màn, ô "Chưa dạy màn này" (chấm đỏ trên dải khối, danh sách hiện ở màn tổng kết).
 📺 Cửa sổ chiếu (`?chieu`) đi theo màn của cô; 🎙 thu giọng cô dùng chung kho với Buổi 0.

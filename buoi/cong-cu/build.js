@@ -56,7 +56,9 @@ function attach(o) {
   if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
   if (Array.isArray(o)) return o.forEach(attach);
   if (typeof o.en === 'string' || typeof o.zh === 'string') {
-    const e = resolve('en', o.en, o.pe), z = resolve('zh', o.zh, o.pz);
+    // giọng đã gắn sẵn (big book từng trang) thì giữ nguyên
+    const keep = l => Array.isArray(o['a_' + l]) && o['a_' + l].length ? (stat.file++, { a: o['a_' + l], m: 'file' }) : null;
+    const e = keep('en') || resolve('en', o.en, o.pe), z = keep('zh') || resolve('zh', o.zh, o.pz);
     if (e) { o.a_en = e.a; o.m_en = e.m; } if (z) { o.a_zh = z.a; o.m_zh = z.m; }
     delete o.pe; delete o.pz;
   }

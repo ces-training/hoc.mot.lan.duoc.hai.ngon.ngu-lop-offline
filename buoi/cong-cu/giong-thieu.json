@@ -1,155 +1,247 @@
 [
  [
   "en",
-  "Leo, Leo, that's my name!"
+  "+ 1 câu hỏi của unit trước"
  ],
  [
   "en",
-  "An, An, that's my name!"
+  "It is cold!"
  ],
  [
   "en",
-  "Let's go!"
+  "It is rainy!"
  ],
  [
   "en",
-  "Stand up!"
+  "It is windy!"
  ],
  [
   "en",
-  "Listen!"
+  "What's the weather like today?"
  ],
  [
   "en",
-  "Where is Puppy?"
+  "It is hot! It is cold!"
  ],
  [
   "en",
-  "see you"
+  "It is rainy."
  ],
  [
   "en",
-  "good night"
+  "Good morning, Mrs ___!"
  ],
  [
   "en",
-  "Who do you say good morning to?"
+  "It's cold today. Wear your coat, please!"
  ],
  [
   "en",
-  "all"
+  "Open your umbrella!"
  ],
  [
   "en",
-  "Woof!"
+  "It's sunny and hot today!"
  ],
  [
   "en",
-  "Good night, ___!"
+  "Hello, everyone! It's cold and windy today. I'm wearing my coat and my hat."
  ],
  [
   "en",
-  "Who do you say good night to?"
+  "What colour do you like? – I like brown."
  ],
  [
   "en",
-  "Hello, friends!"
+  "It's a brown jacket!"
  ],
  [
   "en",
-  "Hello! I'm An."
+  "Where are my glasses? – Are they in your bag?"
  ],
  [
   "en",
-  "Who do you say good morning to at school?"
+  "What colour is it? – It's blue!"
  ],
  [
   "en",
-  "Hello! I'm Bông."
+  "Touch red!"
  ],
  [
   "en",
-  "Hello! I'm Leo."
+  "Touch blue!"
  ],
  [
   "en",
-  "Good morning! I'm Anna."
+  "Point to yellow!"
  ],
  [
   "en",
-  "Good morning! I'm Xiaomei."
+  "Touch green!"
  ],
  [
   "en",
-  "Hello! I'm ___."
+  "Red and yellow, blue and green,"
  ],
  [
   "en",
-  "Find a friend!"
+  "What colour is it? – It's blue."
  ],
  [
   "en",
-  "Touch your head!"
+  "Red and yellow make…? Orange!"
  ],
  [
   "en",
-  "Is your hair long?"
+  "Red and yellow make orange!"
  ],
  [
   "en",
-  "Touch your shoulders!"
+  "A white puppy!"
  ],
  [
   "en",
-  "Touch your knees!"
+  "It's a rainbow! Red, yellow, blue!"
  ],
  [
   "en",
-  "Touch your arms!"
+  "Hello, everyone! Look! It's a rainbow! I like red. What colour do you like?"
  ],
  [
   "en",
-  "TOUCH your HEAD and TOUCH your NOSE!"
+  "It's blue!"
  ],
  [
   "en",
-  "CLAP your HANDS and COUNT your TOES!"
+  "Pink or gold? – Gold!"
  ],
  [
   "en",
-  "___, ___, STAMP your FEET!"
+  "Pink or gold?"
  ],
  [
   "en",
-  "This is my head."
+  "What are you wearing today?"
  ],
  [
   "en",
-  "Touch your arms."
+  "I'm wearing blue jeans."
  ],
  [
   "en",
-  "Touch your knees."
+  "Where are my glasses? Are they in your bag?"
  ],
  [
   "en",
-  "Look at your feet. Five toes!"
+  "Hello, everyone! I like gold. Look at my clothes: a pink skirt and white socks!"
  ],
  [
   "en",
-  "Touch your head, ___!"
+  "party (派对), person / people (人), word (单词), the first of June (六月一号)"
  ],
  [
   "en",
-  "Stand up, please."
+  "What time is it now? – It's eight o'clock."
  ],
  [
   "en",
-  "Look at me!"
+  "The party is at eight o'clock!"
  ],
  [
   "en",
-  "Well done!"
+  "What time is it now?"
+ ],
+ [
+  "en",
+  "Let's take a photo together! Ten people! Hooray!"
+ ],
+ [
+  "en",
+  "How many? – Six!"
+ ],
+ [
+  "en",
+  "How many cakes? Ten cakes!"
+ ],
+ [
+  "en",
+  "How many cakes? – Eight cakes!"
+ ],
+ [
+  "en",
+  "How many dogs?"
+ ],
+ [
+  "en",
+  "Look! The dogs jump, jump, jump!"
+ ],
+ [
+  "en",
+  "Let's count! Nine cakes, nine friends!"
+ ],
+ [
+  "en",
+  "Hello, everyone! It's my party! How many cakes? Let's count! One, two, three… ten! Ten cakes!"
+ ],
+ [
+  "en",
+  "U9: I like apples!"
+ ],
+ [
+  "en",
+  "U10: It is sunny today!"
+ ],
+ [
+  "en",
+  "U11: I like red!"
+ ],
+ [
+  "en",
+  "U12: How many cakes? Ten cakes!"
+ ],
+ [
+  "en",
+  "Hello! My name is ___. I'm ___. This is my ___. I like red!"
+ ],
+ [
+  "en",
+  "My name is ___. I'm ___."
+ ],
+ [
+  "en",
+  "How many people are there? – There are six people."
+ ],
+ [
+  "en",
+  "How many people are there in the photo?"
+ ],
+ [
+  "en",
+  "There are six people."
+ ],
+ [
+  "en",
+  "There are ten people."
+ ],
+ [
+  "en",
+  "Hello, everyone! Today is the first of June. The party is at eight o'clock. Hooray!"
+ ],
+ [
+  "en",
+  "Eat noodles!"
+ ],
+ [
+  "en",
+  "I like noodles."
+ ],
+ [
+  "en",
+  "Hello, everyone! My name is ___. I'm ___."
+ ],
+ [
+  "en",
+  "I feel excited!"
  ],
  [
   "en",
@@ -157,23 +249,7 @@
  ],
  [
   "en",
-  "One, two, three! Yay!"
- ],
- [
-  "en",
-  "Six! Yay!"
- ],
- [
-  "en",
-  "Happy birthday!"
- ],
- [
-  "en",
   "HAP-py BIRTH-day, HAP-py DAY!"
- ],
- [
-  "en",
-  "ONE, two, THREE, four, CAKE! Yay, YAY!"
  ],
  [
   "en",
@@ -205,14 +281,6 @@
  ],
  [
   "en",
-  "My name is Puppy!"
- ],
- [
-  "en",
-  "Leo! My name is Leo!"
- ],
- [
-  "en",
   "my NAME'S LE-o. I'm FIVE! And YOU?"
  ],
  [
@@ -229,22 +297,6 @@
  ],
  [
   "en",
-  "Your turn!"
- ],
- [
-  "en",
-  "My name is ___. I'm ___."
- ],
- [
-  "en",
-  "Happy birthday, Bông!"
- ],
- [
-  "en",
-  "How old are you, ___?"
- ],
- [
-  "en",
   "Say more!"
  ],
  [
@@ -254,18 +306,6 @@
  [
   "en",
   "Good morning, Mrs Lan! I'm ___."
- ],
- [
-  "en",
-  "Me too! I'm happy!"
- ],
- [
-  "en",
-  "Anna comes to the park."
- ],
- [
-  "en",
-  "And Vũ? How old are you?"
  ],
  [
   "en",
@@ -281,46 +321,6 @@
  ],
  [
   "en",
-  "It's my birthday!"
- ],
- [
-  "en",
-  "What number is it? It's seven."
- ],
- [
-  "en",
-  "He is eight. Eight is bigger than seven."
- ],
- [
-  "en",
-  "What's your name? How old are you, ___?"
- ],
- [
-  "en",
-  "Vũ's mother has got a big cake."
- ],
- [
-  "en",
-  "Wow! Really? You are nine?"
- ],
- [
-  "en",
-  "Are you six?"
- ],
- [
-  "en",
-  "No! Look at the number on my cake!"
- ],
- [
-  "en",
-  "There is a number on the cake. It's seven!"
- ],
- [
-  "en",
-  "Number seven! You are seven years old!"
- ],
- [
-  "en",
   "No. Try again!"
  ],
  [
@@ -333,38 +333,6 @@
  ],
  [
   "en",
-  "A tall boy comes to the table."
- ],
- [
-  "en",
-  "This is my brother. He is eight years old."
- ],
- [
-  "en",
-  "Hello! I'm eight."
- ],
- [
-  "en",
-  "Let's hold hands, friends!"
- ],
- [
-  "en",
-  "Ten friends! Ten happy friends!"
- ],
- [
-  "en",
-  "Goodbye, Vũ! See you again!"
- ],
- [
-  "en",
-  "Goodbye! How old are you, ___?"
- ],
- [
-  "en",
-  "Hello, everyone! My name is ___. I'm ___."
- ],
- [
-  "en",
   "Hello, everyone! My name is ___. I'm ___ years old. Nice to meet you!"
  ],
  [
@@ -372,188 +340,824 @@
   "My name is ___. I'm ___ years old."
  ],
  [
-  "zh",
-  "大家早上好！"
+  "en",
+  "Who is he? – It's Daddy!"
+ ],
+ [
+  "en",
+  "___, ___, WHO is SHE?"
+ ],
+ [
+  "en",
+  "SHE'S my SIS-ter! SHE is THREE!"
+ ],
+ [
+  "en",
+  "BA-by, BA-by, WHO are YOU?"
+ ],
+ [
+  "en",
+  "SHH! SHH! BA-by! I love YOU!"
+ ],
+ [
+  "en",
+  "Who is he? – He is my grandpa!"
+ ],
+ [
+  "en",
+  "This is my ___!"
+ ],
+ [
+  "en",
+  "She is my ___!"
+ ],
+ [
+  "en",
+  "She is my big sister!"
+ ],
+ [
+  "en",
+  "Hello, everyone! This is my family. He is my ___! She is my ___!"
+ ],
+ [
+  "en",
+  "My little sister! She is a baby!"
+ ],
+ [
+  "en",
+  "He is my ___!"
+ ],
+ [
+  "en",
+  "Good morning, Mrs ___! I'm ___."
+ ],
+ [
+  "en",
+  "This is my family!"
+ ],
+ [
+  "en",
+  "Who is in your family?"
+ ],
+ [
+  "en",
+  "My dad, my mum, my brother and me."
+ ],
+ [
+  "en",
+  "This is my grandmother. Click!"
+ ],
+ [
+  "en",
+  "sit down"
+ ],
+ [
+  "en",
+  "Is she Anna's grandmother? – Yes, she is!"
+ ],
+ [
+  "en",
+  "She is my ___."
+ ],
+ [
+  "en",
+  "They are my family. I love them."
+ ],
+ [
+  "en",
+  "These are my grandfather and my grandmother."
+ ],
+ [
+  "en",
+  "This is my family. I love them!"
+ ],
+ [
+  "en",
+  "Hello, everyone! This is my family. This is my ___, and this is my ___. I love them!"
+ ],
+ [
+  "en",
+  "I have a big head! I have two eyes!"
+ ],
+ [
+  "en",
+  "Touch your ears!"
+ ],
+ [
+  "en",
+  "Point to your eyes!"
+ ],
+ [
+  "en",
+  "Two ears, two hands! And you? And you?"
+ ],
+ [
+  "en",
+  "I have a big head!"
+ ],
+ [
+  "en",
+  "Robo, robo! What do you have?"
+ ],
+ [
+  "en",
+  "Robo, what do you have? – I have two ears!"
+ ],
+ [
+  "en",
+  "Hello! I am Robo! I have a big head!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I am Robo! I have a big head. I have two eyes. Touch your nose!"
+ ],
+ [
+  "en",
+  "U1: Hello! Good morning!"
+ ],
+ [
+  "en",
+  "U2: My name is ___. I'm ___."
+ ],
+ [
+  "en",
+  "U3: This is my ___!"
+ ],
+ [
+  "en",
+  "U4: Hello! I am Robo! I have a big head!"
+ ],
+ [
+  "en",
+  "That's OK, Bông!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I'm ___."
+ ],
+ [
+  "en",
+  "Hello, everyone! I've got ten fingers!"
+ ],
+ [
+  "en",
+  "This is my friend ___!"
+ ],
+ [
+  "en",
+  "How do you feel? – I feel sleepy."
+ ],
+ [
+  "en",
+  "I'm thirsty!"
+ ],
+ [
+  "en",
+  "How do you feel? – I feel excited."
+ ],
+ [
+  "en",
+  "I'm thirsty. I want some water, please! – Here you are."
+ ],
+ [
+  "en",
+  "right hand"
+ ],
+ [
+  "en",
+  "Close your eyes, please. Touch it with your right hand."
+ ],
+ [
+  "en",
+  "It's a toy dog!"
+ ],
+ [
+  "en",
+  "Hello, teacher! This is ___!"
+ ],
+ [
+  "en",
+  "I am happy! Ha, ha, ha!"
+ ],
+ [
+  "en",
+  "I am sleepy! Ah… ah… ah!"
+ ],
+ [
+  "en",
+  "How do you feel? – I am sad. – Hug! Hug!"
+ ],
+ [
+  "en",
+  "happy (开心), sad (难过), sleepy (困), angry (生气), tired (累), How do you feel? (你感觉怎么样？)"
+ ],
+ [
+  "en",
+  "How do you feel? – I am sleepy."
+ ],
+ [
+  "en",
+  "Hello, everyone! My name is ___. I am happy! I am hungry!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I feel excited! This is my favourite toy. How about you?"
+ ],
+ [
+  "en",
+  "Write your name!"
+ ],
+ [
+  "en",
+  "It's a pencil."
+ ],
+ [
+  "en",
+  "These are letters. B, O, N, G!"
+ ],
+ [
+  "en",
+  "Make a line, please. Open your books, please."
+ ],
+ [
+  "en",
+  "Is this your pencil?"
+ ],
+ [
+  "en",
+  "Yes! / No!"
+ ],
+ [
+  "en",
+  "These are letters."
+ ],
+ [
+  "en",
+  "This is my pencil."
+ ],
+ [
+  "en",
+  "What is this? – This is a book!"
+ ],
+ [
+  "en",
+  "Look! A ruler!"
+ ],
+ [
+  "en",
+  "What is that? A pen! Let's look!"
+ ],
+ [
+  "en",
+  "What is this? – This is a book."
+ ],
+ [
+  "en",
+  "This is my book!"
+ ],
+ [
+  "en",
+  "This is a pen!"
+ ],
+ [
+  "en",
+  "What is that? – That is a bag!"
+ ],
+ [
+  "en",
+  "This is a new pen!"
+ ],
+ [
+  "en",
+  "Look! A pencil case! This is a notebook!"
+ ],
+ [
+  "en",
+  "This is my schoolbag!"
+ ],
+ [
+  "en",
+  "Hello, everyone! Look! This is my schoolbag. This is my pen. This is my book."
+ ],
+ [
+  "en",
+  "Hello, everyone! This is my schoolbag. This is a pencil and that is a crayon. Look! I can write my name!"
+ ],
+ [
+  "en",
+  "This is the living room. This is the bedroom."
+ ],
+ [
+  "en",
+  "This is our new flat!"
+ ],
+ [
+  "en",
+  "This is my bedroom."
+ ],
+ [
+  "en",
+  "Where is your ball?"
+ ],
+ [
+  "en",
+  "It's under the bed!"
+ ],
+ [
+  "en",
+  "Is it on the bed or under the bed? – It's right under the bed!"
+ ],
+ [
+  "en",
+  "Is it in the dining room? – No, it isn't."
+ ],
+ [
+  "en",
+  "Is this your bedroom?"
+ ],
+ [
+  "en",
+  "Yes! This is my bedroom."
+ ],
+ [
+  "en",
+  "flat (家), ball (球), bedroom (卧室), It's right under the bed! (就在床下面！)"
+ ],
+ [
+  "en",
+  "Where is my book? Bed? No!"
+ ],
+ [
+  "en",
+  "Touch the chair!"
+ ],
+ [
+  "en",
+  "Touch the table!"
+ ],
+ [
+  "en",
+  "Go to the door!"
+ ],
+ [
+  "en",
+  "Point to the window!"
+ ],
+ [
+  "en",
+  "Where is my book? On the bed?"
+ ],
+ [
+  "en",
+  "Where is my book? – On the bed."
+ ],
+ [
+  "en",
+  "Where is my book? On the bed!"
+ ],
+ [
+  "en",
+  "On my bed!"
+ ],
+ [
+  "en",
+  "Is it on the chair? – Not on the chair!"
+ ],
+ [
+  "en",
+  "Is it under the table? – Here it is!"
+ ],
+ [
+  "en",
+  "My book is on my bed!"
+ ],
+ [
+  "en",
+  "Hello, everyone! Where is my book? Is it on the bed? Here it is! Thank you!"
+ ],
+ [
+  "en",
+  "Is it on your bed?"
+ ],
+ [
+  "en",
+  "Hello, everyone! This is my home. This is my bedroom. Where is my ball? It's right under the bed!"
+ ],
+ [
+  "en",
+  "Can the duck fly? – Yes, it can."
+ ],
+ [
+  "en",
+  "Be tall!"
+ ],
+ [
+  "en",
+  "It can jump!"
+ ],
+ [
+  "en",
+  "Can you swim?"
+ ],
+ [
+  "en",
+  "Yes, I can! / No, I can't."
+ ],
+ [
+  "en",
+  "Can the polar bear swim? – Yes, it can!"
+ ],
+ [
+  "en",
+  "Can you jump?"
+ ],
+ [
+  "en",
+  "Yes, I can! Jump, jump, jump!"
+ ],
+ [
+  "en",
+  "I can fly! I can't swim!"
+ ],
+ [
+  "en",
+  "I can't fly!"
+ ],
+ [
+  "en",
+  "The dog can run!"
+ ],
+ [
+  "en",
+  "Ready, go! I can jump!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I am a rabbit. I can jump! I can't fly!"
+ ],
+ [
+  "en",
+  "U5: I am happy!"
+ ],
+ [
+  "en",
+  "U6: This is my schoolbag!"
+ ],
+ [
+  "en",
+  "U7: My book is on my bed!"
+ ],
+ [
+  "en",
+  "U8: I am a rabbit. I can jump!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I'm a frog. I can jump, but I can't fly! How about you?"
+ ],
+ [
+  "en",
+  "Drink juice!"
+ ],
+ [
+  "en",
+  "Put a cross!"
+ ],
+ [
+  "en",
+  "I like noodles!"
+ ],
+ [
+  "en",
+  "Yes, I do! / No, I don't."
+ ],
+ [
+  "en",
+  "Do you like bread? – Yes, I do!"
+ ],
+ [
+  "en",
+  "I don't like sweets. Put a cross!"
+ ],
+ [
+  "en",
+  "Picnic time! (去野餐), egg (鸡蛋), apple (苹果), eat (吃), banana (香蕉)"
+ ],
+ [
+  "en",
+  "What do you like? – I like bananas!"
+ ],
+ [
+  "en",
+  "Eat an apple!"
+ ],
+ [
+  "en",
+  "Drink milk!"
+ ],
+ [
+  "en",
+  "What do you like? – I like apples."
+ ],
+ [
+  "en",
+  "Let's eat, everyone! I like pizza!"
+ ],
+ [
+  "en",
+  "Hello, everyone! I like apples. I drink milk. What do you like?"
+ ],
+ [
+  "en",
+  "Noodles or ice cream? – Ice cream, please!"
+ ],
+ [
+  "en",
+  "What food do you like?"
+ ],
+ [
+  "en",
+  "I like bread and juice."
+ ],
+ [
+  "en",
+  "Do you want some sweets, Bông?"
+ ],
+ [
+  "en",
+  "sweets"
+ ],
+ [
+  "en",
+  "I don't like noodles."
+ ],
+ [
+  "en",
+  "Hello, everyone! I like noodles and juice. I don't like sweets. How about you?"
  ],
  [
   "zh",
-  "你叫什么名字呀？"
+  "老师好！"
  ],
  [
   "zh",
-  "我叫Leo，Leo呀！"
+  "好冷！"
  ],
  [
   "zh",
-  "我叫An，An呀！"
+  "刮风了！"
  ],
  [
   "zh",
-  "Bông，再见！"
+  "好热！好冷！"
  ],
  [
   "zh",
-  "走吧！"
+  "今天下雨了！回家吧！"
  ],
  [
   "zh",
-  "起立！"
+  "大家好！今天是晴天！我很开心！ + 1 câu unit trước: I like apples! ↔ 我喜欢苹果！"
  ],
  [
   "zh",
-  "请坐。"
+  "___老师，早上好！"
  ],
  [
   "zh",
-  "大家再见！"
+  "今天很冷，快穿上外套！"
  ],
  [
   "zh",
-  "听！"
+  "打开雨伞！"
  ],
  [
   "zh",
-  "小狗在哪儿？"
+  "快穿上外套！"
  ],
  [
   "zh",
-  "晚安"
+  "请待在家里。"
  ],
  [
   "zh",
-  "你跟谁说早上好？"
+  "穿上外套！"
  ],
  [
   "zh",
-  "汪汪！"
+  "Anna，我们去哪儿玩？"
  ],
  [
   "zh",
-  "___，晚安！"
+  "大家好！今天很冷，风也很大。我穿着外套，戴着帽子。 + 1 câu unit trước: I like noodles. ↔ 我喜欢面条。"
  ],
  [
   "zh",
-  "你跟谁说晚安？"
+  "连衣裙"
  ],
  [
   "zh",
-  "朋友们，你们好！"
+  "你喜欢什么颜色？– 我喜欢棕色。"
  ],
  [
   "zh",
-  "走吧"
+  "这是一件棕色的夹克！"
  ],
  [
   "zh",
-  "三、二、一！"
+  "我的眼镜在哪儿？– 在你的包里吗？"
  ],
  [
   "zh",
-  "你好！我是An。"
+  "这是什么颜色？– 是蓝色！"
  ],
  [
   "zh",
-  "在学校你跟谁说早上好？"
+  "摸摸红色！"
  ],
  [
   "zh",
-  "你好！我是Bông。"
+  "摸摸蓝色！"
  ],
  [
   "zh",
-  "你好！我是Leo。"
+  "指一指黄色！"
  ],
  [
   "zh",
-  "早上好！我是Anna。"
+  "摸摸绿色！"
  ],
  [
   "zh",
-  "早上好！我是Xiaomei。"
+  "红色黄色蓝绿色，"
  ],
  [
   "zh",
-  "你好！我是___。"
+  "这是什么颜色？– 是蓝色。"
  ],
  [
   "zh",
-  "找朋友！"
+  "我喜欢红色！"
  ],
  [
   "zh",
-  "摸摸头！"
+  "红加黄是……？橙色！"
  ],
  [
   "zh",
-  "你的头发长吗？"
+  "红加黄是橙色！"
  ],
  [
   "zh",
-  "摸摸肩膀！"
+  "白色的小狗！"
  ],
  [
   "zh",
-  "摸摸膝盖！"
+  "是彩虹！红色、黄色、蓝色！"
  ],
  [
   "zh",
-  "摸摸胳膊！"
+  "大家好！看！是彩虹！我喜欢红色。大家喜欢什么颜色？ + 1 câu unit trước: It is sunny today! ↔ 今天是晴天！"
  ],
  [
   "zh",
-  "摸摸头，摸鼻子！"
+  "是蓝色！"
  ],
  [
   "zh",
-  "拍拍手，数脚趾！"
+  "拍，拍！我的银球跳起来了！"
  ],
  [
   "zh",
-  "___，___，跺跺脚！"
+  "粉色还是金色？– 金色！"
  ],
  [
   "zh",
-  "跺跺跺，真好笑！"
+  "粉色还是金色？"
  ],
  [
   "zh",
-  "五个手指！"
+  "你今天穿的是什么？"
  ],
  [
   "zh",
-  "这是我的头。"
+  "我穿的是蓝色的牛仔裤。"
  ],
  [
   "zh",
-  "我有长长的黑头发。"
+  "短裙"
  ],
  [
   "zh",
-  "摸摸你的胳膊。"
+  "我的眼镜在哪儿？在你的包里吗？"
  ],
  [
   "zh",
-  "摸摸你的膝盖。"
+  "大家好！我喜欢金色。看看我的衣服：粉色的短裙和白色的袜子！ + 1 câu unit trước: It's sunny today. ↔ 今天是晴天。"
  ],
  [
   "zh",
-  "看你的脚。五个脚趾！"
+  "现在几点？– 现在八点。"
  ],
  [
   "zh",
-  "___，摸摸你的头！"
+  "八点了！"
  ],
  [
   "zh",
-  "几个手指？"
+  "派对八点开始！"
  ],
  [
   "zh",
-  "请站起来。"
+  "我们一起拍照吧！十个人！耶！"
  ],
  [
   "zh",
-  "看我！"
+  "几个？– 六个！"
+ ],
+ [
+  "zh",
+  "一二三四五六七"
+ ],
+ [
+  "zh",
+  "几个蛋糕？十个蛋糕！"
+ ],
+ [
+  "zh",
+  "十个朋友！"
+ ],
+ [
+  "zh",
+  "几个蛋糕？– 八个蛋糕！"
+ ],
+ [
+  "zh",
+  "几只狗？"
+ ],
+ [
+  "zh",
+  "看！两只狗跳呀跳！"
+ ],
+ [
+  "zh",
+  "我们数一数！九个蛋糕，九个朋友！"
+ ],
+ [
+  "zh",
+  "大家好！这是我的生日会！几个蛋糕？我们数一数！一、二、三……十！十个蛋糕！ + 1 câu unit trước: I like red! ↔ 我喜欢红色！"
+ ],
+ [
+  "zh",
+  "大家好！我叫___。我___岁。这是我___。我喜欢红色！"
+ ],
+ [
+  "zh",
+  "我叫___。我___岁。"
+ ],
+ [
+  "zh",
+  "我是兔子。我会跳！"
+ ],
+ [
+  "zh",
+  "有几个人？– 有六个人。"
+ ],
+ [
+  "zh",
+  "照片里有几个人？"
+ ],
+ [
+  "zh",
+  "有六个人。"
+ ],
+ [
+  "zh",
+  "捡起来"
+ ],
+ [
+  "zh",
+  "星期天"
+ ],
+ [
+  "zh",
+  "有十个人。"
+ ],
+ [
+  "zh",
+  "大家好！今天是六月一号。派对八点开始。耶！ + 1 câu unit trước: I like gold! ↔ 我喜欢金色！"
+ ],
+ [
+  "zh",
+  "我喜欢面条。"
+ ],
+ [
+  "zh",
+  "大家好！我叫___。我___岁。"
+ ],
+ [
+  "zh",
+  "我会跳！"
  ],
  [
   "zh",
@@ -561,47 +1165,7 @@
  ],
  [
   "zh",
-  "我们数一数！一、二、三！"
- ],
- [
-  "zh",
-  "一、二、三！耶！"
- ],
- [
-  "zh",
-  "妈妈、爸爸、Bông！三！"
- ],
- [
-  "zh",
-  "一、二、三、四、五！"
- ],
- [
-  "zh",
-  "四、五、六！我六岁！"
- ],
- [
-  "zh",
-  "六岁！耶！"
- ],
- [
-  "zh",
   "我们数一数！一、二、三！六！"
- ],
- [
-  "zh",
-  "十！"
- ],
- [
-  "zh",
-  "生日快乐！"
- ],
- [
-  "zh",
-  "生日快乐，笑哈哈！"
- ],
- [
-  "zh",
-  "一二三四，蛋糕啦！"
  ],
  [
   "zh",
@@ -617,10 +1181,6 @@
  ],
  [
   "zh",
-  "我叫Anna。我四岁。"
- ],
- [
-  "zh",
   "我叫Vũ。我六岁。"
  ],
  [
@@ -629,31 +1189,7 @@
  ],
  [
   "zh",
-  "我叫___。生日快乐！"
- ],
- [
-  "zh",
-  "我叫小狗！"
- ],
- [
-  "zh",
-  "生日"
- ],
- [
-  "zh",
-  "十"
- ],
- [
-  "zh",
-  "Leo！我叫Leo！"
- ],
- [
-  "zh",
   "你叫什么？你几岁？"
- ],
- [
-  "zh",
-  "我叫Leo，我五岁！"
  ],
  [
   "zh",
@@ -677,14 +1213,6 @@
  ],
  [
   "zh",
-  "我叫___。我___岁。"
- ],
- [
-  "zh",
-  "Bông，生日快乐！"
- ],
- [
-  "zh",
   "再多说一点！"
  ],
  [
@@ -697,39 +1225,7 @@
  ],
  [
   "zh",
-  "谢谢你，Bông！你叫什么名字？"
- ],
- [
-  "zh",
-  "我也是！我很高兴！"
- ],
- [
-  "zh",
-  "Anna来公园了。"
- ],
- [
-  "zh",
-  "你好，Xiaomei！你几岁？"
- ],
- [
-  "zh",
-  "我也是！我也六岁。"
- ],
- [
-  "zh",
-  "Vũ呢？你几岁？"
- ],
- [
-  "zh",
   "你几岁了？"
- ],
- [
-  "zh",
-  "你几岁呀？你几岁呀？"
- ],
- [
-  "zh",
-  "六岁七岁？还是八岁呀？"
  ],
  [
   "zh",
@@ -738,58 +1234,6 @@
  [
   "zh",
   "我十岁。"
- ],
- [
-  "zh",
-  "今天是我的生日！"
- ],
- [
-  "zh",
-  "看！一个大蛋糕！"
- ],
- [
-  "zh",
-  "这是什么数字？是七。"
- ],
- [
-  "zh",
-  "他八岁。八大于七。"
- ],
- [
-  "zh",
-  "十个朋友！很高兴认识你！"
- ],
- [
-  "zh",
-  "你叫什么名字？___，你几岁？"
- ],
- [
-  "zh",
-  "Vũ的妈妈有一个大蛋糕。"
- ],
- [
-  "zh",
-  "哇！真的吗？你九岁？"
- ],
- [
-  "zh",
-  "哈哈！不是。再猜一次！"
- ],
- [
-  "zh",
-  "你六岁吗？"
- ],
- [
-  "zh",
-  "不是！看我蛋糕上的数字！"
- ],
- [
-  "zh",
-  "蛋糕上有一个数字。是七！"
- ],
- [
-  "zh",
-  "数字七！你七岁！"
  ],
  [
   "zh",
@@ -805,38 +1249,630 @@
  ],
  [
   "zh",
-  "一个高高的男孩来到桌子旁。"
- ],
- [
-  "zh",
-  "你们好！我八岁。"
- ],
- [
-  "zh",
-  "朋友们，我们拉拉手！"
- ],
- [
-  "zh",
-  "一、二、三、四、五、六、七、八、九、十！"
- ],
- [
-  "zh",
-  "十个朋友！十个快乐的朋友！"
- ],
- [
-  "zh",
-  "Vũ，再见！下次见！"
- ],
- [
-  "zh",
-  "再见！___，你几岁？"
- ],
- [
-  "zh",
-  "大家好！我叫___。我___岁。"
- ],
- [
-  "zh",
   "大家好！我叫___。我___岁。很高兴认识你们！"
+ ],
+ [
+  "zh",
+  "这是谁？– 是爸爸！"
+ ],
+ [
+  "zh",
+  "___，___，这是谁？"
+ ],
+ [
+  "zh",
+  "宝宝宝宝，你是谁？"
+ ],
+ [
+  "zh",
+  "这是谁？– 这是我爷爷！"
+ ],
+ [
+  "zh",
+  "这是我___！"
+ ],
+ [
+  "zh",
+  "这是我姐姐！"
+ ],
+ [
+  "zh",
+  "哥哥好！"
+ ],
+ [
+  "zh",
+  "大家好！这是我的家人。这是我___！这是我___！"
+ ],
+ [
+  "zh",
+  "我妹妹！是小宝宝！"
+ ],
+ [
+  "zh",
+  "嘘！宝宝，你好！"
+ ],
+ [
+  "zh",
+  "___老师，早上好！我是___。"
+ ],
+ [
+  "zh",
+  "宝宝，你好！"
+ ],
+ [
+  "zh",
+  "这是我的家人！"
+ ],
+ [
+  "zh",
+  "你家有谁？"
+ ],
+ [
+  "zh",
+  "爸爸、妈妈、哥哥和我。"
+ ],
+ [
+  "zh",
+  "她是谁？– 她是我妈妈。"
+ ],
+ [
+  "zh",
+  "坐下"
+ ],
+ [
+  "zh",
+  "她是Anna的奶奶吗？– 是！"
+ ],
+ [
+  "zh",
+  "她是我___。"
+ ],
+ [
+  "zh",
+  "请坐好！"
+ ],
+ [
+  "zh",
+  "他们是我的家人。我爱他们。"
+ ],
+ [
+  "zh",
+  "这是我的家人。我爱他们！"
+ ],
+ [
+  "zh",
+  "大家好！这是我的家人。这是我___，这是我___。我爱他们！"
+ ],
+ [
+  "zh",
+  "我有大大的头！我有两只眼睛！"
+ ],
+ [
+  "zh",
+  "摸摸耳朵！"
+ ],
+ [
+  "zh",
+  "指一指你的眼睛！"
+ ],
+ [
+  "zh",
+  "头呀头，摸摸头，"
+ ],
+ [
+  "zh",
+  "我有大大的头！"
+ ],
+ [
+  "zh",
+  "Robo，你有什么？"
+ ],
+ [
+  "zh",
+  "Robo，你有什么？– 我有两只耳朵！"
+ ],
+ [
+  "zh",
+  "你好！我是Robo！我有大大的头！"
+ ],
+ [
+  "zh",
+  "大家好！我是Robo！我有大大的头。我有两只眼睛。摸摸鼻子！"
+ ],
+ [
+  "zh",
+  "没关系，Bông！"
+ ],
+ [
+  "zh",
+  "大家好！我是___。"
+ ],
+ [
+  "zh",
+  "大家好！我有十个手指！"
+ ],
+ [
+  "zh",
+  "这是我的朋友___！"
+ ],
+ [
+  "zh",
+  "最喜欢的"
+ ],
+ [
+  "zh",
+  "你感觉怎么样？– 我很困。"
+ ],
+ [
+  "zh",
+  "我饿了！"
+ ],
+ [
+  "zh",
+  "我渴了！"
+ ],
+ [
+  "zh",
+  "你感觉怎么样？– 我很兴奋。"
+ ],
+ [
+  "zh",
+  "我渴了。我要喝水！– 给你。"
+ ],
+ [
+  "zh",
+  "请闭上眼睛。用右手摸一摸。"
+ ],
+ [
+  "zh",
+  "请闭上眼睛。"
+ ],
+ [
+  "zh",
+  "你最喜欢的玩具是什么？"
+ ],
+ [
+  "zh",
+  "是一只玩具狗！"
+ ],
+ [
+  "zh",
+  "老师好！这是___！"
+ ],
+ [
+  "zh",
+  "我很困。"
+ ],
+ [
+  "zh",
+  "我很困！"
+ ],
+ [
+  "zh",
+  "你感觉怎么样？– 我很难过。– 抱抱！"
+ ],
+ [
+  "zh",
+  "大家好！我叫___。我很开心！我很饿！ + 1 câu unit trước: Hello! I am Robo! I have a big head! ↔ 你好！我是Robo！我有大大的头！"
+ ],
+ [
+  "zh",
+  "大家好！我很兴奋！这是我最喜欢的玩具。你们呢？ + 1 câu unit trước: This is my family. I love them! ↔ 这是我的家人。我爱他们！"
+ ],
+ [
+  "zh",
+  "写名字！"
+ ],
+ [
+  "zh",
+  "这些是字母。B、O、N、G！"
+ ],
+ [
+  "zh",
+  "请排好队。请打开书。"
+ ],
+ [
+  "zh",
+  "请排好队。"
+ ],
+ [
+  "zh",
+  "这是你的铅笔吗？"
+ ],
+ [
+  "zh",
+  "是！/ 不是！"
+ ],
+ [
+  "zh",
+  "这些是字母。"
+ ],
+ [
+  "zh",
+  "这是我的铅笔。"
+ ],
+ [
+  "zh",
+  "这是什么？– 这是书！"
+ ],
+ [
+  "zh",
+  "这是什么？– 这是书。"
+ ],
+ [
+  "zh",
+  "这是我的书！"
+ ],
+ [
+  "zh",
+  "这是笔！"
+ ],
+ [
+  "zh",
+  "那是什么？– 那是包！"
+ ],
+ [
+  "zh",
+  "这是新笔！"
+ ],
+ [
+  "zh",
+  "看！笔袋！这是本子！"
+ ],
+ [
+  "zh",
+  "这是我的书包！"
+ ],
+ [
+  "zh",
+  "大家好！看！这是我的书包。这是我的笔。这是我的书。 + 1 câu unit trước: I am happy! ↔ 我很开心！"
+ ],
+ [
+  "zh",
+  "大家好！这是我的书包。这是铅笔，那是蜡笔。看！我会写我的名字！ + 1 câu unit trước: I feel excited! ↔ 我很兴奋！"
+ ],
+ [
+  "zh",
+  "床下面！"
+ ],
+ [
+  "zh",
+  "这是我们的新家！"
+ ],
+ [
+  "zh",
+  "门，早上好！新家，你好！"
+ ],
+ [
+  "zh",
+  "这是我的卧室。"
+ ],
+ [
+  "zh",
+  "你的球在哪儿？"
+ ],
+ [
+  "zh",
+  "在床上还是在床下面？– 就在床下面！"
+ ],
+ [
+  "zh",
+  "在餐厅吗？– 不在。"
+ ],
+ [
+  "zh",
+  "这是你的卧室吗？"
+ ],
+ [
+  "zh",
+  "对！这是我的卧室。"
+ ],
+ [
+  "zh",
+  "我的书在哪儿？床上？不在！"
+ ],
+ [
+  "zh",
+  "摸摸椅子！"
+ ],
+ [
+  "zh",
+  "摸摸桌子！"
+ ],
+ [
+  "zh",
+  "去门口！"
+ ],
+ [
+  "zh",
+  "指一指窗户！"
+ ],
+ [
+  "zh",
+  "我的书呢？在床上？"
+ ],
+ [
+  "zh",
+  "我的书在哪儿？– 在床上。"
+ ],
+ [
+  "zh",
+  "我的书在哪儿？在床上！"
+ ],
+ [
+  "zh",
+  "你的书在哪儿？"
+ ],
+ [
+  "zh",
+  "在我的床上！"
+ ],
+ [
+  "zh",
+  "在椅子上吗？– 不在椅子上！"
+ ],
+ [
+  "zh",
+  "在椅子下面吗？"
+ ],
+ [
+  "zh",
+  "不在椅子下面！"
+ ],
+ [
+  "zh",
+  "在桌子下面吗？– 在这儿！"
+ ],
+ [
+  "zh",
+  "我的书在我的床上！"
+ ],
+ [
+  "zh",
+  "大家好！我的书在哪儿？在床上吗？在这儿！谢谢！ + 1 câu unit trước: This is my schoolbag! ↔ 这是我的书包！"
+ ],
+ [
+  "zh",
+  "在你的床上吗？"
+ ],
+ [
+  "zh",
+  "在！/ 不在！"
+ ],
+ [
+  "zh",
+  "大家好！这是我的家。这是我的卧室。我的球在哪儿？就在床下面！ + 1 câu unit trước: This is my pencil. ↔ 这是我的铅笔。"
+ ],
+ [
+  "zh",
+  "鸭子会飞吗？– 会。"
+ ],
+ [
+  "zh",
+  "高高的！"
+ ],
+ [
+  "zh",
+  "鸭子会飞吗？"
+ ],
+ [
+  "zh",
+  "可以！请坐好。"
+ ],
+ [
+  "zh",
+  "它会跳！"
+ ],
+ [
+  "zh",
+  "你会游泳吗？"
+ ],
+ [
+  "zh",
+  "会！/ 不会。"
+ ],
+ [
+  "zh",
+  "北极熊会游泳吗？– 会！"
+ ],
+ [
+  "zh",
+  "青蛙不会飞，可是它会跳！"
+ ],
+ [
+  "zh",
+  "不会。"
+ ],
+ [
+  "zh",
+  "青蛙不会飞"
+ ],
+ [
+  "zh",
+  "可是它会跳！"
+ ],
+ [
+  "zh",
+  "青蛙，你好！爸爸，青蛙会飞吗？"
+ ],
+ [
+  "zh",
+  "青蛙也会游泳吗？"
+ ],
+ [
+  "zh",
+  "不会。它没有翅膀。"
+ ],
+ [
+  "zh",
+  "你会跳吗？"
+ ],
+ [
+  "zh",
+  "会！跳，跳，跳！"
+ ],
+ [
+  "zh",
+  "北极熊会游泳吗？"
+ ],
+ [
+  "zh",
+  "它又白又高。"
+ ],
+ [
+  "zh",
+  "它也会飞吗？"
+ ],
+ [
+  "zh",
+  "爸爸，看，我也会跳！"
+ ],
+ [
+  "zh",
+  "我会跑！跑，跑，跑！"
+ ],
+ [
+  "zh",
+  "狗狗跑呀鸟儿飞，"
+ ],
+ [
+  "zh",
+  "我会跑！"
+ ],
+ [
+  "zh",
+  "我会跑！跑"
+ ],
+ [
+  "zh",
+  "哇！小狗会跑！"
+ ],
+ [
+  "zh",
+  "你会做什么？"
+ ],
+ [
+  "zh",
+  "我会飞！我不会游泳！"
+ ],
+ [
+  "zh",
+  "我会跳！我会跑！"
+ ],
+ [
+  "zh",
+  "我不会飞！"
+ ],
+ [
+  "zh",
+  "小狗会跑！"
+ ],
+ [
+  "zh",
+  "预备——开始！我会跳！"
+ ],
+ [
+  "zh",
+  "大家好！我是兔子。我会跳！我不会飞！ + 1 câu unit trước: My book is on my bed! ↔ 我的书在我的床上！"
+ ],
+ [
+  "zh",
+  "会！/ 不会！"
+ ],
+ [
+  "zh",
+  "大家好！我是青蛙。我会跳，可是我不会飞！你们呢？ + 1 câu unit trước: This is my bedroom. ↔ 这是我的卧室。"
+ ],
+ [
+  "zh",
+  "吃的"
+ ],
+ [
+  "zh",
+  "我喜欢面条！"
+ ],
+ [
+  "zh",
+  "喜欢！/ 不喜欢。"
+ ],
+ [
+  "zh",
+  "你喜欢面包吗？– 喜欢！"
+ ],
+ [
+  "zh",
+  "我不喜欢吃糖。打个叉！"
+ ],
+ [
+  "zh",
+  "你喜欢什么？– 我喜欢香蕉！"
+ ],
+ [
+  "zh",
+  "吃苹果！"
+ ],
+ [
+  "zh",
+  "喝牛奶！"
+ ],
+ [
+  "zh",
+  "你喜欢什么？– 我喜欢苹果。"
+ ],
+ [
+  "zh",
+  "大家吃吧！我喜欢比萨！"
+ ],
+ [
+  "zh",
+  "大家好！我喜欢苹果。我喝牛奶。大家喜欢什么？ + 1 câu unit trước: I am a rabbit. I can jump! ↔ 我是兔子。我会跳！"
+ ],
+ [
+  "zh",
+  "Bông，你要面条还是冰淇淋？"
+ ],
+ [
+  "zh",
+  "你要面条还是冰淇淋？– 我要冰淇淋，谢谢！"
+ ],
+ [
+  "zh",
+  "你要面条还是冰淇淋？– 我要冰淇淋"
+ ],
+ [
+  "zh",
+  "我喜欢吃面包，喝果汁。"
+ ],
+ [
+  "zh",
+  "Bông，你要吃糖吗？"
+ ],
+ [
+  "zh",
+  "糖"
+ ],
+ [
+  "zh",
+  "叉"
+ ],
+ [
+  "zh",
+  "我不喜欢面条。"
+ ],
+ [
+  "zh",
+  "大家好！我喜欢面条和果汁。我不喜欢吃糖。你们呢？ + 1 câu unit trước: I can jump! ↔ 我会跳！"
+ ],
+ [
+  "zh",
+  "很热！"
+ ],
+ [
+  "zh",
+  "可以。孩子们，玩得开心！"
+ ],
+ [
+  "zh",
+  "下大雨了！请待在家里。"
  ]
 ]
