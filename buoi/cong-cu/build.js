@@ -29,7 +29,7 @@ for (const [dir, f] of [['little-seed', 'little-seed/little-seed-data.js'], ['se
   walk(SD);
 }
 // giọng của Buổi 0 (đã tạo ngày 12/11) và giọng riêng của web dạy buổi
-for (const [dir, mapf] of [['khai-giang', 'khai-giang/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map.json']]) {
+for (const [dir, mapf] of [['khai-giang', 'khai-giang/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map.json'], ['buoi', 'buoi/cong-cu/giong-map-truyen.json']]) {
   const mp = path.join(ROOT, mapf); if (!fs.existsSync(mp)) continue;
   for (const [k, f] of Object.entries(JSON.parse(fs.readFileSync(mp, 'utf8')))) { const i = k.indexOf(':'); add(k.slice(0, i), k.slice(i + 1), 'giong/' + f, dir); }
 }
@@ -39,6 +39,8 @@ const rel = p => path.relative('buoi', p).split(path.sep).join('/') +
 const miss = new Map(), stat = { file: 0, ghep: 0, may: 0 };
 function resolve(l, t, parts) {
   if (!t) return null;
+  // khung câu có chỗ trống (My name is ___.) hoặc ghi chú cho cô: không thu giọng, không đọc máy
+  if (/___|^\+\s/.test(t) || (l === 'en' && /[ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỷỹđ]/i.test(t.replace(/Bông|Vũ/g, '')))) return { a: [], m: 'khung' };
   const hit = idx[l + ':' + norm(t)];
   if (hit) { stat.file++; return { a: [rel(hit[0])], m: 'file' }; }
   // không có mảnh khai báo: tự tách câu theo dấu câu (妈妈，早上好！ → 妈妈 + 早上好) rồi thử ghép
@@ -56,7 +58,9 @@ function attach(o) {
   if (!o || typeof o !== 'object' || seen.has(o)) return; seen.add(o);
   if (Array.isArray(o)) return o.forEach(attach);
   if (typeof o.en === 'string' || typeof o.zh === 'string') {
-    const e = resolve('en', o.en, o.pe), z = resolve('zh', o.zh, o.pz);
+    // giọng đã gắn sẵn (big book từng trang) thì giữ nguyên
+    const keep = l => Array.isArray(o['a_' + l]) && o['a_' + l].length ? (stat.file++, { a: o['a_' + l], m: 'file' }) : null;
+    const e = keep('en') || resolve('en', o.en, o.pe), z = keep('zh') || resolve('zh', o.zh, o.pz);
     if (e) { o.a_en = e.a; o.m_en = e.m; } if (z) { o.a_zh = z.a; o.m_zh = z.m; }
     delete o.pe; delete o.pz;
   }

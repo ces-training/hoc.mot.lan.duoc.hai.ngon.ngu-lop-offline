@@ -41,7 +41,10 @@
   }
   load();
   const cur = () => MAN[S.i];
-  const ST = m => (S.st[m.id] = S.st[m.id] || init(m));
+  const useBook = (m, st) => { if (m.books) { const bk = m.books[Math.min(st.bi || 0, m.books.length - 1)]; m.pages = bk.pages; m.title = bk.title; m.title_zh = bk.title_zh; } return st; };
+  const ST = m => useBook(m, S.st[m.id] = S.st[m.id] || init(m));
+  MANS_FIX();
+  function MANS_FIX() { for (const lv of Object.values(D.lv)) for (const bu of Object.values(lv.buoi)) for (const m of bu.MAN) if (m.books && !m.pages) { m.pages = m.books[0].pages; } }
   function init(m) {
     const L = m.lang || 'en';
     switch (m.type) {
@@ -49,7 +52,13 @@
       case 've': return { cur: -1, loud: '', lang: L };
       case 'hoi': return { j: 0, show: false, lang: L };
       case 'flash': return { on: -1, lang: L, mode: m.mode || 'ts' };
-      case 'book': return { p: 0, lang: L, hide: !!m.hide, q: false };
+      case 'book': return { p: 0, lang: L, hide: !!m.hide, q: false, rv: {} };
+      case 'nho': return { stage: 'cho', hid: [], left: 0, lang: L, n: 0 };
+      case 'ghep': return { j: 0, open: [], show: false, lang: L };
+      case 'hop': return { open: -1, done: [], lang: L };
+      case 'quay': return { at: -1, ang: 0, show: false, lang: L, n: 0 };
+      case 'goc': return { call: -1, show: false, lang: L, n: 0 };
+      case 'bingo': return { drawn: [], cur: -1, show: false, lang: L };
       case 'cua': return { c: -1, dir: 'in', show: false, n: 0, lang: L };
       case 'chon': return { order: m.items.map((_, i) => i), pick: -1, show: false, n: 0, lang: L, done: [] };
       case 'says': return { who: m.who && m.who !== 'xen' ? m.who : 'leo', c: -1, trap: false, n: 0, lua: !!m.lua, mode: m.who || 'xen', show: false };
@@ -111,7 +120,7 @@
     } catch (e) { res(); }
   });
   async function say(item, l, btn) {
-    if (CHIEU || !item || !item[l]) return false;
+    if (CHIEU || !item || !item[l] || item['m_' + l] === 'khung') return false;
     stopAudio(); const my = tok;
     if (btn) { curBtn = btn; btn.classList.add('play'); }
     try {
@@ -207,7 +216,12 @@
       (zh && item.py ? `<span class="py">${esc(item.py)}</span>` : '') + `</div><div class="spk">${en ? auBtn(item, 'en') : ''}${zh ? auBtn(item, 'zh') : ''}</div></div>`;
   }
   const lvTag = () => `${LV === 'ls' ? '🌱 Little Seed' : '🌿 Seedling'} · Buổi ${B}`;
-  const head = m => `<div class="s-title">${esc(m.t)}</div><div class="s-tag">${lvTag()}</div>`;
+  // Giờ đọc big book: 3 bước (chị chốt 14/12/2026). Trò vận động ở bước 1 và 3.
+  const PH = { pre: ['①', 'Trước khi đọc', 'Pre-reading'], while: ['②', 'Trong khi đọc', 'While-reading'], post: ['③', 'Sau khi đọc', 'Post-reading'] };
+  const phTag = m => m.ph && PH[m.ph] ? `<div class="ph ph-${m.ph}"><b>${PH[m.ph][0]}</b> ${PH[m.ph][1]}<small>${PH[m.ph][2]}</small></div>` : '';
+  const head = m => `<div class="s-title${m.ph ? ' has-ph' : ''}">${esc(m.t)}</div><div class="s-tag">${lvTag()}</div>${phTag(m)}`;
+  const COLORS = ['#1FA5A0', '#F2B705', '#E07A1E', '#2F7FD8', '#2E9B5B', '#D64545', '#8E5BB5', '#C0392B'];
+  const showLine = (it, l, cls = '') => it ? sent(it, cls, '', l === 'xen' ? '' : l) : '';
   const langTag = l => `<span class="lt ${l}">${l === 'zh' ? '中文' : 'English'}</span>`;
   const teams = () => `<div class="teams"><div class="team" id="tA"><img src="${NV}pets_cun_dung_a.webp" alt="Đội Cún"><span>${S.team.A}</span>⭐</div>` +
     `<div class="team" id="tB"><img src="${NV}pets_meo_ngoi_a.webp" alt="Đội Mèo"><span>${S.team.B}</span>⭐</div></div>`;
@@ -249,16 +263,18 @@
       const l = st.lang, c = m.cards, n = c.length, cols = n <= 6 ? 3 : n <= 8 ? 4 : 5;
       const z = st.on >= 0 ? c[st.on] : null;
       return head(m) + `<div class="fl-mode">${langTag(l)}<span class="md">${st.mode === 'sts' ? '👦 Con nói trước → cô → con' : '🧑‍🏫 Cô đọc → con nhắc (2 lần)'}</span></div>` +
-        `<div class="cards c${cols}">${c.map((x, i) => `<button type="button" class="fc${i === st.on ? ' on' : ''}" data-fc="${i}" data-r="${reg(x)}"><img src="${esc(x.img)}" alt=""><b class="${l}">${st.mode === 'sts' ? '&nbsp;' : esc(lit(x, l))}</b></button>`).join('')}</div>` +
-        (z ? `<div class="zoom" data-r="${reg(z)}"><img src="${esc(z.img)}" alt=""><b class="${l}">${st.mode === 'sts' && !st.lb ? '?' : esc(lit(z, l))}</b>${l === 'zh' && z.py && !(st.mode === 'sts' && !st.lb) ? `<span class="py">${esc(z.py)}</span>` : ''}</div>` : '');
+        `<div class="cards c${cols}">${c.map((x, i) => `<button type="button" class="fc${i === st.on ? ' on' : ''}" data-fc="${i}" data-r="${reg(x)}">${x.img ? `<img src="${esc(x.img)}" alt="">` : `<span class="emo">${esc(x.e || '🃏')}</span>`}<b class="${l}">${st.mode === 'sts' ? '&nbsp;' : esc(lit(x, l))}</b></button>`).join('')}</div>` +
+        (z ? `<div class="zoom" data-r="${reg(z)}">${z.img ? `<img src="${esc(z.img)}" alt="">` : `<span class="emo">${esc(z.e || '🃏')}</span>`}<b class="${l}">${st.mode === 'sts' && !st.lb ? '?' : esc(lit(z, l))}</b>${l === 'zh' && z.py && !(st.mode === 'sts' && !st.lb) ? `<span class="py">${esc(z.py)}</span>` : ''}</div>` : '');
     },
     book(m, st) {
       const ps = m.pages, p = ps[Math.min(st.p, ps.length - 1)], l = st.lang;
-      const tx = p.cover ? `<div class="cover-t ${l}">${esc(lit(p, l))}</div>` : sent(p, 'sm', '', l, st.hide);
+      const veil = (m.doan || []).includes(st.p) && !(st.rv || {})[st.p];
+      const tx = veil ? `<div class="a-wait">🤔 ${l === 'zh' ? '猜一猜！' : 'Guess!'} · Con đoán trước</div>` : p.cover ? `<div class="cover-t ${l}">${esc(lit(p, l))}</div>` : sent(p, 'sm', '', l, st.hide);
       return head(m) + `<div class="bk-h">${langTag(l)}<b>${esc(l === 'zh' ? (m.title_zh || m.title) : m.title)}</b><span>${st.p + 1}/${ps.length}</span></div>` +
-        `<img class="pic page${p.cover ? ' cv' : ''}" src="${esc(p.img)}" alt="">` + `<div class="lines">${tx}</div>` +
+        `<div class="page-w"><img class="pic page${p.cover ? ' cv' : ''}${veil ? ' veil' : ''}" src="${esc(p.img)}" alt="">${veil ? '<div class="veil-q">?</div>' : ''}${p.goi && !veil ? `<div class="goi"><img src="${esc(p.goi.img)}" alt=""><b>${l === 'zh' ? '还记得吗？' : 'Remember?'}</b><small>${esc(p.goi.t)}</small></div>` : ''}</div>` + `<div class="lines">${tx}</div>` +
         (st.q && p.q ? `<div class="bk-q">${esc(lit(p.q, l) || p.q.vi || '')}</div>` : '') +
         `<div class="pg">${ps.map((_, i) => `<i class="${i === st.p ? 'on' : ''}"></i>`).join('')}</div>` +
+        (m.books ? `<div class="bks">${m.books.map((bk, i) => `<button type="button" class="${i === (st.bi || 0) ? 'on' : ''}" data-bk="${i}" title="${esc(bk.title)}"><img src="${esc(bk.thumb || bk.pages[0].img)}" alt=""></button>`).join('')}</div>` : '') +
         `<div class="arrows"><button type="button" data-pg="-1">‹</button><button type="button" data-pg="1">›</button></div>`;
     },
     cua(m, st) {
@@ -329,6 +345,47 @@
       return head(m) + `<div class="kt-n">Câu ${st.j + 1}/${m.items.length}</div><div class="kt-o">${it.opts.map((o, i) => `<div class="ko${st.show && i === it.ans ? ' hit' : ''}"><i>${'ABC'[i]}</i><img src="${esc(o)}" alt=""></div>`).join('')}</div>` +
         `<div class="kt-say">${st.show ? `<span class="${it.say.l}">${esc(it.say.t)}</span>` : '🔊 Nghe và khoanh vào phiếu'}</div>`;
     },
+    /* ----- trò rút từ Lingo Cub, dựng lại bằng tranh và màu CES (chỉ giữ nguyên tắc và cách chơi) ----- */
+    nho(m, st) { // Nhớ tranh: xem 5 giây, tranh bị che, con làm động tác và nói tranh bị che
+      const it = m.items, cols = it.length <= 4 ? it.length : 3;
+      const info = st.stage === 'xem' ? `<div class="nho-cd">👀 ${st.left}</div>` : st.stage === 'che' ? `<div class="call wait">🤔 Tranh nào bị che? Đứng lên làm động tác rồi nói!</div>`
+        : st.stage === 'lo' ? `<div class="call wait">✨ Đúng chưa nào?</div>` : `<div class="call wait">Bấm ▶ Xem 5 giây · nhớ thật kỹ!</div>`;
+      return head(m) + info + `<div class="grid g${cols} nho-g">${it.map((x, i) => {
+        const h = st.hid.includes(i), cov = h && st.stage === 'che', hit = h && st.stage === 'lo';
+        return `<div class="ch${hit ? ' hit' : ''}">${cov ? `<div class="cover" style="background:${COLORS[i % COLORS.length]}">?</div>` : `<img src="${esc(x.img)}" alt="">`}${hit ? `<div class="cap">${esc(lit(x, st.lang === 'zh' ? 'zh' : 'en'))}</div>` : ''}</div>`; }).join('')}</div>` + (m.game ? teams() : '');
+    },
+    ghep(m, st) { // Mảnh ghép bí mật: mở dần từng mảnh, đoán tranh
+      const it = m.items[st.j], n = 12;
+      return head(m) + `<div class="gh-w"><img src="${esc(it.img)}" alt=""><div class="gh-t">${Array.from({ length: n }, (_, i) => st.show || st.open.includes(i) ? '<i class="o"></i>' : `<button type="button" class="t" data-tile="${i}" style="background:${COLORS[i % 6]}">${i + 1}</button>`).join('')}</div></div>` +
+        `<div class="gh-r">${st.show ? showLine(it, st.lang) : `<div class="a-wait">🧩 ${st.open.length}/${n} mảnh · Ai đoán được?</div>`}${m.items.length > 1 ? `<div class="pg">${m.items.map((_, i) => `<i class="${i === st.j ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>` + (m.game ? teams() : '');
+    },
+    hop(m, st) { // Mở ô bí mật: mỗi cửa giấu một tranh và một việc vận động
+      const it = m.items[st.open];
+      return head(m) + `<div class="doors">${m.items.map((x, i) => `<button type="button" class="door${st.done.includes(i) ? ' done' : ''}${i === st.open ? ' on' : ''}" data-door="${i}" style="--c:${COLORS[i % COLORS.length]}">${st.done.includes(i) && i !== st.open ? `<img src="${esc(x.img)}" alt="">` : `<b>${i + 1}</b><span>🚪</span>`}</button>`).join('')}</div>` +
+        (it ? `<div class="door-pop"><img src="${esc(it.img)}" alt=""><div>${showLine(it, st.lang)}${it.task ? `<div class="task">🏃 ${esc(it.task)}</div>` : ''}</div></div>` : '') + (m.game ? teams() : '');
+    },
+    quay(m, st) { // Vòng quay: bạn nhỏ quay, cả lớp làm theo tranh
+      const n = m.items.length, seg = 360 / n, it = m.items[st.at];
+      const grad = m.items.map((_, i) => `${COLORS[i % COLORS.length]} ${i * seg}deg ${(i + 1) * seg}deg`).join(',');
+      return head(m) + `<div class="wheel-w"><div class="ptr">▼</div><div class="wheel" style="background:conic-gradient(${grad});transform:rotate(${st.ang}deg)">` +
+        m.items.map((x, i) => `<div class="wseg" style="transform:rotate(${i * seg + seg / 2}deg)"><img src="${esc(x.img)}" alt="" style="transform:rotate(${-(i * seg + seg / 2)}deg)"></div>`).join('') + `<div class="hub">🎡</div></div></div>` +
+        `<div class="wh-r">${it && st.show ? `<img class="wh-pic" src="${esc(it.img)}" alt="">${showLine(it, st.lang)}${m.task ? `<div class="task">🏃 ${esc(m.task)}</div>` : ''}` : `<div class="a-wait">${st.at < 0 ? '🎡 Bạn nhỏ bấm Quay!' : '⏳ …'}</div>`}</div>` + (m.game ? teams() : '');
+    },
+    goc(m, st) { // Bốn góc lớp: nghe câu, đi bộ tới góc có tranh đúng
+      const c0 = m.items[st.call], it = c0 && c0.calls && c0.calls.length ? c0.calls[st.ci || 0] : c0, L = st.cl || (st.lang === 'xen' ? 'en' : st.lang);
+      return head(m) + `<div class="goc-g n${Math.min(4, m.items.length)}">${m.items.slice(0, 4).map((x, i) => `<div class="gc g${i}${st.show && i === st.call ? ' hit' : st.show ? ' dim' : ''}" style="--c:${COLORS[i]}"><i>${i + 1}</i><img src="${esc(x.img)}" alt="">${x.ten ? `<b class="gt">${esc(x.ten)}</b>` : ''}</div>`).join('')}` +
+        `<div class="gc-call">${it ? (st.show ? sent(it, '', '', L) : `<div class="a-wait">🔊 Nghe kỹ… đi bộ tới góc nào?</div>`) : `<div class="a-wait">🚶 Bấm 🎲 Gọi · đi bộ, không chạy</div>`}</div></div>`;
+    },
+    bingo(m, st) { // Bingo đứng: có tranh thì đứng lên làm động tác; đủ một hàng hô "Bingo!"
+      const it = m.items[st.cur];
+      return head(m) + `<div class="bg-cur">${it ? `<img src="${esc(it.img)}" alt="">${st.show ? showLine(it, st.lang) : `<div class="a-wait">🔊 Nghe câu… con có tranh này không?</div>`}` : `<div class="a-wait">🎲 Bấm Rút tranh</div>`}</div>` +
+        `<div class="bg-all">${m.items.map((x, i) => `<div class="bc${st.drawn.includes(i) ? ' on' : ''}${i === st.cur ? ' cur' : ''}"><img src="${esc(x.img)}" alt="">${st.drawn.includes(i) ? `<i>${st.drawn.indexOf(i) + 1}</i>` : ''}</div>`).join('')}</div>` + (m.game ? teams() : '');
+    },
+    hd(m) { // hoạt động chung theo kịch bản
+      const ls = (m.lines || []).slice(0, 4);
+      return head(m) + (m.off ? `<div class="off-pill">📴 Tắt chiếu · làm bằng tay</div>` : '') + (m.img ? `<img class="pic hd-img" src="${esc(m.img)}" alt="">` : '') +
+        `<div class="hd-box${m.img ? '' : ' wide'}">${m.con ? `<p class="hd-con">${esc(m.con)}</p>` : ''}<div class="hd-l">${ls.map(x => sent(x, 'sm')).join('')}</div></div>` + (m.game ? teams() : '');
+    },
     toi(m) {
       return `<div class="toi-in"><div class="e">👀</div><b>Look at me!</b><span class="zh">看老师！</span><small>${esc(m.cue || 'Cầm thẻ, rối của con nào!')}</small></div>`;
     },
@@ -371,6 +428,7 @@
   new ResizeObserver(fit).observe(stage);
 
   let lastSong = '';
+  const lastAng = {};
   function render() {
     const m = cur(), st = ST(m); REG = [];
     const songKey = m.type === 'song' ? [LV, B, S.i, st.v, CHIEU || !peer()].join('|') : '';
@@ -382,6 +440,9 @@
       slide.innerHTML = CHIEU && m.off ? R.toi(m) : R[m.type](m, st) + (m.off ? `<div class="off-band">📴 Màn chiếu đang tắt · chỉ máy cô thấy màn này</div>` : '');
       if (CHIEU && m.off) slide.className = 'slide toi';
       if (m.type === 'song' && $('#vid')) mountVideo($('#vid'), (m.songs[st.v] || m.songs[0]).id);
+      if (m.type === 'quay') { const w = $('.wheel', slide); if (w) { const from = lastAng[m.id] == null ? st.ang : lastAng[m.id];
+        if (from !== st.ang) { w.style.transition = 'none'; w.style.transform = `rotate(${from}deg)`; void w.offsetWidth; w.style.transition = 'transform 3.2s cubic-bezier(.15,.7,.2,1)'; w.style.transform = `rotate(${st.ang}deg)`; }
+        lastAng[m.id] = st.ang; } }
       lastSong = songKey;
     }
     fit();
@@ -449,6 +510,13 @@
       case 'move': x = b('mj1', '🔊 Lệnh tiếp'); break;
       case 'nghi': x = st.end ? b('pause', '⏸ Dừng giờ') : b('start', `▶ Bắt đầu ${Math.round(st.left / 60)}′`); break;
       case 'kt': x = b('kplay', '🔊 Đọc câu') + b('kshow', '👀 Đáp án', 'alt') + b('kj1', 'Câu sau ›', 'alt'); break;
+      case 'nho': x = b('nxem', '▶ Xem 5 giây') + b('nlo', '👀 Lộ tranh', 'alt') + b('nsay', '🔊 Đọc tranh bị che', 'alt') + lg(); break;
+      case 'ghep': x = b('gmo', '🧩 Mở 1 mảnh') + b('glo', '👀 Lộ hết', 'alt') + (m.items.length > 1 ? b('gj1', 'Tranh sau ›', 'alt') : '') + lg(); break;
+      case 'hop': x = b('hrand', '🎲 Chọn cửa') + b('hsay', '🔊 Đọc', 'alt') + b('hclose', '🚪 Đóng cửa', 'alt') + b('hreset', '↺ Chơi lại', 'alt') + lg(); break;
+      case 'quay': x = b('qspin', '🎡 Quay!') + b('qsay', '🔊 Đọc', 'alt') + lg(); break;
+      case 'goc': x = b('ccall', '🎲 Gọi') + b('cshow', '👀 Đáp án', 'alt') + b('lang', { en: '🇬🇧 EN', zh: '🇨🇳 中文', xen: '🔀 EN ↔ 中文' }[st.lang], 'alt'); break;
+      case 'bingo': x = b('bdraw', '🎲 Rút tranh') + b('bshow', '👀 Hiện câu', 'alt') + b('breset', '↺ Ván mới', 'alt') + lg(); break;
+      case 'hd': { const ls = itemsOf(m); if (ls.length) x = b('hdsay', '🔊 Đọc câu mẫu'); } break;
     }
     if (m.game || m.type === 'tong' || m.type === 'says') x += `<span class="sp"></span>` + b('A', '🐶 +1', 'alt') + b('B', '🐱 +1', 'alt');
     $('#ctrl').innerHTML = `<button type="button" class="nav" id="prev" ${S.i ? '' : 'disabled'}>‹ Trước</button><span class="n">${S.i + 1}/${MAN.length}</span>` +
@@ -467,7 +535,7 @@
   function renderNote() {
     const m = cur(), k = KHOI.find(x => x.n === m.k), v = VAI[m.vai || BU.vai] || VAI.mau;
     let h = `<div class="t">Khối ${k.n} · ${k.tu}–${k.den}′ · ${esc(k.t)}</div><h3>${esc(m.t)}</h3>` +
-      `<div class="chips">${m.p ? `<span>⏱ ${m.p}′</span>` : ''}<span class="v-${m.vai || BU.vai}">${v[0]} ${v[1]}</span>${m.lead ? '<span class="lead">🙋 Con làm chủ</span>' : ''}${m.off ? '<span class="off">📴 Tắt chiếu</span>' : ''}${m.du ? '<span class="du">⏳ Dự phòng</span>' : ''}</div>`;
+      `<div class="chips">${m.p ? `<span>⏱ ${m.p}′</span>` : ''}<span class="v-${m.vai || BU.vai}">${v[0]} ${v[1]}</span>${m.lead ? '<span class="lead">🙋 Con làm chủ</span>' : ''}${m.off ? '<span class="off">📴 Tắt chiếu</span>' : ''}${m.du ? '<span class="du">⏳ Dự phòng</span>' : ''}${m.ph ? `<span class="ph-c ph-${m.ph}">${PH[m.ph][0]} ${PH[m.ph][1]}</span>` : ''}</div>`;
     if (m.con) h += `<h4>Việc của con</h4><p class="con">${esc(m.con)}</p>`;
     h += `<h4>Lời cô</h4><ul>${(m.note || []).map(x => `<li>${esc(x)}</li>`).join('')}<li class="vai-li">${v[0]} ${esc(v[2])}</li></ul>`;
     if (m.hoi) h += `<h4>Hỏi con</h4><ul>${m.hoi.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -495,7 +563,7 @@
       case 'play': case 'pause': if (m.type === 'song') { if (peer()) post({ k: 'yt', c: a }); else ytCmd(a); return; } break;
       case 'freeze': if (peer()) { post({ k: 'yt', c: 'freeze' }); } else ytCmd('freeze'); return;
       case 'lang': return change(s => {
-        if (m.type === 'chon') s.lang = { en: 'zh', zh: 'xen', xen: 'en' }[s.lang];
+        if (m.type === 'chon' || m.type === 'goc') s.lang = { en: 'zh', zh: 'xen', xen: 'en' }[s.lang];
         else { s.lang = s.lang === 'zh' ? 'en' : 'zh'; if (m.type === 'book') { s.p = 0; s.q = false; } if (m.type === 'dien') s.j = 0; if (m.type === 've') s.cur = -1; }
       });
     }
@@ -521,7 +589,7 @@
         if (a === 'pg1' || a === 'pg-1') return turn(+a.slice(2));
         if (a === 'hide') return change(s => { s.hide = !s.hide; });
         if (a === 'q') { change(s => { s.q = !s.q; }); const p = m.pages[ST(m).p]; if (ST(m).q && p.q) say(p.q, st.lang); return; }
-        if (a === 'read') { const run = ++seq; for (let p = st.p; p < m.pages.length; p++) { if (seq !== run || cur() !== m) return; change(s => { s.p = p; }); if (!(await say(m.pages[p], st.lang)) && seq !== run) return; await sleep(900); } }
+        if (a === 'read') { const run = ++seq; for (let p = st.p; p < m.pages.length; p++) { if (seq !== run || cur() !== m) return; change(s => { s.p = p; s.rv = { ...(s.rv || {}), [p]: 1 }; }); if (!(await say(m.pages[p], st.lang)) && seq !== run) return; await sleep(m.nhac ? 2800 : 900); } }
         return;
       case 'cua':
         if (a === 'new') { change(s => { s.n++; s.c = rnd(m.items.length, s.c); const it = m.items[s.c]; s.dir = !m.nodoor && it.bye && Math.random() < .5 ? 'out' : 'in'; s.show = false; }); blip(500, .12, 'triangle'); return; }
@@ -559,6 +627,53 @@
         if (a === 'start') return change(s => { s.end = Date.now() + s.left * 1000; });
         if (a === 'pause') return change(s => { s.left = Math.max(0, Math.round((s.end - Date.now()) / 1000)); s.end = null; });
         return;
+      case 'nho': {
+        const sayHid = async () => { for (const i of ST(m).hid) { if (cur() !== m) return; if (!(await say(m.items[i], st.lang === 'zh' ? 'zh' : 'en'))) return; await sleep(500); } };
+        if (a === 'nxem') {
+          const run = ++seq, k = Math.min(m.hide || 2, m.items.length - 1);
+          const hid = shuffle(m.items.map((_, i) => i)).slice(0, k);
+          change(s => { s.stage = 'xem'; s.left = m.sec || 5; s.hid = hid; s.n++; });
+          for (let t = (m.sec || 5) - 1; t >= 0; t--) { await sleep(1000); if (seq !== run || cur() !== m) return; change(s => { s.left = t; }); blip(900, .06, 'square', .12); }
+          change(s => { s.stage = 'che'; }); blip(400, .25, 'triangle', .2); return;
+        }
+        if (a === 'nlo') { if (st.stage !== 'che') return; change(s => { s.stage = 'lo'; }); chime(); return sayHid(); }
+        if (a === 'nsay') return sayHid();
+        return;
+      }
+      case 'ghep':
+        if (a === 'gmo') { const left = Array.from({ length: 12 }, (_, i) => i).filter(i => !st.open.includes(i)); if (!left.length) return; const i = left[Math.floor(Math.random() * left.length)]; change(s => { s.open = [...s.open, i]; }); blip(700, .08, 'triangle'); return; }
+        if (a === 'glo') { change(s => { s.show = true; }); chime(); return say(m.items[st.j], st.lang); }
+        if (a === 'gj1') return change(s => { s.j = (s.j + 1) % m.items.length; s.open = []; s.show = false; });
+        return;
+      case 'hop':
+        if (a === 'hrand') { const left = m.items.map((_, i) => i).filter(i => !st.done.includes(i)); if (!left.length) return; return openDoor(left[Math.floor(Math.random() * left.length)]); }
+        if (a === 'hsay') { if (st.open >= 0) return say(m.items[st.open], st.lang); return; }
+        if (a === 'hclose') return change(s => { s.open = -1; });
+        if (a === 'hreset') return change(s => { s.open = -1; s.done = []; });
+        return;
+      case 'quay':
+        if (a === 'qspin') {
+          const run = ++seq, n = m.items.length, at = rnd(n, st.at), seg = 360 / n;
+          const ang = st.ang + 360 * 4 + (360 - (at * seg + seg / 2)) - (st.ang % 360);
+          change(s => { s.ang = ang; s.show = false; s.at = at; s.n++; });
+          for (let t = 0; t < 12; t++) { blip(500 + t * 40, .04, 'square', .1); await sleep(220); if (seq !== run) return; }
+          await sleep(600); if (seq !== run || cur() !== m) return;
+          change(s => { s.show = true; }); chime(); await sleep(300); return say(m.items[at], st.lang);
+        }
+        if (a === 'qsay') { if (st.at >= 0) return say(m.items[st.at], st.lang); return; }
+        return;
+      case 'goc': {
+        if (a === 'ccall') { change(s => { s.n++; s.call = rnd(Math.min(4, m.items.length), m.items.length > 2 ? s.call : -1); const cs = m.items[s.call].calls; s.ci = cs && cs.length ? Math.floor(Math.random() * cs.length) : 0; s.show = false; s.cl = s.lang === 'xen' ? (s.n % 2 ? 'en' : 'zh') : s.lang; });
+          await sleep(250); const s2 = ST(m), c = m.items[s2.call]; return say(c.calls && c.calls.length ? c.calls[s2.ci] : c, s2.cl); }
+        if (a === 'cshow') { if (st.call >= 0) { change(s => { s.show = true; }); chime(); } return; }
+        return;
+      }
+      case 'bingo':
+        if (a === 'bdraw') { const left = m.items.map((_, i) => i).filter(i => !st.drawn.includes(i)); if (!left.length) return; const i = left[Math.floor(Math.random() * left.length)]; change(s => { s.cur = i; s.drawn = [...s.drawn, i]; s.show = false; }); await sleep(250); return say(m.items[i], st.lang); }
+        if (a === 'bshow') { change(s => { s.show = true; }); return; }
+        if (a === 'breset') { if (confirm('Bắt đầu ván Bingo mới?')) change(s => { s.drawn = []; s.cur = -1; s.show = false; }); return; }
+        return;
+      case 'hd': if (a === 'hdsay') { const ls = itemsOf(m); const run = ++seq; for (const x of ls.slice(0, 4)) { for (const l of ['en', 'zh']) { if (seq !== run || cur() !== m) return; if (x[l]) { await say(x, l); await sleep(400); } } } } return;
       case 'kt': {
         const it = m.items[st.j];
         if (a === 'kplay') return say({ [it.say.l]: it.say.t, ['a_' + it.say.l]: it.a || [] }, it.say.l);
@@ -574,6 +689,11 @@
     if (st.mode === 'sts') { await sleep(3000); if (run && seq !== run) return; change(s => { s.lb = true; }); await say(c, st.lang); await sleep(1800); return; }
     if (!(await say(c, st.lang))) return; await sleep(1800); if (run && seq !== run) return; await say(c, st.lang); await sleep(1600);
   }
+  function openDoor(i) {
+    const m = cur(); if (!m.items[i]) return;
+    change(s => { s.open = i; if (!s.done.includes(i)) s.done = [...s.done, i]; }); chime();
+    setTimeout(() => say(m.items[i], ST(m).lang), 350);
+  }
   async function speakCmd(m, st) {
     const c = m.cmds[st.c]; if (!c) return;
     const l = st.who === 'xiaomei' ? 'zh' : 'en';
@@ -581,15 +701,18 @@
     say(c, l);
   }
   function turn(d) {
-    const m = cur(), st = ST(m), p = Math.max(0, Math.min(m.pages.length - 1, st.p + d));
+    const m = cur(), st = ST(m);
+    if (d > 0 && (m.doan || []).includes(st.p) && !(st.rv || {})[st.p]) { change(s => { s.rv = { ...(s.rv || {}), [s.p]: 1 }; }); chime(); if (!st.hide) say(m.pages[st.p], st.lang); return; }
+    const p = Math.max(0, Math.min(m.pages.length - 1, st.p + d));
     if (p === st.p) return; change(s => { s.p = p; s.q = false; }); if (!st.hide) say(m.pages[p], st.lang);
   }
   function primary() {
     const m = cur(), st = ST(m);
     const map = { song: m.freeze ? 'freeze' : 'play', ve: 'sing', hoi: st.show ? 'pj1' : 'ans', flash: 'fc1', book: 'pg1', cua: st.c >= 0 && !st.show ? 'show' : 'new',
       chon: m.xep ? (st.pick >= 0 && !st.done.includes(st.pick) ? 'show' : 'next') : (st.pick >= 0 && !st.show ? 'show' : 'call'),
-      says: 'new', cau: st.show ? 'pj1' : 'xm', dien: 'dj1', move: 'mj1', nghi: st.end ? 'pause' : 'start', kt: 'kj1' };
-    if (map[m.type]) doAct(map[m.type]); else if (S.i < MAN.length - 1) go(S.i + 1);
+      says: 'new', cau: st.show ? 'pj1' : 'xm', dien: 'dj1', move: 'mj1', nghi: st.end ? 'pause' : 'start', kt: 'kj1',
+      nho: st.stage === 'che' ? 'nlo' : 'nxem', ghep: st.show ? (m.items.length > 1 ? 'gj1' : '') : 'gmo', hop: 'hrand', quay: 'qspin', goc: st.call >= 0 && !st.show ? 'cshow' : 'ccall', bingo: 'bdraw' };
+    if (map[m.type] !== undefined) { if (map[m.type]) doAct(map[m.type]); } else if (S.i < MAN.length - 1) go(S.i + 1);
   }
 
   /* ---------------- sự kiện ---------------- */
@@ -613,6 +736,9 @@
       if (t.dataset.cmd != null) { const c = m.cmds[+t.dataset.cmd]; change(s => { s.c = +t.dataset.cmd; s.trap = false; s.show = false; }); (async () => { if (await say(c, 'en')) { await sleep(350); say(c, 'zh'); } })(); return; }
       if (t.dataset.fc != null) return showCard(+t.dataset.fc);
       if (t.dataset.pg) return turn(+t.dataset.pg);
+      if (t.dataset.bk != null && m.books) { seq++; stopAudio(); change(s => { s.bi = +t.dataset.bk; s.p = 0; s.rv = {}; s.q = false; }); return; }
+      if (t.dataset.door != null) return openDoor(+t.dataset.door);
+      if (t.dataset.tile != null) { const i = +t.dataset.tile; change(s => { if (!s.open.includes(i)) s.open = [...s.open, i]; }); blip(700, .08, 'triangle'); return; }
       if (t.dataset.ch != null) { const st = ST(m), i = +t.dataset.ch;
         if (m.xep) { if (st.pick >= 0 && i === st.pick && !st.done.includes(i)) doAct('show'); else blip(300, .12, 'sawtooth', .1); return; }
         if (st.pick >= 0 && !st.show) { doAct('show'); if (i === st.pick) blip(1400, .15, 'triangle'); } else { change(s => { s.pick = i; s.show = true; }); say(m.items[i], st.lang === 'zh' ? 'zh' : 'en'); } return; }

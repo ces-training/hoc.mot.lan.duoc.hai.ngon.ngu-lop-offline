@@ -1,0 +1,480 @@
+{
+ "_ghi_chu": "Truyện ôn cho giờ đọc big book ở buổi ôn (bản nháp 14/12/2026, chờ chị Duyên duyệt). Mỗi trang: t = 'en|zh', ai = người nói, goi = unit có câu đinh được gợi lại (trang đó hiện tranh nhỏ của big book cũ). dinh = câu đinh của từng big book cũ (số trang trong big book) dùng ở bước ① Bốn góc.",
+ "sd": {
+  "12": {
+   "units": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "t": "Grandpa Is Seven!|爷爷七岁！",
+   "pages": [
+    {
+     "t": "Good morning, Mrs Lan! Look at my family photo!|Lan老师，早上好！看我的家庭照片！",
+     "ai": "Bông",
+     "goi": 1
+    },
+    {
+     "t": "Who is she?|她是谁？",
+     "ai": "Leo",
+     "goi": 3
+    },
+    {
+     "t": "She is my mother.|她是我妈妈。",
+     "ai": "Bông",
+     "goi": 3
+    },
+    {
+     "t": "Who is he? He is very tall!|他是谁？他个子很高！",
+     "ai": "Anna",
+     "goi": 3
+    },
+    {
+     "t": "He is my older brother. He is nine.|他是我哥哥。他九岁。",
+     "ai": "Bông",
+     "goi": 3
+    },
+    {
+     "t": "Who is this little boy?|这个小男孩是谁？",
+     "ai": "Xiaomei",
+     "goi": 3
+    },
+    {
+     "t": "He is seven in this photo. He is… my grandpa!|照片上他七岁。他是……我爷爷！",
+     "ai": "Bông"
+    },
+    {
+     "t": "Really? Ha ha!|真的吗？哈哈！",
+     "ai": "cả lớp",
+     "goi": 2
+    },
+    {
+     "t": "Look! Grandpa is at the door!|看！爷爷在门口！",
+     "ai": "Anna"
+    },
+    {
+     "t": "Hello, Grandpa! How old are you?|爷爷，您好！您多大年纪了？",
+     "ai": "Mrs Lan",
+     "goi": 2
+    },
+    {
+     "t": "Ha ha! I'm seven!|哈哈！我七岁！",
+     "ai": "Grandpa",
+     "goi": 2
+    },
+    {
+     "t": "Seven? OK! Touch your toes, Grandpa!|七岁？好！爷爷，摸摸脚趾！",
+     "ai": "Bông",
+     "goi": 4
+    },
+    {
+     "t": "Oh, my knees! Ha ha!|哎哟，我的膝盖！哈哈！",
+     "ai": "Grandpa",
+     "goi": 4
+    }
+   ]
+  },
+  "29": {
+   "units": [
+    5,
+    6
+   ],
+   "t": "Close Your Eyes, Leo!|Leo，闭上眼睛！",
+   "pages": [
+    {
+     "t": "It's Leo's birthday. Leo is at school.|今天是Leo的生日。Leo在学校。",
+     "ai": "kể"
+    },
+    {
+     "t": "Happy birthday, Leo! How do you feel?|Leo，生日快乐！你感觉怎么样？",
+     "ai": "Bông",
+     "goi": 5
+    },
+    {
+     "t": "I feel sleepy.|我感觉很困。",
+     "ai": "Leo",
+     "goi": 5
+    },
+    {
+     "t": "Close your eyes, Leo!|Leo，闭上眼睛！",
+     "ai": "Bông",
+     "goi": 6
+    },
+    {
+     "t": "Bông opens her schoolbag.|Bông打开她的书包。",
+     "ai": "kể"
+    },
+    {
+     "t": "What is this?|这是什么？",
+     "ai": "Bông",
+     "goi": 6
+    },
+    {
+     "t": "Is it a pencil?|是铅笔吗？",
+     "ai": "Leo"
+    },
+    {
+     "t": "No! Look!|不是！看！",
+     "ai": "Bông"
+    },
+    {
+     "t": "These are crayons! My favourite! I feel excited!|这些是蜡笔！是我最喜欢的！我感觉很兴奋！",
+     "ai": "Leo",
+     "goi": 5
+    },
+    {
+     "t": "Kids, write Leo's name on the board, please!|小朋友们，请在黑板上写Leo的名字！",
+     "ai": "Mrs Lan",
+     "goi": 6
+    },
+    {
+     "t": "These are letters! L, E, O!|这些是字母！L、E、O！",
+     "ai": "cả lớp",
+     "goi": 6
+    },
+    {
+     "t": "Thank you! Oh, I'm hungry. I want cake!|谢谢！哎呀，我饿了。我要蛋糕！",
+     "ai": "Leo",
+     "goi": 5
+    },
+    {
+     "t": "Here you are, Leo! Happy birthday!|Leo，给你！生日快乐！",
+     "ai": "Mrs Lan"
+    }
+   ]
+  },
+  "30": {
+   "units": [
+    7,
+    8
+   ],
+   "t": "Where Is Puppy?|小狗在哪儿？",
+   "pages": [
+    {
+     "t": "This is our new flat!|这是我们的新家！",
+     "ai": "Leo",
+     "goi": 7
+    },
+    {
+     "t": "Oh no! Where is Puppy?|哎呀！小狗在哪儿？",
+     "ai": "Anna",
+     "goi": 7
+    },
+    {
+     "t": "Is Puppy in the living room?|小狗在客厅吗？",
+     "ai": "Leo",
+     "goi": 7
+    },
+    {
+     "t": "No! It's Kitten!|不是！是小猫！",
+     "ai": "Anna",
+     "goi": 7
+    },
+    {
+     "t": "Is Puppy under the bed?|小狗在床下面吗？",
+     "ai": "Leo",
+     "goi": 7
+    },
+    {
+     "t": "No! It's a mouse! Look at its long tail!|不是！是一只老鼠！看它的长尾巴！",
+     "ai": "Anna",
+     "goi": 8
+    },
+    {
+     "t": "Can the mouse fly?|老鼠会飞吗？",
+     "ai": "Leo",
+     "goi": 8
+    },
+    {
+     "t": "No, it can't. It can run!|不会。它会跑！",
+     "ai": "Anna",
+     "goi": 8
+    },
+    {
+     "t": "The mouse runs into the bathroom.|老鼠跑进了卫生间。",
+     "ai": "kể"
+    },
+    {
+     "t": "Oh no! Splash!|哎呀！扑通！",
+     "ai": "Leo",
+     "goi": 8
+    },
+    {
+     "t": "Look! Puppy is in the bathroom!|看！小狗在卫生间！",
+     "ai": "Anna"
+    },
+    {
+     "t": "Can Puppy swim?|小狗会游泳吗？",
+     "ai": "Leo",
+     "goi": 8
+    },
+    {
+     "t": "Yes, he can! Ha ha!|会！哈哈！",
+     "ai": "Anna",
+     "goi": 8
+    }
+   ]
+  },
+  "47": {
+   "units": [
+    9,
+    10,
+    11,
+    12
+   ],
+   "t": "A Party in the Park|公园里的派对",
+   "pages": [
+    {
+     "t": "Let's have a party in the park!|我们在公园开派对吧！",
+     "ai": "Mrs Lan",
+     "goi": 12
+    },
+    {
+     "t": "What's the weather like today?|今天天气怎么样？",
+     "ai": "Bông",
+     "goi": 10
+    },
+    {
+     "t": "It's sunny and hot! Wear your hat!|今天是晴天，很热！戴上帽子！",
+     "ai": "Mrs Lan",
+     "goi": 10
+    },
+    {
+     "t": "What colour is it?|它是什么颜色的？",
+     "ai": "Leo",
+     "goi": 11
+    },
+    {
+     "t": "It's gold! A gold hat!|它是金色的！一顶金色的帽子！",
+     "ai": "Bông",
+     "goi": 11
+    },
+    {
+     "t": "Do you like bread, Vũ?|Vũ，你喜欢面包吗？",
+     "ai": "Anna",
+     "goi": 9
+    },
+    {
+     "t": "Yes, I do! It looks nice!|喜欢！看起来很好吃！",
+     "ai": "Vũ",
+     "goi": 9
+    },
+    {
+     "t": "Oh no! It's raining a lot!|哎呀！下大雨了！",
+     "ai": "Leo",
+     "goi": 10
+    },
+    {
+     "t": "Come under my big umbrella!|到我的大雨伞下面来！",
+     "ai": "Anna",
+     "goi": 10
+    },
+    {
+     "t": "Ha ha! Let's take a photo! How many people are there?|哈哈！我们拍照吧！有几个人？",
+     "ai": "Mrs Lan",
+     "goi": 12
+    },
+    {
+     "t": "There are six people!|有六个人！",
+     "ai": "cả lớp",
+     "goi": 12
+    },
+    {
+     "t": "Smile!|笑一笑！",
+     "ai": "Mrs Lan",
+     "goi": 10
+    }
+   ]
+  },
+  "48": {
+   "units": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "t": "Happy Children's Day!|六一儿童节快乐！",
+   "pages": [
+    {
+     "t": "It's the first of June! Let's have a party!|今天是六月一日！我们开派对吧！",
+     "ai": "Mrs Lan",
+     "goi": 12
+    },
+    {
+     "t": "Hooray!|耶！",
+     "ai": "cả lớp",
+     "goi": 12
+    },
+    {
+     "t": "How many people are there?|有几个人？",
+     "ai": "Mrs Lan",
+     "goi": 12
+    },
+    {
+     "t": "Five people. But where is Leo?|五个人。可是Leo在哪儿？",
+     "ai": "Anna",
+     "goi": 7
+    },
+    {
+     "t": "Is he under the table?|他在桌子下面吗？",
+     "ai": "Bông",
+     "goi": 7
+    },
+    {
+     "t": "No! It's Puppy!|不是！是小狗！",
+     "ai": "Xiaomei",
+     "goi": 7
+    },
+    {
+     "t": "Sorry, Mrs Lan! Look! A big cake!|对不起，Lan老师！看！一个大蛋糕！",
+     "ai": "Leo",
+     "goi": 1
+    },
+    {
+     "t": "Wow! Happy Children's Day!|哇！六一儿童节快乐！",
+     "ai": "cả lớp",
+     "goi": 12
+    },
+    {
+     "t": "Puppy jumps on the table.|小狗跳到桌子上。",
+     "ai": "kể",
+     "goi": 5
+    },
+    {
+     "t": "Oh no! The cake!|哎呀！蛋糕！",
+     "ai": "cả lớp"
+    },
+    {
+     "t": "Ha ha! Let's take a photo!|哈哈！我们拍照吧！",
+     "ai": "Mrs Lan",
+     "goi": 12
+    },
+    {
+     "t": "Six people… and one Puppy!|六个人……还有一只小狗！",
+     "ai": "cả lớp",
+     "goi": 12
+    }
+   ]
+  }
+ },
+ "ls": {
+  "48": {
+   "units": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "t": "Happy Birthday, Leo!|Leo，生日快乐！",
+   "pages": [
+    {
+     "t": "Hello, everyone!|大家好！",
+     "ai": "Leo",
+     "goi": 1
+    },
+    {
+     "t": "My name is Leo! I'm five!|我叫Leo！我五岁！",
+     "ai": "Leo",
+     "goi": 2
+    },
+    {
+     "t": "Happy birthday, Leo! What is this?|Leo，生日快乐！这是什么？",
+     "ai": "Bông",
+     "goi": 6
+    },
+    {
+     "t": "This is a book!|这是书！",
+     "ai": "Leo",
+     "goi": 6
+    },
+    {
+     "t": "What is this?|这是什么？",
+     "ai": "Anna",
+     "goi": 6
+    },
+    {
+     "t": "This is a ruler! A big ruler!|这是尺子！大大的尺子！",
+     "ai": "Leo",
+     "goi": 6
+    },
+    {
+     "t": "How do you feel, Leo?|Leo，你感觉怎么样？",
+     "ai": "Anna",
+     "goi": 5
+    },
+    {
+     "t": "I am happy!|我很开心！",
+     "ai": "Leo",
+     "goi": 5
+    },
+    {
+     "t": "Oh no! Where is my cake?|哎呀！我的蛋糕在哪儿？",
+     "ai": "Leo",
+     "goi": 7
+    },
+    {
+     "t": "Is it under the table? Oh, it's Puppy!|在桌子下面吗？啊，是小狗！",
+     "ai": "Anna",
+     "goi": 7
+    },
+    {
+     "t": "Touch your nose, Puppy! Ha ha!|小狗，摸摸鼻子！哈哈！",
+     "ai": "Bông",
+     "goi": 4
+    },
+    {
+     "t": "Happy birthday, Leo!|Leo，生日快乐！",
+     "ai": "cả lớp",
+     "goi": 12
+    }
+   ]
+  }
+ },
+ "dinh": {
+  "sd": {
+   "1": 1,
+   "2": 13,
+   "3": 2,
+   "4": 4,
+   "5": 1,
+   "6": 1,
+   "7": 2,
+   "8": 3,
+   "9": 1,
+   "10": 1,
+   "11": 2,
+   "12": 2
+  },
+  "ls": {
+   "1": 7,
+   "2": 1,
+   "3": 1,
+   "4": 9,
+   "5": 1,
+   "6": 2,
+   "7": 1,
+   "8": 1,
+   "9": 3,
+   "10": 1,
+   "11": 1,
+   "12": 1
+  }
+ }
+}

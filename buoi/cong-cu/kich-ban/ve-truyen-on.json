@@ -1,0 +1,544 @@
+{
+ "_ghi_chu": "Mô tả lưới tranh truyện ôn (ve_truyen_on.py). Mỗi ô = một trang (trang = số trang trong truyện-on.json, 1 = trang đầu sau bìa). bia: ô dùng làm bìa.",
+ "model": "gemini-nano-banana-2.1",
+ "refs_chung": [
+  "seedling/tai-nguyen/nhan-vat/bang_sheet_kids.webp",
+  "seedling/tai-nguyen/bigbook/u3/p2.webp",
+  "seedling/tai-nguyen/bigbook/u4/p4.webp"
+ ],
+ "chung": "Characters: Bông is a Vietnamese girl with a high black ponytail tied with a red band, red T-shirt with a yellow star, blue jeans. Leo is a boy with curly light-brown hair and an olive-green jacket. Anna is a girl with long wavy brown hair, a small red flower in her hair and a red coat. Xiaomei is a Chinese girl with two black hair buns tied with red bows and a red qipao dress. Mrs Lan is a young Vietnamese woman teacher with long black hair and a teal dress. Bông's grandpa has short grey hair, glasses-free kind face, a beige short-sleeved shirt and dark trousers. Vũ is a Vietnamese boy with short black spiky hair, a yellow T-shirt and blue shorts. Puppy is a cute light-brown and cream puppy with floppy ears and a red collar. Kitten is an orange striped kitten.",
+ "luoi": {
+  "sd12-a": {
+   "truyen": "sd12",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_fam_bong.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 1,
+     "bia": true,
+     "mo_ta": "In a bright classroom, Bông proudly holds up a framed family photo with both hands and smiles at Mrs Lan, who stands next to her smiling."
+    },
+    {
+     "trang": 2,
+     "mo_ta": "Close view: Leo points at the framed family photo that Bông is holding; inside the photo we see a smiling Vietnamese woman with long black hair in a coral-red dress (Bông's mother)."
+    },
+    {
+     "trang": 3,
+     "mo_ta": "Bông smiles proudly and points at the woman in the coral-red dress inside her framed photo; Leo looks at the photo."
+    },
+    {
+     "trang": 4,
+     "mo_ta": "Anna looks surprised and points at the framed photo; inside the photo is a tall Vietnamese boy of about nine with short black hair, a blue T-shirt and dark shorts (Bông's older brother), standing much taller than a small girl beside him."
+    },
+    {
+     "trang": 5,
+     "mo_ta": "Bông holds the framed photo and points proudly at the tall boy in the blue T-shirt inside it; Anna watches."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "Xiaomei holds a small old faded sepia photograph of a little boy about seven years old in old-fashioned clothes, and looks at it curiously; Bông stands beside her."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "Bông laughs and points at the small old sepia photograph of the little boy; next to it on the desk is the colour family photo showing her grey-haired grandpa. Xiaomei puts her hand over her mouth, amazed."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Bông, Leo, Anna and Xiaomei laugh together happily in the classroom, holding their tummies."
+    },
+    {
+     "trang": 9,
+     "mo_ta": "At the open classroom door stands Bông's grandpa with short grey hair and a beige shirt, smiling and waving; Anna, in the foreground, points at him."
+    }
+   ]
+  },
+  "g1": {
+   "truyen": "sd12",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_fam_bong.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 7,
+     "mo_ta": "In the classroom, Bông laughs and points at a small old faded sepia photograph of a little boy in old-fashioned clothes lying on a desk next to a colour photo of her grey-haired grandpa; Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) covers her mouth with both hands, amazed."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Bông, Leo, Anna and Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) laugh together happily in the classroom, holding their tummies."
+    },
+    {
+     "trang": 10,
+     "mo_ta": "At the open classroom door, Mrs Lan greets Bông's grey-haired grandpa politely; grandpa smiles kindly."
+    },
+    {
+     "trang": 11,
+     "mo_ta": "Close view of Bông's grey-haired grandpa laughing and holding up seven fingers, five on one hand and two on the other, with a playful wink."
+    },
+    {
+     "trang": 12,
+     "mo_ta": "In the classroom, Bông grins with her hands on her hips and points down at the floor, telling her grey-haired grandpa to touch his toes; grandpa starts to bend forward."
+    },
+    {
+     "trang": 13,
+     "mo_ta": "Bông's grey-haired grandpa bends forward holding his knees with a funny pained face, but laughing; Bông and Leo laugh beside him."
+    },
+    {
+     "trang": 1,
+     "mo_ta": "In the classroom, Leo walks in wearing a yellow paper birthday crown and yawns sleepily.",
+     "bia": true,
+     "truyen": "sd29"
+    },
+    {
+     "trang": 2,
+     "mo_ta": "In the classroom, Bông waves happily at Leo, who wears a yellow paper birthday crown.",
+     "truyen": "sd29"
+    },
+    {
+     "trang": 3,
+     "mo_ta": "Close view of Leo in a yellow paper birthday crown, yawning and rubbing his eyes sleepily.",
+     "truyen": "sd29"
+    }
+   ]
+  },
+  "g2": {
+   "truyen": "sd29",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 4,
+     "mo_ta": "In the classroom, Leo in a yellow paper birthday crown stands with his eyes tightly shut and smiling; Bông holds a finger to her lips."
+    },
+    {
+     "trang": 5,
+     "mo_ta": "Bông opens her red schoolbag and takes out a small present wrapped in yellow paper with a red ribbon; Leo in the background still has his eyes closed."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "Bông holds the small wrapped present in front of Leo, who still has his eyes closed and wears a paper crown."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "Leo, eyes closed and wearing a paper crown, touches the small present with his right hand, thinking hard."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Bông laughs and opens the present box; Leo opens his eyes wide."
+    },
+    {
+     "trang": 9,
+     "mo_ta": "Leo jumps for joy holding up a box of colourful crayons, very excited, his paper crown tilting."
+    },
+    {
+     "trang": 10,
+     "mo_ta": "Mrs Lan stands beside a green chalkboard holding a piece of chalk and invites the children to come and write; Leo, Bông and Anna raise their hands."
+    },
+    {
+     "trang": 11,
+     "mo_ta": "Bông, Anna and Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) stand at the green chalkboard on which three big capital letters L E O are written in bright crayon colours; no other writing anywhere."
+    },
+    {
+     "trang": 12,
+     "mo_ta": "Leo, still holding his box of crayons, rubs his tummy hungrily and looks at a birthday cake with candles on the teacher's desk."
+    }
+   ]
+  },
+  "g3": {
+   "truyen": "sd30",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp"
+   ],
+   "panels": [
+    {
+     "trang": 13,
+     "mo_ta": "Mrs Lan smiles and gives Leo a slice of birthday cake on a small plate; Leo, in a paper crown, smiles happily.",
+     "truyen": "sd29"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Leo and Anna stand in the bright living room of a new flat with a sofa and some cardboard moving boxes; Leo spreads his arms happily.",
+     "bia": true
+    },
+    {
+     "trang": 2,
+     "mo_ta": "In the living room, Anna holds her cheeks, worried, looking at an empty dog basket with a red cushion on the floor."
+    },
+    {
+     "trang": 3,
+     "mo_ta": "Leo leans over the back of the sofa in the living room to look behind it."
+    },
+    {
+     "trang": 4,
+     "mo_ta": "Behind the sofa sits Kitten, an orange striped kitten; Anna points at it and laughs."
+    },
+    {
+     "trang": 5,
+     "mo_ta": "In a bedroom, Leo lies flat on the floor and peeks under the bed."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "Under the bed is a small grey mouse with a very long thin tail; Anna, kneeling, points at it in surprise."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "Leo, kneeling on the bedroom floor, flaps his arms like wings with a puzzled face, looking at the small grey mouse."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "The small grey mouse runs fast across the bedroom floor; Anna points after it."
+    }
+   ]
+  },
+  "g4": {
+   "truyen": "sd30",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_vu_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 9,
+     "mo_ta": "The small grey mouse runs through an open door into a bathroom with a white bathtub full of bubbly water."
+    },
+    {
+     "trang": 10,
+     "mo_ta": "A big splash of water bursts up from the bathtub; Leo, at the bathroom door, looks shocked."
+    },
+    {
+     "trang": 11,
+     "mo_ta": "In the bathtub full of bubbles sits Puppy, happy and wet; Anna points at Puppy and laughs."
+    },
+    {
+     "trang": 12,
+     "mo_ta": "Puppy paddles happily in the bathtub water; Leo watches with a big smile."
+    },
+    {
+     "trang": 13,
+     "mo_ta": "Wet Puppy splashes water happily out of the bathtub; Leo and Anna laugh as they get splashed."
+    },
+    {
+     "trang": 1,
+     "mo_ta": "In a sunny green park beside a picnic blanket, Mrs Lan cheerfully raises one hand; Bông, Leo and Anna cheer.",
+     "bia": true,
+     "truyen": "sd47"
+    },
+    {
+     "trang": 2,
+     "mo_ta": "In the sunny park, Bông shades her eyes with one hand and looks up at the sky.",
+     "truyen": "sd47"
+    },
+    {
+     "trang": 3,
+     "mo_ta": "Under a bright hot sun in the park, Mrs Lan holds out a sun hat to the children, smiling.",
+     "truyen": "sd47"
+    },
+    {
+     "trang": 4,
+     "mo_ta": "In the park, Leo points at the shiny gold sun hat on Bông's head.",
+     "truyen": "sd47"
+    }
+   ]
+  },
+  "g5": {
+   "truyen": "sd47",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/nv_vu_a.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 5,
+     "mo_ta": "Close view of Bông proudly wearing a shiny gold sun hat in the sunny park, smiling."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "On a picnic blanket in the park, Anna offers a basket of bread rolls to Vũ."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "Vũ holds a bread roll and licks his lips happily on the picnic blanket."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Dark clouds and heavy rain suddenly pour down on the park; Leo holds his hands over his head in surprise."
+    },
+    {
+     "trang": 9,
+     "mo_ta": "In the rain, Anna opens a very big red umbrella and waves to her friends to come under it."
+    },
+    {
+     "trang": 0,
+     "mo_ta": "Background only, with no people and no animals: a green park in light rain, a very big open red umbrella standing upright with its handle stuck in the grass, a picnic blanket on the grass under it, lots of empty space under the umbrella.",
+     "truyen": "nen-mua"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "A classroom decorated with colourful balloons and paper flags for Children's Day; Mrs Lan smiles and spreads her arms happily.",
+     "bia": true,
+     "truyen": "sd48"
+    },
+    {
+     "trang": 2,
+     "mo_ta": "In the decorated classroom, Bông, Anna, Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) and Vũ jump and cheer with their arms up.",
+     "truyen": "sd48"
+    },
+    {
+     "trang": 4,
+     "mo_ta": "In the decorated classroom, Anna looks around with both palms up, puzzled, looking for someone; Bông looks around too.",
+     "truyen": "sd48"
+    }
+   ]
+  },
+  "g6": {
+   "truyen": "sd48",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/nv_vu_a.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 5,
+     "mo_ta": "In the decorated classroom, Bông kneels and lifts a white tablecloth to look under the party table."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "Under the party table, Puppy peeks out and wags its tail; Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) points at Puppy."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "Leo runs in through the classroom door, out of breath, carefully carrying a big round cream cake with strawberries."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Bông, Anna, Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) and Vũ cheer in wonder at the big round cream cake now on the party table."
+    },
+    {
+     "trang": 9,
+     "mo_ta": "Puppy jumps up onto the party table right next to the big round cream cake; nobody else in the picture."
+    },
+    {
+     "trang": 10,
+     "mo_ta": "The cake is squashed and Puppy's face is covered in cream; Leo and Bông shout in alarm."
+    },
+    {
+     "trang": 11,
+     "mo_ta": "Mrs Lan laughs and lifts a camera to take a photo in the decorated classroom."
+    },
+    {
+     "trang": 0,
+     "mo_ta": "Background only, with no people and no animals: a classroom decorated with colourful balloons and paper flags for Children's Day, a party table with a white tablecloth and a big squashed cream cake on it, lots of empty floor space in front of the table.",
+     "truyen": "nen-tiec"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "In a living room decorated with balloons for a birthday party, Leo in a paper birthday crown waves hello.",
+     "bia": true,
+     "truyen": "ls48"
+    }
+   ]
+  },
+  "g7": {
+   "truyen": "ls48",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 2,
+     "mo_ta": "Leo in a paper birthday crown proudly holds up five fingers at his birthday party with balloons."
+    },
+    {
+     "trang": 3,
+     "mo_ta": "At the birthday party, Bông gives Leo a present wrapped in blue paper."
+    },
+    {
+     "trang": 4,
+     "mo_ta": "Leo holds up a colourful picture book he got as a present, smiling."
+    },
+    {
+     "trang": 5,
+     "mo_ta": "At the birthday party, Anna gives Leo a long thin present wrapped in red paper."
+    },
+    {
+     "trang": 6,
+     "mo_ta": "Leo laughs holding up a very big wooden ruler, almost as tall as he is."
+    },
+    {
+     "trang": 7,
+     "mo_ta": "At the birthday party, Anna asks Leo something; Leo hugs his presents."
+    },
+    {
+     "trang": 8,
+     "mo_ta": "Leo in his paper crown smiles widely, very happy, with his arms open, balloons behind him."
+    },
+    {
+     "trang": 9,
+     "mo_ta": "Leo looks at an empty cake plate on the party table in shock, holding his cheeks."
+    },
+    {
+     "trang": 10,
+     "mo_ta": "Anna lifts the tablecloth: under the party table sits Puppy with cream on its nose next to the birthday cake."
+    }
+   ]
+  },
+  "g8": {
+   "truyen": "ls48",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp",
+    "seedling/tai-nguyen/nhan-vat/kids_xiaomei_a.webp"
+   ],
+   "panels": [
+    {
+     "trang": 11,
+     "mo_ta": "Bông points and laughs at Puppy, whose nose is covered with cream; Puppy touches its nose with one paw."
+    },
+    {
+     "trang": 12,
+     "mo_ta": "Leo, Bông, Anna and Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) sing around a birthday cake with five lit candles at Leo's birthday party."
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Picture card on a plain white background: a smiling child with one hand on her heart and little hearts around her (feelings).",
+     "truyen": "the/feel"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Picture card on a plain white background: a child's raised right hand with a small yellow star sticker on it.",
+     "truyen": "the/right-hand"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Picture card on a plain white background: a pair of small red children's shoes side by side.",
+     "truyen": "the/a-pair"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Picture card on a plain white background: a big green tick mark inside a green circle.",
+     "truyen": "the/right"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "Picture card on a plain white background: a steaming bowl of tasty noodles with a pair of chopsticks.",
+     "truyen": "the/nice"
+    },
+    {
+     "trang": 13,
+     "mo_ta": "Bông's grey-haired grandpa bends forward holding his knees with a funny pained face, but laughing; Bông and Leo laugh beside him.",
+     "truyen": "du/sd12"
+    },
+    {
+     "trang": 7,
+     "mo_ta": "In the classroom, Bông laughs and points at a small old faded sepia photograph of a little boy; Xiaomei (a Chinese girl with two black hair buns tied with red bows and a red qipao dress) covers her mouth with both hands, amazed.",
+     "truyen": "sd12-du"
+    }
+   ]
+  },
+  "g9": {
+   "truyen": "sd29",
+   "size": "4K",
+   "grid": [
+    3,
+    3
+   ],
+   "refs": [
+    "seedling/tai-nguyen/nhan-vat/nv_lan_a.webp",
+    "seedling/tai-nguyen/nhan-vat/bang_pets.webp"
+   ],
+   "panels": [
+    {
+     "trang": 7,
+     "mo_ta": "In the classroom, Leo in a yellow paper birthday crown keeps his eyes closed and touches a small present wrapped in yellow paper with a red ribbon, which Bông holds out; Leo's hands are empty, no other objects.",
+     "truyen": "sd29"
+    },
+    {
+     "trang": 12,
+     "mo_ta": "In the classroom, Leo in a yellow paper birthday crown holds a box of crayons and rubs his tummy hungrily, looking at a birthday cake with candles on the teacher's desk; only Leo and Mrs Lan are in the picture, Mrs Lan stands behind the desk smiling.",
+     "truyen": "sd29"
+    },
+    {
+     "trang": 1,
+     "mo_ta": "In a sunny green park beside a picnic blanket, Mrs Lan cheerfully raises one hand to announce a party; Bông and Anna next to her cheer. Exactly three people: Mrs Lan, Bông and Anna.",
+     "truyen": "sd47",
+     "bia": true
+    },
+    {
+     "trang": 5,
+     "mo_ta": "In a classroom decorated with colourful balloons and paper flags, Bông kneels and lifts a white tablecloth to look under an empty party table; nothing at all is on top of the table.",
+     "truyen": "sd48"
+    },
+    {
+     "trang": 10,
+     "mo_ta": "At a birthday party with balloons, Anna lifts the tablecloth: under the table sits Puppy with white cream on its nose, next to a half-eaten birthday cake on the floor; nothing is on top of the table.",
+     "truyen": "ls48"
+    },
+    {
+     "trang": 11,
+     "mo_ta": "At a birthday party with balloons, Bông points and laughs at Puppy, whose nose is covered with thick white cream; Puppy touches the cream on its nose with one paw.",
+     "truyen": "ls48"
+    },
+    {
+     "trang": 2,
+     "mo_ta": "At a birthday party with balloons, Leo in a yellow paper crown proudly holds up one hand with five fingers spread, his other hand down by his side.",
+     "truyen": "ls48"
+    }
+   ]
+  }
+ }
+}

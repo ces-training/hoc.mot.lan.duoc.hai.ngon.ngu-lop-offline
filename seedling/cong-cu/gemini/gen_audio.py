@@ -7,8 +7,8 @@ MISS, OUT, MAP = sys.argv[1], sys.argv[2], sys.argv[3]
 NW = int(sys.argv[4]) if len(sys.argv) > 4 else 6
 os.makedirs(OUT, exist_ok=True)
 VOICE = {'en': 'despina', 'zh': 'zh-cn-techagent-1', 'vi': None}
-STYLE = {'en': 'slow, clear and warm, like a kind teacher talking to six-year-old learners',
-         'zh': '标准普通话，语速慢，清楚，温柔亲切，像老师对六岁小朋友说话'}
+STYLE = {'en': 'in English only, slow, clear and warm, like a kind teacher talking to six-year-old learners',
+         'zh': '只说中文，标准普通话，语速慢，清楚，温柔亲切，像老师对六岁小朋友说话'}
 SPK = r"^(?:Bông|Leo|Anna|Xiaomei|Vũ|Mrs Lan|Mummy|Mommy|Mum|Grandpa|Grandma|Dad|Daddy|Kids|The man|Miss Hoa|[A-Z][a-z]+'s (?:daddy|mummy|brother))\s*:\s*"
 def speak_text(t, l):
     s = re.sub(r'\(nghe\s*làm\s*quen\)|\(nghelàmquen\)', '', t)
