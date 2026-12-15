@@ -254,6 +254,9 @@ for L, (lv, C) in LV.items():
                   or next((x for x in pool if x['who'] != 'narr' and x['en'] not in used_sc), None) or (pool[0] if pool else None))
             S['wb'] = {'scene': {'line': LA(sc['img']), 'en': sc['en'], 'zh': sc['zh']}, 'match': [{'img': w['img'], 'line': w['line'], 'en': w['en'], 'zh': w['zh']} for w in m3],
                        'order': [(i + 2) % len(m3) for i in range(len(m3))] if len(m3) > 1 else [0], 'photo': S.get('wb', {}).get('photo') or U['photo']}
+            # mê cung (15/12): 2 tranh nhiễu ở ngõ cụt = từ khác của unit, không giống tranh trên đường đúng
+            nhieu = [w for w in U['words'] if ok(w) and w['img'] not in [x['img'] for x in m3] and not any(giong(w['img'], x['img']) for x in m3)]
+            S['wb']['decoy'] = [{'img': w['img'], 'en': w['en']} for w in khac_nhau(nhieu, 2)][:2]
         else:
             if S.get('wb', {}).get('en'):   # buổi U1–3 đã có: giữ từ tô, chữ Hán đã duyệt
                 ew = [w['w'] for w in S['wb']['en']['words']]; zc = S['wb']['zh']['chars']

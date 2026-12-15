@@ -272,17 +272,45 @@ const VEHINH = {   // các bước vẽ bằng nét (không dùng tranh AI); né
     { en: 'nose, mouth', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#333" stroke-width="2.4"/><circle cx="37" cy="46" r="5" fill="#333"/><circle cx="63" cy="46" r="5" fill="#333"/><path d="M50 52 L46 60 L52 60" fill="none" stroke="#C8372D" stroke-width="2.6"/><path d="M38 68 Q 50 78 62 68" fill="none" stroke="#C8372D" stroke-width="3"/>' },
     { en: 'ears, hair', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#333" stroke-width="2.4"/><circle cx="37" cy="46" r="5" fill="#333"/><circle cx="63" cy="46" r="5" fill="#333"/><path d="M50 52 L46 60 L52 60" fill="none" stroke="#333" stroke-width="2.2"/><path d="M38 68 Q 50 78 62 68" fill="none" stroke="#333" stroke-width="2.4"/><path d="M16 46 C 6 46, 6 62, 17 62 M84 46 C 94 46, 94 62, 83 62" fill="none" stroke="#C8372D" stroke-width="3"/><path d="M20 38 C 22 14, 78 14, 80 38 C 70 26, 56 22, 50 30 C 42 22, 30 26, 20 38" fill="none" stroke="#C8372D" stroke-width="3"/>' }]
 };
+
+/* Mê cung (chị chốt 15/12, thay mục Match + This is me của phiếu LS): đường đúng đi qua tranh từ của buổi, ngõ cụt có tranh nhiễu */
+function meCung(seedN, onPath, decoys, Wmm, Hmm) {
+  let seed = seedN * 7919 + 13; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const C = 7, R = 5, wall = Array.from({ length: R }, () => Array.from({ length: C }, () => ({ e: 1, s: 1 }))), seen = Array.from({ length: R }, () => Array(C).fill(0));
+  const st = [[0, 0]]; seen[0][0] = 1;
+  while (st.length) { const [r, c] = st[st.length - 1]; const nb = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < R && b < C && !seen[a][b]);
+    if (!nb.length) { st.pop(); continue; } const [a, b] = nb[Math.floor(rnd() * nb.length)];
+    if (a === r) wall[r][Math.min(b, c)].e = 0; else wall[Math.min(a, r)][c].s = 0; seen[a][b] = 1; st.push([a, b]); }
+  const open = (r, c, a, b) => a === r ? !wall[r][Math.min(b, c)].e : !wall[Math.min(a, r)][c].s;
+  const prev = {}, q = [[0, 0]], key = (r, c) => r + ',' + c; prev[key(0, 0)] = null;   // đường đúng từ góc trên trái tới góc dưới phải
+  while (q.length) { const [r, c] = q.shift(); for (const [a, b] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) if (a >= 0 && b >= 0 && a < R && b < C && !(key(a, b) in prev) && open(r, c, a, b)) { prev[key(a, b)] = [r, c]; q.push([a, b]); } }
+  const path = []; for (let x = [R - 1, C - 1]; x; x = prev[key(...x)]) path.unshift(x);
+  const onSet = new Set(path.map(x => key(...x)));
+  const deg = (r, c) => [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < R && b < C && open(r, c, a, b)).length;
+  const dead = []; for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (!onSet.has(key(r, c)) && deg(r, c) === 1) dead.push([r, c]);
+  const place = {}; onPath.forEach((w, i) => { const x = path[Math.round((i + 1) * (path.length - 1) / (onPath.length + 1))]; place[key(...x)] = w; });
+  decoys.forEach((w, i) => { const x = dead[Math.floor((i + .5) * dead.length / Math.max(1, decoys.length))]; if (x && !place[key(...x)]) place[key(...x)] = w; });
+  const cw = Wmm / C, ch = Hmm / R, ln = [];
+  ln.push(`<line x1="${cw}" y1="0" x2="${Wmm}" y2="0"/><line x1="0" y1="${Hmm}" x2="${Wmm - cw}" y2="${Hmm}"/><line x1="0" y1="0" x2="0" y2="${Hmm}"/><line x1="${Wmm}" y1="0" x2="${Wmm}" y2="${Hmm}"/>`);   // cửa vào ở cạnh trên ô đầu, cửa ra ở cạnh dưới ô cuối
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) { if (wall[r][c].e && c < C - 1) ln.push(`<line x1="${(c + 1) * cw}" y1="${r * ch}" x2="${(c + 1) * cw}" y2="${(r + 1) * ch}"/>`); if (wall[r][c].s && r < R - 1) ln.push(`<line x1="${c * cw}" y1="${(r + 1) * ch}" x2="${(c + 1) * cw}" y2="${(r + 1) * ch}"/>`); }
+  const pics = Object.entries(place).map(([k, w]) => { const [r, c] = k.split(',').map(Number), sz = Math.min(cw, ch) * .78;
+    return `<img src="${esc(src(w.img))}" style="position:absolute;left:${(c * cw + (cw - sz) / 2).toFixed(1)}mm;top:${(r * ch + (ch - sz) / 2).toFixed(1)}mm;width:${sz.toFixed(1)}mm;height:${sz.toFixed(1)}mm;object-fit:contain" alt="">`; }).join('');
+  return { html: `<div style="position:relative;width:${Wmm}mm;height:${Hmm}mm;margin:6mm auto 4mm">
+      <svg viewBox="0 0 ${Wmm} ${Hmm}" style="position:absolute;inset:0;width:${Wmm}mm;height:${Hmm}mm;overflow:visible"><g stroke="#333" stroke-width="1.4" stroke-linecap="round">${ln.join('')}</g>
+        <path d="M${cw / 2} -9 L${cw / 2} -2 M${cw / 2 - 2.5} -5 L${cw / 2} -1.5 L${cw / 2 + 2.5} -5" stroke="#C8372D" stroke-width="1.2" fill="none"/>
+        <path d="M${Wmm - cw / 2} ${Hmm + 2} L${Wmm - cw / 2} ${Hmm + 9} M${Wmm - cw / 2 - 2.5} ${Hmm + 5.5} L${Wmm - cw / 2} ${Hmm + 9} L${Wmm - cw / 2 + 2.5} ${Hmm + 5.5}" stroke="#2E8B80" stroke-width="1.2" fill="none"/></svg>
+      <div style="position:absolute;left:${cw / 2 + 4}mm;top:-8mm;font-weight:800;color:#C8372D;font-size:11pt">Start</div>
+      <div style="position:absolute;right:${cw / 2 + 4}mm;bottom:-9mm;font-weight:800;color:#2E8B80;font-size:11pt">Finish ★</div>${pics}</div>`, path: onPath.map(w => w.en) };
+}
 /* ---------------- sách bài tập ---------------- */
 function wb(s) {
   const u = U(s.unit), w = s.wb;
   if (LS) {
     const m = w.match, ord = w.order;
     pg(`${head(tag('Session ' + s.n), esc(u.name))}
-      ${w.to ? toMau(w.to, 92) : `<div class="sec"><div class="lab">${ICON.crayon} Colour · <span class="zh">涂一涂</span></div><div class="cell" style="height:76mm">${img(w.scene.line, 'max-height:74mm')}</div>
+      ${w.to ? toMau(w.to, 108) : `<div class="sec"><div class="lab">${ICON.crayon} Colour · <span class="zh">涂一涂</span></div><div class="cell" style="height:92mm">${img(w.scene.line, 'max-height:90mm')}</div>
         <div style="text-align:center"><span class="en" style="font-size:14pt">${esc(w.scene.en)}</span> · <span class="zh" style="font-size:14pt">${esc(w.scene.zh)}</span></div></div>`}
-      <div class="sec"><div class="lab">${ICON.link} Match · <span class="zh">连一连</span></div><div style="display:grid;grid-template-columns:1fr 30mm 1fr;align-items:center">
-        ${m.map((x, i) => `<div class="cell" style="height:26mm;flex-direction:row;justify-content:flex-end;gap:3mm">${img(x.img, 'max-height:24mm')}<span class="dot"></span></div><div></div><div class="cell" style="height:26mm;flex-direction:row;justify-content:flex-start;gap:3mm"><span class="dot"></span>${img(m[ord[i]].line, 'max-height:24mm')}</div>`).join('')}</div></div>
-      <div class="sec" style="height:54mm"><div class="lab">${ICON.glue} <span class="en">${esc(w.photo[0])}</span> · <span class="zh">${esc(w.photo[1])}</span></div><div style="border:.5mm dashed #bbb;border-radius:4mm;height:38mm;width:70mm;margin:0 auto"></div></div>`);
+      <div class="sec"><div class="lab">${ICON.pencil} Find the way. Say the words!</div>${meCung(s.n, w.match, w.decoy || [], 150, 108).html}</div>`);
     return;
   }
   const e = w.en, z = w.zh;
@@ -311,8 +339,8 @@ function pyOf(ch) { for (const u of H.units) for (const w of u.words) { const i 
 function key(u) {
   const ss = H.sessions.filter(s => s.unit === u.key);
   pg(`<div class="hd"><div class="t">Đáp án ${LS ? 'phiếu tô – dán' : 'sách bài tập'} · ${esc(u.name)}</div></div>
-    <table class="ss" style="font-size:12pt"><tr><th>Buổi</th><th>Nối (trái → phải)</th>${LS ? '' : '<th>Đọc – đánh dấu</th><th>Nối tiếng Trung</th>'}</tr>
-    ${ss.map(s => { const w = s.wb; if (LS) return `<tr><td>${s.n}</td><td>${w.match.map((x, i) => `${i + 1} → ${w.order.indexOf(i) + 1} (${esc(x.en)})`).join(' · ')}</td></tr>`;
+    <table class="ss" style="font-size:12pt"><tr><th>Buổi</th><th>${LS ? 'Mê cung' : 'Nối (trái → phải)'}</th>${LS ? '' : '<th>Đọc – đánh dấu</th><th>Nối tiếng Trung</th>'}</tr>
+    ${ss.map(s => { const w = s.wb; if (LS) return `<tr><td>${s.n}</td><td>Mê cung · đường đúng đi qua: ${w.match.map(x => esc(x.en)).join(' → ')}${(w.decoy || []).length ? ' (tranh ở ngõ cụt: ' + w.decoy.map(x => esc(x.en)).join(', ') + ')' : ''}</td></tr>`;
       return `<tr><td>${s.n}</td><td>—</td><td>${w.en.tick.map((t, i) => `${i + 1}. ${t.ok ? '✓' : '✗ (đúng: ' + esc(t.goc) + ')'}`).join('<br>')}</td>
         <td class="zh">${w.zh.match.map((x, i) => `${i + 1} → ${w.zh.order.indexOf(i) + 1} (${esc(x.zh)})`).join(' · ')}</td></tr>`; }).join('')}</table>
     ${ss.filter(s => s.wb.to && s.wb.to.kind === 'ispy').map(s => `<p style="font-size:12pt"><b>Buổi ${s.n} · Find, count and colour:</b> ${s.wb.to.key.map(k => `${esc(k.en || '')} ${k.n}`).join(' · ')}</p>`).join('')}
