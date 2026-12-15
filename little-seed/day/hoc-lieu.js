@@ -209,14 +209,77 @@ function reader(r, u) {
   chunk(ps, 2).forEach(pair => pg(`<div style="display:flex;height:100%;margin:-11mm -12mm">${pair.join('')}</div>`, true));
 }
 
+
+/* ---------------- phiếu tô tương tác (chị chốt 15/12): thay mục Colour của LS, thêm 1 trang tô mỗi buổi SD ----------------
+   Kiểu: doc-to (đọc và tô) · ma (tô theo mã) · xucxac (gieo xúc xắc và tô) · ispy (tìm, đếm và tô) · banhxe (bánh xe cảm xúc)
+         vehinh (dạy vẽ từng bước) · vemat (vẽ mặt theo câu). Câu lệnh chỉ tiếng Anh (không thêm câu tiếng Trung mới). */
+const MAU = { red: '#E53935', yellow: '#FDD835', blue: '#1E88E5', green: '#43A047', orange: '#FB8C00', pink: '#F48FB1', purple: '#8E24AA', brown: '#8D6E63', black: '#333', grey: '#9E9E9E' };
+const sw = c => `<svg viewBox="0 0 60 22" style="width:15mm;height:5.5mm;vertical-align:middle"><path d="M4 4 H44 L56 11 L44 18 H4 Z" fill="${MAU[c] || '#ccc'}" stroke="#333" stroke-width="1.4"/><text x="25" y="15" font-size="11" text-anchor="middle" fill="${c === 'yellow' || c === 'pink' ? '#333' : '#fff'}" style="font-family:'Be Vietnam Pro',Arial;font-weight:700">${c}</text></svg>`;
+const anh = (p, st) => p ? img(p, st) : `<div style="border:.6mm dashed #bbb;border-radius:4mm;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:11pt">(tranh tô mới · chờ vẽ)</div>`;
+const DICE = n => { const P = { 1: [[20, 20]], 2: [[10, 10], [30, 30]], 3: [[10, 10], [20, 20], [30, 30]], 4: [[10, 10], [30, 10], [10, 30], [30, 30]], 5: [[10, 10], [30, 10], [20, 20], [10, 30], [30, 30]], 6: [[10, 10], [30, 10], [10, 20], [30, 20], [10, 30], [30, 30]] }[n];
+  return `<svg viewBox="0 0 40 40" style="width:11mm;height:11mm"><rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="#fff" stroke="#333" stroke-width="2"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#333"/>`).join('')}</svg>`; };
+const TITLE = { 'doc-to': 'Read and colour', ma: 'Colour by code', xucxac: 'Roll and colour', ispy: 'Find, count and colour', banhxe: 'Colour, cut and spin', vehinh: 'Draw with me', vemat: 'Draw the face' };
+const TICON = { 'doc-to': 'crayon', ma: 'crayon', xucxac: 'crayon', ispy: 'crayon', banhxe: 'scissors', vehinh: 'pencil', vemat: 'pencil' };
+function toMau(t, h) {   // h = chiều cao vùng (mm)
+  const lab = `<div class="lab">${ICON[TICON[t.kind]]} ${TITLE[t.kind]}</div>`;
+  const H2 = h - 10;
+  if (t.kind === 'doc-to' || t.kind === 'ma') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:1fr ${t.kind === 'ma' ? 52 : 70}mm;gap:4mm;height:${H2}mm;align-items:center">
+      <div class="cell" style="height:${H2}mm">${anh(t.img, `max-height:${H2 - 2}mm`)}</div>
+      <div style="display:flex;flex-direction:column;gap:${t.kind === 'ma' ? 3 : 4}mm">${t.kind === 'ma' ? '<div style="font-weight:800;font-size:12pt;border-bottom:.4mm solid #ddd;padding-bottom:1mm">Colour key</div>' : ''}
+        ${t.lines.map(l => t.kind === 'ma' ? `<div style="display:flex;align-items:center;gap:2mm;font-size:13pt"><span class="en" style="font-weight:700;min-width:16mm">${esc(l.en)}</span> = ${sw(l.col)}</div>`
+          : `<div style="display:flex;align-items:center;gap:2mm"><span class="box"></span><span class="en" style="font-size:13pt">${esc(l.en)}</span>${sw(l.col)}</div>`).join('')}</div></div></div>`;
+  if (t.kind === 'xucxac') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-bottom:2mm">
+      ${t.items.map((x, i) => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm;padding:1mm">${DICE(i + 1)}<div style="height:14mm;display:flex;align-items:center">${anh(x.img, 'max-height:13mm')}</div><span class="en" style="font-size:10pt">${esc(x.en)}</span></div>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(9,1fr);gap:1mm;height:${H2 - 34}mm">${Array.from({ length: 18 }, (_, k) => t.items[(k * 5 + 2) % 6]).map(x => `<div class="cell" style="padding:.5mm">${anh(x.line, 'max-height:' + ((H2 - 36) / 2).toFixed(0) + 'mm')}</div>`).join('')}</div></div>`;
+  if (t.kind === 'ispy' && !t.img) { let seed = t.seed || 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const items = []; t.key.forEach((k, i) => { for (let j = 0; j < k.n; j++) items.push(k); });
+    for (let j = 0; j < (t.nhieu || 8); j++) items.push({ svg: j % 2 ? '<path d="M50 12 L61 40 L91 40 L67 58 L76 88 L50 70 L24 88 L33 58 L9 40 L39 40 Z" fill="none" stroke="#333" stroke-width="4"/>' : '<path d="M50 86 C 10 58, 8 22, 32 18 C 42 16, 48 24, 50 30 C 52 24, 58 16, 68 18 C 92 22, 90 58, 50 86 Z" fill="none" stroke="#333" stroke-width="4"/>' });
+    const cols = 6, rows = Math.ceil(items.length / cols), order = items.map((x, i) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+    const W = 128, cw = W / cols, ch = (H2 - 4) / rows;
+    const field = order.map((x, i) => { const c = i % cols, r = Math.floor(i / cols), sz = Math.min(cw, ch) * (0.62 + rnd() * 0.22), dx = (cw - sz) * rnd(), dy = (ch - sz) * rnd(), rot = Math.round(rnd() * 50 - 25);
+      const st = `position:absolute;left:${(c * cw + dx).toFixed(1)}mm;top:${(r * ch + dy).toFixed(1)}mm;width:${sz.toFixed(1)}mm;height:${sz.toFixed(1)}mm;transform:rotate(${rot}deg)`;
+      return x.svg ? `<svg viewBox="0 0 100 100" style="${st};width:${(sz * .6).toFixed(1)}mm;height:${(sz * .6).toFixed(1)}mm">${x.svg}</svg>` : (x.img ? `<img src="${esc(src(x.img))}" style="${st};object-fit:contain" alt="">` : `<div style="${st};border:.4mm dashed #ccc;border-radius:2mm"></div>`); }).join('');
+    return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:${W}mm 1fr;gap:3mm;height:${H2}mm"><div style="position:relative;height:${H2}mm;border:.4mm solid #eee;border-radius:3mm">${field}</div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:3mm">${t.key.map(k => `<div style="display:grid;grid-template-columns:14mm 1fr;align-items:center;gap:1mm;border:.4mm solid #eee;border-radius:3mm;padding:1mm">
+        <div class="cell" style="height:13mm;padding:0">${anh(k.img, 'max-height:12mm')}</div><div><div>${sw(k.col)}</div><div style="font-size:10pt;margin-top:1mm">How many? <span class="box" style="width:9mm"></span></div></div></div>`).join('')}</div></div></div>`; }
+  if (t.kind === 'ispy') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:1fr 46mm;gap:3mm;height:${H2}mm">
+      <div class="cell" style="height:${H2}mm">${anh(t.img, `max-height:${H2 - 2}mm`)}</div>
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:3mm">${t.key.map(k => `<div style="display:grid;grid-template-columns:14mm 1fr;align-items:center;gap:1mm;border:.4mm solid #eee;border-radius:3mm;padding:1mm">
+        <div class="cell" style="height:13mm;padding:0">${anh(k.img, 'max-height:12mm')}</div><div><div>${sw(k.col)}</div><div style="font-size:10pt;margin-top:1mm">How many? <span class="box" style="width:9mm"></span></div></div></div>`).join('')}</div></div></div>`;
+  if (t.kind === 'banhxe') { const n = t.items.length, R0 = 46;
+    const seg = t.items.map((x, i) => { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+      return `<path d="M50 50 L${50 + R0 * Math.cos(a0)} ${50 + R0 * Math.sin(a0)} A${R0} ${R0} 0 0 1 ${50 + R0 * Math.cos(a1)} ${50 + R0 * Math.sin(a1)} Z" fill="none" stroke="#333" stroke-width=".7"/>
+        ${x.line || x.img ? `<image href="${esc(src(x.line || x.img))}" x="${50 + 29 * Math.cos(am) - 11}" y="${50 + 29 * Math.sin(am) - 11}" width="22" height="22"/>` : ''}
+        <text x="${50 + 41 * Math.cos(am)}" y="${50 + 41 * Math.sin(am) + 1.2}" font-size="3.6" text-anchor="middle" style="font-family:'Be Vietnam Pro',Arial;font-weight:700">${esc(x.en)}</text>`; }).join('');
+    const big = H2 > 150, D = big ? 165 : Math.min(H2, 112);
+    return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:${big ? '1fr' : '1fr 58mm'};gap:3mm;align-items:center;overflow:hidden">
+      <svg viewBox="0 0 100 100" style="width:${D}mm;height:${D}mm;margin:auto"><circle cx="50" cy="50" r="${R0 + 2}" fill="none" stroke="#999" stroke-width=".5" stroke-dasharray="1.6 1.2"/>${seg}<circle cx="50" cy="50" r="2.2" fill="#fff" stroke="#333" stroke-width=".6"/></svg>
+      <div><svg viewBox="0 0 60 30" style="width:50mm"><path d="M4 15 L40 6 L40 11 L56 15 L40 19 L40 24 Z" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="2 1.4"/><circle cx="12" cy="15" r="2" fill="none" stroke="#333" stroke-width=".8"/></svg>
+        <ol style="font-size:11pt;padding-left:5mm;line-height:1.5"><li>Colour the faces.</li><li>Cut out the wheel and the arrow.</li><li>Pin the arrow in the middle.</li><li>Spin and say: <b>${esc(t.say || 'I feel …')}</b></li></ol></div></div></div>`; }
+  if (t.kind === 'vehinh') { const st = VEHINH[t.steps] || [];
+    return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(${st.length},1fr) 1.4fr;gap:3mm;height:${H2}mm;align-items:stretch">
+      ${st.map((sv, i) => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm"><div style="font-weight:800;color:#C8372D">${i + 1}</div><svg viewBox="0 0 100 100" style="width:100%;max-height:${H2 - 22}mm">${sv.svg}</svg><span class="en" style="font-size:11pt">${esc(sv.en)}</span></div>`).join('')}
+      <div class="cell" style="border:.7mm dashed #F2C14E;border-radius:4mm"><span class="en" style="font-size:13pt;font-weight:700;margin-top:auto">Now you!</span></div></div></div>`; }
+  if (t.kind === 'vemat') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(${t.items.length > 4 ? 3 : 2},1fr);gap:4mm">
+      ${t.items.map(x => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm"><svg viewBox="0 0 100 100" style="width:${t.items.length > 4 ? 38 : 50}mm">${MAT}</svg><span class="en" style="font-size:14pt;font-weight:600">${esc(x.en)}</span></div>`).join('')}</div></div>`;
+  return '';
+}
+const MAT = '<circle cx="50" cy="52" r="40" fill="none" stroke="#333" stroke-width="2.2"/><path d="M14 40 C 18 12, 82 12, 86 40" fill="none" stroke="#333" stroke-width="2.2"/><circle cx="9" cy="54" r="6" fill="none" stroke="#333" stroke-width="2"/><circle cx="91" cy="54" r="6" fill="none" stroke="#333" stroke-width="2"/>';
+const VEHINH = {   // các bước vẽ bằng nét (không dùng tranh AI); nét mới của bước màu đỏ
+  face: [
+    { en: 'head', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#C8372D" stroke-width="3"/>' },
+    { en: 'eyes', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#333" stroke-width="2.4"/><circle cx="37" cy="46" r="5" fill="#C8372D"/><circle cx="63" cy="46" r="5" fill="#C8372D"/>' },
+    { en: 'nose, mouth', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#333" stroke-width="2.4"/><circle cx="37" cy="46" r="5" fill="#333"/><circle cx="63" cy="46" r="5" fill="#333"/><path d="M50 52 L46 60 L52 60" fill="none" stroke="#C8372D" stroke-width="2.6"/><path d="M38 68 Q 50 78 62 68" fill="none" stroke="#C8372D" stroke-width="3"/>' },
+    { en: 'ears, hair', svg: '<circle cx="50" cy="52" r="34" fill="none" stroke="#333" stroke-width="2.4"/><circle cx="37" cy="46" r="5" fill="#333"/><circle cx="63" cy="46" r="5" fill="#333"/><path d="M50 52 L46 60 L52 60" fill="none" stroke="#333" stroke-width="2.2"/><path d="M38 68 Q 50 78 62 68" fill="none" stroke="#333" stroke-width="2.4"/><path d="M16 46 C 6 46, 6 62, 17 62 M84 46 C 94 46, 94 62, 83 62" fill="none" stroke="#C8372D" stroke-width="3"/><path d="M20 38 C 22 14, 78 14, 80 38 C 70 26, 56 22, 50 30 C 42 22, 30 26, 20 38" fill="none" stroke="#C8372D" stroke-width="3"/>' }]
+};
 /* ---------------- sách bài tập ---------------- */
 function wb(s) {
   const u = U(s.unit), w = s.wb;
   if (LS) {
     const m = w.match, ord = w.order;
     pg(`${head(tag('Session ' + s.n), esc(u.name))}
-      <div class="sec"><div class="lab">${ICON.crayon} Colour · <span class="zh">涂一涂</span></div><div class="cell" style="height:76mm">${img(w.scene.line, 'max-height:74mm')}</div>
-        <div style="text-align:center"><span class="en" style="font-size:14pt">${esc(w.scene.en)}</span> · <span class="zh" style="font-size:14pt">${esc(w.scene.zh)}</span></div></div>
+      ${w.to ? toMau(w.to, 92) : `<div class="sec"><div class="lab">${ICON.crayon} Colour · <span class="zh">涂一涂</span></div><div class="cell" style="height:76mm">${img(w.scene.line, 'max-height:74mm')}</div>
+        <div style="text-align:center"><span class="en" style="font-size:14pt">${esc(w.scene.en)}</span> · <span class="zh" style="font-size:14pt">${esc(w.scene.zh)}</span></div></div>`}
       <div class="sec"><div class="lab">${ICON.link} Match · <span class="zh">连一连</span></div><div style="display:grid;grid-template-columns:1fr 30mm 1fr;align-items:center">
         ${m.map((x, i) => `<div class="cell" style="height:26mm;flex-direction:row;justify-content:flex-end;gap:3mm">${img(x.img, 'max-height:24mm')}<span class="dot"></span></div><div></div><div class="cell" style="height:26mm;flex-direction:row;justify-content:flex-start;gap:3mm"><span class="dot"></span>${img(m[ord[i]].line, 'max-height:24mm')}</div>`).join('')}</div></div>
       <div class="sec" style="height:54mm"><div class="lab">${ICON.glue} <span class="en">${esc(w.photo[0])}</span> · <span class="zh">${esc(w.photo[1])}</span></div><div style="border:.5mm dashed #bbb;border-radius:4mm;height:38mm;width:70mm;margin:0 auto"></div></div>`);
@@ -228,6 +291,7 @@ function wb(s) {
       <div>${guide(x.w.length > 7 ? esc(x.w) : esc(x.w) + '\u2003\u2003' + esc(x.w))}${guide('')}</div></div>`).join('')}</div>
     <div class="sec"><div class="lab">${ICON.tick} Look and read. Tick ✓ or cross ✗.</div>${e.tick.map((t, i) => `<div style="display:grid;grid-template-columns:42mm 1fr 22mm;gap:4mm;align-items:center;border-bottom:.3mm solid #eee;padding:2mm 0">
       <div class="cell" style="height:36mm">${img(t.img || t.line, 'max-height:35mm;border-radius:2mm')}</div><div class="en" style="font-size:16pt;font-weight:600">${i + 1}. ${esc(t.en)}</div><div><span class="box">✓</span> <span class="box">✗</span></div></div>`).join('')}</div>`);
+  if (w.to) pg(`${head(tag('Session ' + s.n) + ' · Colour', esc(u.name))}${toMau(w.to, 240)}`);
   pg(`${head(tag('Session ' + s.n) + ' · 中文', esc(u.name))}
     <div class="sec"><div class="lab">${ICON.pencil} <span class="zh">描一描，写一写</span></div>${z.chars.map(ch => { const n = ((H.hz || {})[ch] || []).length; return `<div style="margin-bottom:4mm">
       <div style="display:flex;align-items:center;gap:3mm;margin-bottom:2mm"><span class="zh" style="font-size:22pt;font-weight:700">${esc(ch)}</span><span class="py" style="font-size:13pt">${esc(pyOf(ch))}</span><span style="font-size:10pt;color:#888">${n} 笔</span>

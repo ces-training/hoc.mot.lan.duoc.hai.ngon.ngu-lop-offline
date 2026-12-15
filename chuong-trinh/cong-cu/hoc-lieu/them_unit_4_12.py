@@ -48,6 +48,35 @@ CFG = {
 }
 # Truyện ôn có big book in: buổi của từng lớp (truyen-on-py.json)
 ON = {'LS': ['48'], 'SD': ['12', '29', '30', '47', '48']}
+
+# ---------- phiếu tô tương tác (chị chốt 15/12): tranh AI vẽ mới nhiều phong cách (ve_to_mau.py), khuôn trang ở hoc-lieu.js/toMau ----------
+# Thay mục Colour của phiếu LS; thêm 1 trang tô mỗi buổi SD. Câu lệnh chỉ tiếng Anh, chỉ dùng từ của unit + từ chỉ màu.
+TM = {'LS': 'little-seed/day/to-moi', 'SD': 'seedling/day/hoc-lieu/to-moi'}
+TO = {
+    'LS': {
+        12: dict(kind='doc-to', img='ls-u4/robot', lines=[dict(en='head', col='yellow'), dict(en='eyes', col='blue'), dict(en='mouth', col='red'), dict(en='hands', col='green'), dict(en='feet', col='orange')]),
+        13: dict(kind='ma', img='ls-u4/ban-nho', lines=[dict(en='head', col='yellow'), dict(en='ears', col='pink'), dict(en='hands', col='green'), dict(en='feet', col='red')]),
+        14: dict(kind='vehinh', steps='face'),
+        15: dict(kind='xucxac', items=[dict(en=w, img='ls-u4/' + w) for w in ('head', 'eyes', 'nose', 'mouth', 'ears', 'hand')]),
+    },
+    'SD': {
+        13: dict(kind='banhxe', say='I feel excited!', items=[dict(en=w, img='sd-u5/' + w) for w in ('happy', 'sad', 'excited', 'sleepy', 'hungry', 'thirsty')]),
+        14: dict(kind='ispy', seed=14, key=[dict(img='sd-u5/xe', col='red', n=5), dict(img='sd-u5/gau', col='brown', n=4), dict(img='sd-u5/qua', col='blue', n=3), dict(img='sd-u5/cup', col='green', n=6)], nhieu=6),
+        15: dict(kind='vemat', items=[dict(en="I'm hungry."), dict(en="I'm thirsty."), dict(en="I'm sleepy."), dict(en="I'm excited.")]),
+        16: dict(kind='doc-to', img='sd-u5/ban-tiec', lines=[dict(en='the cake', col='pink'), dict(en='the toy car', col='red'), dict(en='the teddy', col='brown'), dict(en='the gift', col='purple'), dict(en='the water', col='blue')]),
+    },
+}
+def to_cua(L, k):
+    t = TO[L].get(k)
+    if not t: return None
+    t = json.loads(json.dumps(t))
+    def f(rel):   # ảnh đã cắt từ lưới; chưa vẽ thì để trống (trang in hiện khung "chờ vẽ")
+        p = f'{TM[L]}/{rel}.png'
+        return p if os.path.exists(p) else None
+    if 'img' in t: t['img'] = f(t['img'])
+    for x in t.get('items', []) + t.get('key', []):
+        if 'img' in x: x['img'] = f(x['img']); x['line'] = x['img']
+    return t
 LV = {'LS': ('ls', LEVELS['LS']), 'SD': ('sd', LEVELS['SD'])}
 
 def read_hl(p):
@@ -324,6 +353,10 @@ for L, (lv, C) in LV.items():
         S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
         chon(S, U, k, uk, sw, lines, Lp)
         sess[k] = S
+    for n, x in sess.items():
+        t = to_cua(L, n)
+        if t: x['wb']['to'] = t
+        else: x['wb'].pop('to', None)
     HLD['sessions'] = [sess[n] for n in sorted(sess)]
     # phiếu cuối unit (mọi unit): lựa chọn nhiễu không được giống tranh đáp án / giống nhau khi in nhỏ
     for U in HLD['units']:
