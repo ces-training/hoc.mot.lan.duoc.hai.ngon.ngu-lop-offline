@@ -17,6 +17,8 @@ exec(compile(_src[:_src.index('\nfor L, C in LEVELS.items():')], os.path.join(HE
 
 BB = json.load(open('buoi/cong-cu/kich-ban/bigbook.json', encoding='utf-8'))
 TON = json.load(open('buoi/cong-cu/kich-ban/truyen-on-py.json', encoding='utf-8'))
+# câu đã soi bằng mắt thấy không hợp làm câu ✗ (tranh có 2 bong bóng, đổi xong vẫn có thể đúng) – thêm khi chị/em phát hiện
+KHONG_X = {"Thank you! Oh, I'm hungry, Mummy."}
 STOP = {'touch', 'have', 'i', 'ha ha', 'feel', 'a pair', 'right', 'want', 'can', "can't", 'not', 'these', 'those', 'that', 'this', 'look',
         'where', 'how many', 'how do you feel?', 'thank you', 'here it is!', 'it looks nice', 'nice', 'really', 'or', 'they', 'use', 'now', 'word', 'a lot', 'out',
         'today', 'make', 'colour', 'weather', 'animal', 'game', 'new', 'in', 'on', 'under', 'come', 'go away', 'go out', 'close', 'open', 'read', 'write'}
@@ -292,6 +294,14 @@ for L, (lv, C) in LV.items():
             cand, _seen = [], set()
             for x in (lines or [s for p in U['parts'] for s in p['scenes']]):
                 if x['who'] != 'narr' and 3 <= len(x['en'].split()) <= 9 and '___' not in x['en'] and x['en'] not in _seen: _seen.add(x['en']); cand.append(x)
+            # (15/12, chị góp ý "Ha ha, my cat wants water, too!" dễ hiểu lầm) câu đứng một mình phải tự đủ nghĩa: bỏ câu dựa vào câu trước
+            # (too, Me too, Ha ha, also, again) và câu hỏi; ưu tiên câu có từ của unit nhìn thấy được trong tranh
+            noi = [w['en'].lower() for w in U['words'] if w['en'].lower() not in STOP]
+            tu_du = lambda e: not re.search(r"\b(too|also|again|ha ha|ha|me too|that's right|really)\b", e, re.I) and not e.strip().endswith('?')
+            co_tu = lambda e: any(re.search(r'\b' + re.escape(w), e.lower()) for w in noi)
+            tot = [x for x in cand if tu_du(x['en']) and co_tu(x['en'])]
+            vua = [x for x in cand if tu_du(x['en']) and x not in tot]
+            cand = tot + vua if len(tot + vua) >= 3 else tot + vua + [x for x in cand if x not in tot and x not in vua]
             if not lines and cand:   # buổi ôn: bỏ câu đã dùng ở các buổi trước của unit (còn đủ thì thôi)
                 old_t = {t['goc'] for x in sess.values() if x['unit'] == uk and x['n'] < k for t in x['wb']['en']['tick']}
                 new_c = [x for x in cand if x['en'] not in old_t]; cand = new_c if len(new_c) >= 3 else new_c + [x for x in cand if x not in new_c]
@@ -312,13 +322,19 @@ for L, (lv, C) in LV.items():
             GIOI = {'Mummy', 'Daddy', 'mother', 'father', 'Grandpa', 'Grandma', 'grandfather', 'grandmother', 'brother', 'sister'}
             HE = {'He': 'She', 'She': 'He', 'he': 'she', 'she': 'he', 'his': 'her', 'her': 'his'}
             P.update({'sleepy': 'happy', 'thirsty': 'happy', 'hungry': 'happy'})   # cảm xúc đổi sang mặt khác hẳn
+            for k_ in ('door', 'window', 'bed', 'sofa', 'table', 'chair', 'long', 'short', 'tall', 'arms', 'legs', 'knees', 'eyes', 'ears', 'nose', 'mouth', 'head', 'run', 'swim', 'jump', 'fly', 'bag', 'one', 'two', 'three', 'four', 'five', 'big', 'small', 'hot', 'cold'):
+                P.pop(k_, None)   # (15/12) bỏ cặp khó thấy trên tranh hoặc đổi xong sai cách nói ("Go to sofa")
             def doi(e):
                 # (15/12, chị góp ý "I feel sleepy, Daddy." vẫn khó hiểu) đổi ĐIỀU TRANH THỂ HIỆN trước (cảm xúc, đồ vật, số, bộ phận);
                 # chỉ đổi người khi là chủ ngữ/đối tượng, KHÔNG đổi người được gọi (", Daddy." / "Hello, Grandma!")
-                for w, r in sorted(P.items(), key=lambda kv: kv[0] in GIOI):
+                CAMXUC = {'happy', 'sad', 'sleepy', 'hungry', 'thirsty', 'excited'}
+                if e in KHONG_X: return None   # đã soi bằng mắt: tranh có nhiều bong bóng / ý mơ hồ, không làm câu ✗
+                for w, r in sorted(P.items(), key=lambda kv: (kv[0] in GIOI) * 2 + (kv[0] in CAMXUC)):   # đồ vật/con vật → cảm xúc → người
                     m = re.search(r'\b' + re.escape(w) + r'\b', e)
                     if m and w in GIOI and re.search(r'(^|[,!?.]\s*)(Hello,?\s*|Hi,?\s*|Good morning,?\s*)?$', e[:m.start()]) and re.match(r'\s*[,!?.]', e[m.end():]): continue
                     if m and w in GIOI and re.search(r',\s*$', e[:m.start()]) and re.match(r'\s*[!?.]', e[m.end():]): continue
+                    if m and w in GIOI and re.search(r'\bbaby\b', e, re.I): continue   # em bé không rõ trai hay gái
+                    if m and w in GIOI and not re.search(r"\b(is|are) my\b|\bthis is\b|^\W*my\b", e, re.I): continue   # đổi người chỉ trong câu giới thiệu ai là ai
                     if m and r not in e:
                         e2 = e[:m.start()] + r + e[m.end():]
                         if w in GIOI:   # đổi giới thì đổi MỌI từ chỉ giới trong câu cho khớp ("She is my mother! Hello, Mummy!" → "He is my father! Hello, Daddy!")
