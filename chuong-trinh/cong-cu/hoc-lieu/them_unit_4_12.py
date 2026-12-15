@@ -407,17 +407,20 @@ for L, (lv, C) in LV.items():
             # cặp đã kiểm lên trước; câu chưa dùng ở buổi trước lên trước (thiếu mới lấy lại câu cũ của unit); câu truyện trước câu thẻ từ
             ung.sort(key=lambda t: (t[3] is None, t[1]['en'] in da_dung, 'the' in t[1]))
             tick, dung_img = [], set()
+            dau = lambda e: ' '.join(re.findall(r"[a-z']+", e.lower())[:4])
             def lay(loai):
                 for t in ung:
-                    if t[0] == loai and t[1]['img'] not in dung_img and t[1]['en'] not in [q['goc'] for q in tick] and t[2] not in [q['en'] for q in tick] + [q['goc'] for q in tick] and (loai == 'dung' or t[1]['en'] not in [q['en'] for q in tick]):   # không lặp lời câu trong một phiếu
+                    if t[0] == loai and t[1]['img'] not in dung_img and t[1]['en'] not in [q['goc'] for q in tick] and t[2] not in [q['en'] for q in tick] + [q['goc'] for q in tick] and (loai == 'dung' or t[1]['en'] not in [q['en'] for q in tick]) and dau(t[2]) not in [dau(q['en']) for q in tick]:   # không lặp lời câu (kể cả câu gần giống) trong một phiếu
                         dung_img.add(t[1]['img']); tick.append({'img': t[1]['img'], 'en': t[2], 'ok': loai == 'dung', 'goc': t[1]['en']}); return True
                 return False
-            lay('dung'); lay('sai') or None; lay('dung'); lay('dung') if len(tick) < 3 else None
+            # (15/12, chị hỏi "sao câu đầu tiên luôn là đáp án đúng") vị trí và số câu ✗ đổi theo buổi (1 hoặc 2 câu ✗, ở vị trí 1/2/3)
+            # để con phải nhìn tranh từng câu, không đoán theo thứ tự; thiếu câu ✗ thì lấy câu ✓
+            for loai in ['sdd', 'dsd', 'sds', 'dds', 'ssd', 'dss'][S['n'] % 6]:
+                lay('sai' if loai == 's' else 'dung') or lay('dung' if loai == 's' else 'sai')
             if len(tick) < 3:   # thiếu tranh khác nhau: chấp nhận câu ✓ còn lại (vẫn đủ điều 1)
                 for t in ung:
                     if len(tick) == 3: break
                     if t[0] == 'dung' and t[1]['en'] not in [q['goc'] for q in tick]: tick.append({'img': t[1]['img'], 'en': t[2], 'ok': True, 'goc': t[1]['en']})
-            tick = [tick[0]] + [q for q in tick[1:] if not q['ok']] + [q for q in tick[1:] if q['ok']] if tick else tick   # câu ✗ ở vị trí 2
             for c in zc:
                 if c not in HZD: HZD[c] = hz_data(c)
             zm = khac_nhau([w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4], da_dung=used_img)
