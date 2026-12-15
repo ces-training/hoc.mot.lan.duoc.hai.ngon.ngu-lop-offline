@@ -18,6 +18,10 @@ exec(compile(_src[:_src.index('\nfor L, C in LEVELS.items():')], os.path.join(HE
 BB = json.load(open('buoi/cong-cu/kich-ban/bigbook.json', encoding='utf-8'))
 TON = json.load(open('buoi/cong-cu/kich-ban/truyen-on-py.json', encoding='utf-8'))
 # câu đã soi bằng mắt thấy không hợp làm câu ✗ (tranh có 2 bong bóng, đổi xong vẫn có thể đúng) – thêm khi chị/em phát hiện
+KHONG_THAY = re.compile(r"\b(favourite|thank|thanks|please|name|years? old|chinese|vietnamese|english|want|like|love|know|think|learn|sorry|meet|tomorrow|today|number|tell)\b", re.I)
+KL_PATH = 'chuong-trinh/cong-cu/hoc-lieu/kiem-look-read.json'
+KL = json.load(open(KL_PATH, encoding='utf-8')) if os.path.exists(KL_PATH) else {}
+CHO = []
 KHONG_X = {"Thank you! Oh, I'm hungry, Mummy."}
 STOP = {'touch', 'have', 'i', 'ha ha', 'feel', 'a pair', 'right', 'want', 'can', "can't", 'not', 'these', 'those', 'that', 'this', 'look',
         'where', 'how many', 'how do you feel?', 'thank you', 'here it is!', 'it looks nice', 'nice', 'really', 'or', 'they', 'use', 'now', 'word', 'a lot', 'out',
@@ -342,18 +346,78 @@ for L, (lv, C) in LV.items():
                             e2 = re.sub(r'\b(' + '|'.join(G) + r')\b', lambda t: G[t.group(1)], e)
                         return e2, w, r
                 return None
-            tick, sai = [], False
+            # (15/12) CÔNG THỨC kiểm câu "Look and read" – một cặp tranh–câu chỉ được dùng khi đủ 3 điều:
+            #  1. Thấy được: mọi ý trong câu vẽ ra được (loại câu có ý không vẽ được: thích nhất, cảm ơn, tên, tuổi, muốn…)
+            #     + AI nhìn tranh xác nhận "trẻ 6 tuổi chỉ nhìn tranh biết câu đúng hay sai" (kiem_look_read.py, lưu kiem-look-read.json)
+            #  2. Ba câu dùng ba tranh khác nhau.  3. Câu ✗ đổi đúng một điều nhìn thấy, AI xác nhận câu ✗ sai rõ so với tranh.
+            def hop(img, e, ok):
+                if KHONG_THAY.search(e): return False
+                v = KL.get(img + '|' + e)
+                if v is None: CHO.append({'img': img, 'en': e, 'ok': ok}); return None   # chưa kiểm: tạm dùng, báo số chưa kiểm
+                return bool(v['ro']) and bool(v['dung']) == ok
+            ung = []   # (thứ tự ưu tiên, mục)
+            # nguồn câu: câu của buổi trước, rồi câu khác trong unit chưa dùng ở buổi trước (15/12: câu của buổi hay là lời chào, không vẽ ra)
+            da_dung = {t['goc'] for x in sess.values() if x['unit'] == uk and x['n'] < k for t in x['wb']['en']['tick']}
+            ca_unit = [x for p in U['parts'] for x in p['scenes'] if x['who'] != 'narr' and 3 <= len(x['en'].split()) <= 9 and '___' not in x['en']]
+            cand = cand + [x for x in ca_unit if x['en'] not in [c['en'] for c in cand] and tu_du(x['en'])]   # câu đã dùng ở buổi trước xếp sau (ung.sort)
             for x in cand:
-                if len(tick) == 3: break
-                if len(tick) == 1 and not sai:
-                    d = doi(x['en'])
-                    if not d: continue
-                    tick.append({'img': x['img'], 'en': d[0], 'ok': False, 'goc': x['en']}); sai = True; continue
-                tick.append({'img': x['img'], 'en': x['en'], 'ok': True, 'goc': x['en']})   # tranh màu gốc (chị góp ý 14/12)
-            if len(tick) < 3:   # không có câu đổi được: đủ 3 câu ✓ (không đặt câu ✗ gượng)
-                for x in cand:
+                h = hop(x['img'], x['en'], True)
+                if h is not False: ung.append(('dung', x, x['en'], h))
+                d = doi(x['en'])
+                if d:
+                    h2 = hop(x['img'], d[0], False)
+                    if h2 is not False: ung.append(('sai', x, d[0], h2))
+            # (15/12) truyện của unit ít câu nhìn tranh là biết đúng sai (phần lớn là lời chào, tên, cảm ơn) → thêm câu từ THẺ TỪ:
+            # tranh thẻ từ nền trắng chỉ vẽ đúng một từ, ghép vào khung câu đơn giản; câu ✗ thay bằng từ cùng loại có tranh khác hẳn.
+            # Cặp thẻ từ cũng qua công thức 3 điều (hop) như câu truyện.
+            FEEL = {'happy': 'sad', 'sad': 'happy', 'excited': 'sleepy', 'sleepy': 'happy', 'hungry': 'thirsty', 'thirsty': 'hungry', 'angry': 'happy', 'scared': 'happy', 'tired': 'happy'}
+            NGUOI = ['mother', 'father', 'uncle', 'aunt', 'grandfather', 'grandmother', 'brother', 'sister']
+            NGUOI_X = {'mother': 'father', 'father': 'mother', 'uncle': 'aunt', 'aunt': 'uncle', 'grandfather': 'grandmother', 'grandmother': 'grandfather', 'brother': 'sister', 'sister': 'brother'}
+            TRUU = {'meet', 'nice', 'wow', 'year', 'number', 'again', 'really', 'fun', 'love', 'learn', 'down', 'them', 'close', 'right', 'want',
+                    'favourite', 'feel', 'older', 'younger', 'family', 'photo', 'body', 'town', 'long', 'short', 'tall', 'write', 'sorry', 'toy', 'hair', 'water',
+                    'milk', 'juice', 'big', 'small', 'hot', 'cold', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'chinese', 'vietnamese'}
+            SO = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+            def khung(w):
+                w = w.strip(); lw = w.lower()
+                if re.fullmatch(r"[a-z]+ your [a-z]+", lw): return 'act', w[0].upper() + w[1:] + '.'
+                if lw in FEEL: return 'feel', 'I feel ' + lw + '.'
+                if lw in NGUOI: return 'nguoi', 'This is my ' + lw + '.'
+                if lw in SO: return 'so', "It's " + lw + '.'   # thẻ số: tranh là chữ số to
+                if re.fullmatch(r'[a-z]+', lw) and lw not in TRUU and lw not in STOP and not KHONG_THAY.search(lw) and not lw.endswith('s'):
+                    return 'vat', "It's " + ('an ' if lw[0] in 'aeiou' else 'a ') + lw + '.'
+                return None
+            the = []
+            for w in list(S.get('words', [])) + list(U['words']):
+                kq = khung(w['en'])
+                if kq and w.get('img') and not la_canh(w['img']) and w['en'] not in [t[0]['en'] for t in the]: the.append((w, kq[0], kq[1]))
+            for w, loai_, e in the:
+                h = hop(w['img'], e, True)
+                if h is False: continue   # tranh không rõ cho câu đúng thì câu ✗ cũng không dùng
+                ung.append(('dung', {'img': w['img'], 'en': e, 'the': 1}, e, h))
+                if loai_ == 'feel': e2 = 'I feel ' + FEEL[w['en'].lower()] + '.'
+                elif loai_ == 'nguoi': e2 = 'This is my ' + NGUOI_X[w['en'].lower()] + '.'
+                else:
+                    khac = [t[2] for t in the if t[1] == loai_ and t[0]['img'] != w['img'] and not giong(t[0]['img'], w['img'])]
+                    xn = [x for x in khac if KL.get(w['img'] + '|' + x, {}).get('ro')]   # câu ✗ đã kiểm rõ lên trước
+                    khac = [x for x in xn + khac if KL.get(w['img'] + '|' + x, {'ro': 1})['ro']]
+                    if not khac: continue
+                    e2 = khac[0]
+                h2 = hop(w['img'], e2, False)
+                if h2 is not False: ung.append(('sai', {'img': w['img'], 'en': e, 'the': 1}, e2, h2))
+            # cặp đã kiểm lên trước; câu chưa dùng ở buổi trước lên trước (thiếu mới lấy lại câu cũ của unit); câu truyện trước câu thẻ từ
+            ung.sort(key=lambda t: (t[3] is None, t[1]['en'] in da_dung, 'the' in t[1]))
+            tick, dung_img = [], set()
+            def lay(loai):
+                for t in ung:
+                    if t[0] == loai and t[1]['img'] not in dung_img and t[1]['en'] not in [q['goc'] for q in tick] and t[2] not in [q['en'] for q in tick] + [q['goc'] for q in tick] and (loai == 'dung' or t[1]['en'] not in [q['en'] for q in tick]):   # không lặp lời câu trong một phiếu
+                        dung_img.add(t[1]['img']); tick.append({'img': t[1]['img'], 'en': t[2], 'ok': loai == 'dung', 'goc': t[1]['en']}); return True
+                return False
+            lay('dung'); lay('sai') or None; lay('dung'); lay('dung') if len(tick) < 3 else None
+            if len(tick) < 3:   # thiếu tranh khác nhau: chấp nhận câu ✓ còn lại (vẫn đủ điều 1)
+                for t in ung:
                     if len(tick) == 3: break
-                    if x['en'] not in [t['goc'] for t in tick]: tick.append({'img': x['img'], 'en': x['en'], 'ok': True, 'goc': x['en']})
+                    if t[0] == 'dung' and t[1]['en'] not in [q['goc'] for q in tick]: tick.append({'img': t[1]['img'], 'en': t[2], 'ok': True, 'goc': t[1]['en']})
+            tick = [tick[0]] + [q for q in tick[1:] if not q['ok']] + [q for q in tick[1:] if q['ok']] if tick else tick   # câu ✗ ở vị trí 2
             for c in zc:
                 if c not in HZD: HZD[c] = hz_data(c)
             zm = khac_nhau([w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4], da_dung=used_img)
@@ -396,5 +460,7 @@ for L, (lv, C) in LV.items():
     VER = hashlib.md5(b''.join(open(f'{out}/{fn}', 'rb').read() for fn in ('hoc-lieu-data.js', 'hoc-lieu.js', 'hoc-lieu.css'))).hexdigest()[:8]
     idx = open(f'{out}/index.html', encoding='utf-8').read()
     open(f'{out}/index.html', 'w', encoding='utf-8').write(re.sub(r'\?v=[0-9a-f]+', '?v=' + VER, idx))
+    json.dump(CHO, open('chuong-trinh/cong-cu/hoc-lieu/tranh-tho/cho-kiem.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    if CHO: print(L, 'cặp tranh–câu chưa kiểm:', len(CHO), '→ chạy kiem_look_read.py rồi dựng lại')
     print(L, 'unit', [(u['key'], len(u['words']), len(u['parts']), len(u['strips']), len(u['bb'])) for u in HLD['units']], 'buổi', [s['n'] for s in HLD['sessions']],
           'thiếu nét', [c for c, v in HZD.items() if not v])

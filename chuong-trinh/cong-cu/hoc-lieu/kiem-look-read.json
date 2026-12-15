@@ -1,0 +1,614 @@
+{
+ "seedling/tai-nguyen/canh/u1/p1_2.webp|Good morning, Mrs Lan!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chào, tên cô: không vẽ ra",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u1/p1_3.webp|Good morning, Bông! Hello, Grandpa!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chào",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u1/p2_1.webp|Good morning, class!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chào",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u1/p2_4.webp|He is my daddy!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u1/p3_6.webp|Goodbye, Mrs Lan!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chào",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p1_2.webp|Happy birthday, Vũ!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: tên bạn, lời chúc",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p3_2.webp|Look! A big cake!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u2/p3_2.webp|Look! A big pizza!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u2/p4_5.webp|Happy birthday, Vũ!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: tên bạn, lời chúc",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p5_3.webp|Hello! I'm eight.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u2/p5_4.webp|Wow! Eight is bigger than seven!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: so sánh số: khó thấy",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p5_5.webp|And seven is smaller than eight!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: \"And\", so sánh",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p6_1.webp|Let's hold hands, friends!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: không thấy nắm tay",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p6_3.webp|Ten friends! Ten happy friends!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: không thấy 10 bạn",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u2/p6_3.webp|Ten friends! Ten sad friends!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: không thấy 10 bạn",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p1_3.webp|Me! This is my family. This is my father.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: ảnh gia đình nhiều người: ai là bố?",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p1_3.webp|Me! This is my family. This is my mother.": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: ảnh gia đình nhiều người",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p1_5.webp|He is my father.": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p1_5.webp|She is my mother.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p2_2.webp|No! He is my older brother.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p2_2.webp|No! She is my older sister.": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p2_5.webp|Look! A baby!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p2_6.webp|Yes! He is my baby brother.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: em bé không rõ trai gái",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p3_3.webp|He is my father! Hello, Daddy!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p3_3.webp|She is my mother! Hello, Mummy!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p4_1.webp|Look at my family photo!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: không thấy ảnh",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p4_3.webp|He is my uncle. And she is my aunt.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p4_5.webp|He is my cousin. He is three.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: anh họ, tuổi: không vẽ ra",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p5_1.webp|Look at my photo!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: không thấy ảnh",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p5_2.webp|This is my grandfather and my grandmother.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p5_4.webp|He is my father. And she is my mother.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p6_1.webp|Look at me! A class photo!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: không thấy ảnh lớp",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u3/p6_5.webp|My father and my aunt!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u3/p6_5.webp|My mother and my aunt!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u4/p1_3.webp|Good! Let's go to town, Bông!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rủ đi: không vẽ ra",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u4/p2_2.webp|Look, Grandpa! Long arms, long legs!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: người cao không phải ông",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u4/p3_2.webp|Oh, my knees!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: đầu gối không rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u4/p4_1.webp|Clap your hands! Stamp your feet!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u4/p4_7.webp|It's fun in town!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: vui: không vẽ ra",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u5/p1_3.webp|I feel happy, Mummy.": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p1_3.webp|I feel sleepy, Mummy.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p1_4.webp|Look, Bông and Anna are at the door!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: tên bạn, không rõ ở cửa",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u5/p1_5.webp|Wow, I feel excited!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p1_5.webp|Wow, I feel sad!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p2_2.webp|Happy birthday, Leo! Look in the bag!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chúc, túi không rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u5/p2_3.webp|What is it? It's a toy cat!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p2_3.webp|What is it? It's a toy dog!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p3_6.webp|Happy birthday, Leo!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: lời chúc, tên",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u5/p4_2.webp|Look, the toy cat jumps and jumps!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p4_2.webp|Look, the toy dog jumps and jumps!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p4_5.webp|Are you hungry? Let's eat the cake!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p4_5.webp|Are you hungry? Let's eat the pizza!": {
+  "dung": false,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/canh/u5/p5_3.webp|Here you are, Leo.": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: đưa đồ: không vẽ ra",
+  "nguoi_soi": "Claude 15/12",
+  "ro": false
+ },
+ "seedling/tai-nguyen/canh/u5/p6_2.webp|Go to bed, Leo. Good night!": {
+  "dung": true,
+  "ly_do": "soi bằng mắt: rõ",
+  "nguoi_soi": "Claude 15/12",
+  "ro": true
+ },
+ "seedling/tai-nguyen/tranh/open_your_mouth.webp|Open your mouth.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/open_your_mouth.webp|Clap your hands.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/clap_your_hands.webp|Clap your hands.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/clap_your_hands.webp|Open your mouth.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/stamp_your_feet.webp|Stamp your feet.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/stamp_your_feet.webp|Clap your hands.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/happy.webp|I feel happy.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/happy.webp|I feel sad.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/nhan-vat/kids_anna_a.webp|It's a girl.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/nhan-vat/kids_anna_a.webp|It's a baby.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/young.webp|It's a baby.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/uncle.webp|This is my uncle.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/uncle.webp|This is my aunt.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/aunt.webp|This is my aunt.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/aunt.webp|This is my uncle.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/excited.webp|I feel excited.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/excited.webp|I feel sleepy.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/hungry.webp|I feel hungry.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/hungry.webp|I feel thirsty.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/thirsty.webp|I feel thirsty.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/thirsty.webp|I feel hungry.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/arm.webp|It's an arm.": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "tranh vẽ cả bạn gái, trẻ sẽ nói \"a girl\"",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/arm.webp|It's a leg.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "tranh vẽ cả bạn gái, trẻ sẽ nói \"a girl\"",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/leg.webp|It's a leg.": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/leg.webp|It's an arm.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/finger.webp|It's a finger.": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "tranh vẽ cả bạn trai",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/finger.webp|It's an arm.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "tranh vẽ cả bạn trai",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/shoulder.webp|It's a shoulder.": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/shoulder.webp|It's an arm.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/knee.webp|It's a knee.": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/knee.webp|It's an arm.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "tranh vẽ cả bạn gái",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/stamp_your_feet.webp|Open your mouth.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/canh/u1/p1_4.webp|Good morning, Mrs Lan!": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/canh/u1/p2_2.webp|Good morning, Mrs Lan!": {
+  "ro": false,
+  "dung": true,
+  "ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/clap_your_hands.webp|Stamp your feet.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/young.webp|It's a girl.": {
+  "ro": false,
+  "dung": false,
+  "ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/nine.webp|It's nine.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/nine.webp|It's seven.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/seven.webp|It's seven.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/seven.webp|It's nine.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/eight.webp|It's eight.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/eight.webp|It's nine.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/ten.webp|It's ten.": {
+  "ro": true,
+  "dung": true,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/ten.webp|It's nine.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/eight.webp|It's ten.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/ten.webp|It's eight.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/nine.webp|It's eight.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ },
+ "seedling/tai-nguyen/tranh/seven.webp|It's eight.": {
+  "ro": true,
+  "dung": false,
+  "ly_do": "thẻ số: tranh là chữ số to",
+  "nguoi_soi": "Claude 15/12"
+ }
+}
