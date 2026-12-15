@@ -1,0 +1,2079 @@
+{
+"seedling/tai-nguyen/canh/u1/p1_2.webp|Good morning, Mrs Lan!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chào, tên cô: không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u1/p1_3.webp|Good morning, Bông! Hello, Grandpa!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chào",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u1/p1_4.webp|Good morning, Mrs Lan!": {
+"dung": true,
+"ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u1/p2_1.webp|Good morning, class!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chào",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u1/p2_2.webp|Good morning, Mrs Lan!": {
+"dung": true,
+"ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u1/p2_4.webp|He is my daddy!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u1/p3_6.webp|Goodbye, Mrs Lan!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chào",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p1_6.webp|Yes, you can. Have fun, kids!": {
+"dung": false,
+"ly_do": "Sentence implies spoken dialogue not shown in picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p2_6.webp|Yes, and I'm not cold! Let's go!": {
+"dung": false,
+"ly_do": "Dialogue and feelings are not visually shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p3_5.webp|My bread! Oh no!": {
+"dung": false,
+"ly_do": "The sentence expresses an emotion and exclamation not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p6_3.webp|Oh no! Look, the snowmen are not happy!": {
+"dung": false,
+"ly_do": "There are no snowmen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p6_3.webp|Oh no! Look, the snowmen are not sad!": {
+"dung": false,
+"ly_do": "There are no snowmen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u10/p6_5.webp|Stay, snowmen, stay! Don't go away!": {
+"dung": false,
+"ly_do": "No snowmen are in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p1_2.webp|Look, Grandma! There are a lot of clothes here!": {
+"dung": true,
+"ly_do": "Grandma, girl, and clothes on a clothesline are visible.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u11/p2_5.webp|Look at this silver bag. It's nice!": {
+"dung": false,
+"ly_do": "Bag is green, not silver.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p3_2.webp|Where are Leo and Bông? I can't see them.": {
+"dung": false,
+"ly_do": "Names are not shown and characters are visible.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p3_4.webp|Bounce, bounce! My silver ball can jump!": {
+"dung": false,
+"ly_do": "The sentence mentions a silver ball that bounces.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p3_4.webp|Bounce, bounce! My silver kite can jump!": {
+"dung": false,
+"ly_do": "Picture shows a robot and ball, not a kite.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p3_5.webp|Bounce, bounce! My gold ball is fun!": {
+"dung": false,
+"ly_do": "The ball is not gold and cannot be bounced.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p3_5.webp|Bounce, bounce! My gold kite is fun!": {
+"dung": false,
+"ly_do": "Sentence mentions a gold kite, but picture shows a ball.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p4_1.webp|Come here, Leo! Look at these trousers. They're brown.": {
+"dung": true,
+"ly_do": "Name Leo is not visible in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p5_5.webp|It's under the skirt! Here you are, Leo.": {
+"dung": false,
+"ly_do": "Name Leo and dialogue are not in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p5_6.webp|Cool clothes! Let's go home, kids.": {
+"dung": false,
+"ly_do": "Includes a request about going home not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u11/p6_2.webp|Where are my glasses? I can't see!": {
+"dung": false,
+"ly_do": "She is not wearing or holding glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u11/p6_4.webp|Are they under the clothes? No!": {
+"dung": true,
+"ly_do": "The clothes are shown hanging in a bubble above.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u11/p6_6.webp|Grandma! Your glasses are on your head!": {
+"dung": false,
+"ly_do": "Grandma's glasses are not on her head.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p1_2.webp|Good morning, class! Let's have a class party!": {
+"dung": true,
+"ly_do": "Classroom scene shows teacher, students, and a party picture.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u12/p1_3.webp|A party? Great!": {
+"dung": true,
+"ly_do": "Picture shows a party celebration, fitting the sentence.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u12/p2_2.webp|Let's spell the word together: P-A-R-T-Y!": {
+"dung": false,
+"ly_do": "Spelling words cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p2_4.webp|The first of June? That's Children's Day!": {
+"dung": false,
+"ly_do": "Date and holiday cannot be determined from visual elements.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p3_3.webp|It's eight o'clock now.": {
+"dung": false,
+"ly_do": "The clock shows eight, but not eight o'clock.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u12/p3_4.webp|Saturday, at eight o'clock? It's party time! Hooray!": {
+"dung": true,
+"ly_do": "Party theme, cheering kids, and festive balloons depicted clearly.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u12/p4_2.webp|Leo, come and play table tennis with us!": {
+"dung": true,
+"ly_do": "Name Leo and speech are not shown visually.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p4_7.webp|Great! Now you can play!": {
+"dung": true,
+"ly_do": "Exclamation and invitation cannot be visually verified.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p5_3.webp|Look, it's under the table!": {
+"dung": false,
+"ly_do": "Relies on unseen context and ambiguous location.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p5_6.webp|Here you are, Bông! Here is your shoe.": {
+"dung": true,
+"ly_do": "Name Bông cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p6_2.webp|Mrs Lan, this cake is for you!": {
+"dung": true,
+"ly_do": "The name 'Mrs Lan' and ownership cannot be verified.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p6_2.webp|Mrs Lan, this pizza is for you!": {
+"dung": false,
+"ly_do": "The sentence mentions pizza, which is actually a cake.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u12/p6_6.webp|Look, Grandma! There are ten people in our photo!": {
+"dung": true,
+"ly_do": "Photo shows ten people; grandma and boy are present.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u2/p1_2.webp|Happy birthday, Vũ!": {
+"dung": true,
+"ly_do": "soi bằng mắt: tên bạn, lời chúc",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p3_2.webp|Look! A big cake!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u2/p3_2.webp|Look! A big pizza!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u2/p4_5.webp|Happy birthday, Vũ!": {
+"dung": true,
+"ly_do": "soi bằng mắt: tên bạn, lời chúc",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p5_3.webp|Hello! I'm eight.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u2/p5_4.webp|Wow! Eight is bigger than seven!": {
+"dung": true,
+"ly_do": "soi bằng mắt: so sánh số: khó thấy",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p5_5.webp|And seven is smaller than eight!": {
+"dung": true,
+"ly_do": "soi bằng mắt: \"And\", so sánh",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p6_1.webp|Let's hold hands, friends!": {
+"dung": true,
+"ly_do": "soi bằng mắt: không thấy nắm tay",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p6_3.webp|Ten friends! Ten happy friends!": {
+"dung": true,
+"ly_do": "soi bằng mắt: không thấy 10 bạn",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u2/p6_3.webp|Ten friends! Ten sad friends!": {
+"dung": false,
+"ly_do": "soi bằng mắt: không thấy 10 bạn",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p1_3.webp|Me! This is my family. This is my father.": {
+"dung": true,
+"ly_do": "soi bằng mắt: ảnh gia đình nhiều người: ai là bố?",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p1_3.webp|Me! This is my family. This is my mother.": {
+"dung": false,
+"ly_do": "soi bằng mắt: ảnh gia đình nhiều người",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p1_5.webp|He is my father.": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p1_5.webp|She is my mother.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p2_2.webp|No! He is my older brother.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p2_2.webp|No! She is my older sister.": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p2_5.webp|Look! A baby!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p2_6.webp|Yes! He is my baby brother.": {
+"dung": true,
+"ly_do": "soi bằng mắt: em bé không rõ trai gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p3_3.webp|He is my father! Hello, Daddy!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p3_3.webp|She is my mother! Hello, Mummy!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p4_1.webp|Look at my family photo!": {
+"dung": true,
+"ly_do": "soi bằng mắt: không thấy ảnh",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p4_3.webp|He is my uncle. And she is my aunt.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p4_5.webp|He is my cousin. He is three.": {
+"dung": true,
+"ly_do": "soi bằng mắt: anh họ, tuổi: không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p5_1.webp|Look at my photo!": {
+"dung": true,
+"ly_do": "soi bằng mắt: không thấy ảnh",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p5_2.webp|This is my grandfather and my grandmother.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p5_4.webp|He is my father. And she is my mother.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p6_1.webp|Look at me! A class photo!": {
+"dung": true,
+"ly_do": "soi bằng mắt: không thấy ảnh lớp",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u3/p6_5.webp|My father and my aunt!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u3/p6_5.webp|My mother and my aunt!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u4/p1_3.webp|Good! Let's go to town, Bông!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rủ đi: không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u4/p2_2.webp|Look, Grandpa! Long arms, long legs!": {
+"dung": true,
+"ly_do": "soi bằng mắt: người cao không phải ông",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u4/p3_2.webp|Oh, my knees!": {
+"dung": true,
+"ly_do": "soi bằng mắt: đầu gối không rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u4/p4_1.webp|Clap your hands! Stamp your feet!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u4/p4_7.webp|It's fun in town!": {
+"dung": true,
+"ly_do": "soi bằng mắt: vui: không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u5/p1_3.webp|I feel happy, Mummy.": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p1_3.webp|I feel sleepy, Mummy.": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p1_4.webp|Look, Bông and Anna are at the door!": {
+"dung": true,
+"ly_do": "soi bằng mắt: tên bạn, không rõ ở cửa",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u5/p1_5.webp|Wow, I feel excited!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p1_5.webp|Wow, I feel sad!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p2_2.webp|Happy birthday, Leo! Look in the bag!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chúc, túi không rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u5/p2_3.webp|What is it? It's a toy cat!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p2_3.webp|What is it? It's a toy dog!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p3_6.webp|Happy birthday, Leo!": {
+"dung": true,
+"ly_do": "soi bằng mắt: lời chúc, tên",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u5/p4_2.webp|Look, the toy cat jumps and jumps!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p4_2.webp|Look, the toy dog jumps and jumps!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p4_5.webp|Are you hungry? Let's eat the cake!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p4_5.webp|Are you hungry? Let's eat the pizza!": {
+"dung": false,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u5/p5_3.webp|Here you are, Leo.": {
+"dung": true,
+"ly_do": "soi bằng mắt: đưa đồ: không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u5/p6_2.webp|Go to bed, Leo. Good night!": {
+"dung": true,
+"ly_do": "soi bằng mắt: rõ",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p1_3.webp|This is a pencil, and that is a crayon.": {
+"dung": true,
+"ly_do": "Picture shows a pencil and a crayon clearly.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p1_5.webp|OK, here you are.": {
+"dung": false,
+"ly_do": "Dialogue cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u6/p1_6.webp|My new pencil and my new crayon! I'm excited!": {
+"dung": false,
+"ly_do": "Excitement cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u6/p1_6.webp|My new pencil and my new crayon! I'm sad!": {
+"dung": false,
+"ly_do": "Feelings like sadness are not shown in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u6/p2_1.webp|Look, Mummy! Scissors!": {
+"dung": true,
+"ly_do": "The girl points to scissors and addresses her mother.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p2_2.webp|Scissors for school, and this is glue.": {
+"dung": true,
+"ly_do": "Scissors and glue are shown in speech bubbles above them.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p2_6.webp|You are welcome! It's a nice bag.": {
+"dung": true,
+"ly_do": "Dialogue requires speech context not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u6/p3_5.webp|Yes, it's my new schoolbag!": {
+"dung": true,
+"ly_do": "The sentence describes the schoolbag shown above.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p4_6.webp|Great job, Bông!": {
+"dung": false,
+"ly_do": "The name Bông is not visible in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u6/p5_1.webp|Let's read, kids! These are letters: A, B, C.": {
+"dung": true,
+"ly_do": "Picture shows reading girl and ABC blocks matching sentence.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p5_4.webp|These and those are letters!": {
+"dung": true,
+"ly_do": "Blocks show the letters A, B, and C.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p6_2.webp|Look! There are letters on the keyboard!": {
+"dung": false,
+"ly_do": "Keyboard illustration has no letters on keys.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p6_3.webp|And this is a mouse. Click, click!": {
+"dung": true,
+"ly_do": "Mouse picture matches the sentence text.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u6/p6_5.webp|A mouse? It's a computer mouse!": {
+"dung": true,
+"ly_do": "Picture clearly shows a computer mouse.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p1_3.webp|I feel excited, Daddy!": {
+"dung": false,
+"ly_do": "The sentence mentions 'Daddy', who is not in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u7/p1_3.webp|I feel sad, Daddy!": {
+"dung": false,
+"ly_do": "The people are smiling, not feeling sad.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p1_6.webp|Let's go in!": {
+"dung": false,
+"ly_do": "Intent/action not visually verifiable.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u7/p2_2.webp|Good morning, door! Hello, new flat!": {
+"dung": true,
+"ly_do": "The sentence matches the image bubbles showing a flat and door.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p2_4.webp|A big living room! There is a sofa!": {
+"dung": true,
+"ly_do": "The picture shows a big living room with a sofa.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p3_5.webp|Oh no! The lamp is not on the table!": {
+"dung": false,
+"ly_do": "The lamp is shown on the table in the picture.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p4_5.webp|It's not here! It's not under the chair!": {
+"dung": false,
+"ly_do": "Relies on external dialogue or story context.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u7/p5_2.webp|Bedroom or bathroom? Hmm… my bedroom!": {
+"dung": true,
+"ly_do": "The sentence identifies the bedroom picture directly.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p6_3.webp|Look, Mummy! It's right under the bed!": {
+"dung": true,
+"ly_do": "The ball is under the bed.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u7/p6_4.webp|Right here! Well done, Leo!": {
+"dung": false,
+"ly_do": "Name and praise cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p2_2.webp|Hello, duck! Look, Anna, it's a white duck!": {
+"dung": false,
+"ly_do": "Name Anna and duck color white are not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p2_2.webp|Hello, frog! Look, Anna, it's a white duck!": {
+"dung": false,
+"ly_do": "Duck is not white and no frog is shown.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p2_5.webp|Yes, it can! Look at its wings!": {
+"dung": true,
+"ly_do": "Wings are visible in the picture.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p3_3.webp|No, it can't. It hasn't got wings.": {
+"dung": false,
+"ly_do": "The picture shows a wing, so it has wings.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p3_4.webp|The duck can't fly, but it can jump!": {
+"dung": false,
+"ly_do": "There is no duck in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p3_4.webp|The frog can't fly, but it can jump!": {
+"dung": true,
+"ly_do": "Frogs cannot fly and can jump; shown in bubble.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p3_6.webp|Yes, it can. Frogs can swim and jump.": {
+"dung": true,
+"ly_do": "Picture icons show swimming and jumping frog.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p4_4.webp|No, it can't. It hasn't got wings.": {
+"dung": false,
+"ly_do": "The picture shows a wing.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p4_5.webp|But it can run. Look, it runs and runs!": {
+"dung": true,
+"ly_do": "The picture shows a boy running in the inset.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p5_2.webp|Look! A polar bear! It's white and tall.": {
+"dung": false,
+"ly_do": "Polar bear is not tall.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p5_4.webp|Yes, it can! It can swim in the milk.": {
+"dung": false,
+"ly_do": "Milk is not shown in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u8/p5_4.webp|Yes, it can! It can swim in the water.": {
+"dung": true,
+"ly_do": "Picture shows someone swimming in the water.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u8/p6_5.webp|Goodbye, duck! Goodbye, frog!": {
+"dung": false,
+"ly_do": "Duck and frog are in icons, not present characters.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u9/p1_3.webp|Yes, I do! I'm happy!": {
+"dung": false,
+"ly_do": "Sentence expresses feeling happy, but boy in thought bubble is hungry.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p1_3.webp|Yes, I do! I'm hungry!": {
+"dung": true,
+"ly_do": "Dialogue and internal feeling bubble not visually verifiable.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p1_7.webp|No, I don't!": {
+"dung": false,
+"ly_do": "Dialogue cannot be determined from the image.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p2_5.webp|No, I don't. I'm not happy.": {
+"dung": false,
+"ly_do": "Sentence depends on hidden dialogue or context.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p2_5.webp|No, I don't. I'm not thirsty.": {
+"dung": false,
+"ly_do": "Sentence depends on hidden thought bubble context.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p2_7.webp|Here it is, Bông!": {
+"dung": false,
+"ly_do": "The name Bông is not visible in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p3_4.webp|Yes, I do! Noodles are nice!": {
+"dung": false,
+"ly_do": "Picture does not show if noodles are liked.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p4_6.webp|Oh no! It's on my burger!": {
+"dung": false,
+"ly_do": "Exclamation relies on unseen context and text.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p5_7.webp|Yes! I'm happy!": {
+"dung": true,
+"ly_do": "Boy is smiling and waving happily.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u9/p5_7.webp|Yes! I'm hungry!": {
+"dung": true,
+"ly_do": "The thought bubble clearly shows hunger and food.",
+"ro": true
+},
+"seedling/tai-nguyen/canh/u9/p5_8.webp|An apple? Here you are, Vũ!": {
+"dung": true,
+"ly_do": "The name Vu cannot be seen in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/canh/u9/p5_8.webp|An banana? Here you are, Vũ!": {
+"dung": false,
+"ly_do": "Name and dialogue are not shown in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/nhan-vat/kids_anna_a.webp|It's a baby.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/nhan-vat/kids_anna_a.webp|It's a girl.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/arm.webp|It's a leg.": {
+"dung": false,
+"ly_do": "tranh vẽ cả bạn gái, trẻ sẽ nói \"a girl\"",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/arm.webp|It's an arm.": {
+"dung": true,
+"ly_do": "tranh vẽ cả bạn gái, trẻ sẽ nói \"a girl\"",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/aunt.webp|This is my aunt.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/aunt.webp|This is my uncle.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ball.webp|It's a ball.": {
+"dung": true,
+"ly_do": "The picture clearly shows a ball.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ball.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The picture shows a beach ball, not a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ball.webp|It's a flat.": {
+"dung": false,
+"ly_do": "The picture shows a ball, not a flat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ball.webp|It's a window.": {
+"dung": false,
+"ly_do": "The picture shows a beach ball, not a window.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bedroom.webp|It's a bedroom.": {
+"dung": true,
+"ly_do": "The picture clearly shows a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bedroom.webp|It's a door.": {
+"dung": false,
+"ly_do": "The picture shows a bed, not a door.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bedroom.webp|It's a flat.": {
+"dung": false,
+"ly_do": "The picture shows a bedroom, not a flat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bedroom.webp|It's a window.": {
+"dung": true,
+"ly_do": "A window is clearly visible on the right wall.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/board.webp|It's a board.": {
+"dung": true,
+"ly_do": "The picture clearly shows a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/board.webp|It's a letter.": {
+"dung": false,
+"ly_do": "It is a star and smiley face, not a letter.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/board.webp|It's a mouse.": {
+"dung": false,
+"ly_do": "The picture shows a blackboard with drawings, not a mouse.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/board.webp|It's a shop.": {
+"dung": false,
+"ly_do": "The picture shows a blackboard, not a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/boat.webp|It's a boat.": {
+"dung": true,
+"ly_do": "The picture shows a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/boat.webp|It's a frog.": {
+"dung": false,
+"ly_do": "The picture shows a boat, not a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/boat.webp|It's a hop.": {
+"dung": false,
+"ly_do": "The picture shows a boat, not a hop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/boat.webp|It's a wing.": {
+"dung": false,
+"ly_do": "The picture shows a boat, not a wing.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's a bread.": {
+"dung": false,
+"ly_do": "\"Bread\" is an uncountable noun; should be \"bread\".",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's a candy.": {
+"dung": false,
+"ly_do": "The picture shows bread, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's a food.": {
+"dung": true,
+"ly_do": "Bread is clearly shown as a type of food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's bread.": {
+"dung": true,
+"ly_do": "The picture shows a loaf of bread.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's candy.": {
+"dung": false,
+"ly_do": "The picture shows bread, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's food.": {
+"dung": true,
+"ly_do": "Bread is clearly depicted as food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/bread.webp|It's noodles.": {
+"dung": false,
+"ly_do": "The picture shows bread, not noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/burger.webp|It's a burger.": {
+"dung": true,
+"ly_do": "The picture shows a burger.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/burger.webp|It's a candy.": {
+"dung": false,
+"ly_do": "The picture shows a burger, not a candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/burger.webp|It's a cross.": {
+"dung": false,
+"ly_do": "Sentence refers to a concept not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/burger.webp|It's a food.": {
+"dung": true,
+"ly_do": "A burger is visibly food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/burger.webp|It's an ice cream.": {
+"dung": false,
+"ly_do": "The picture shows a burger, not an ice cream.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's a candy.": {
+"dung": true,
+"ly_do": "The picture clearly shows a candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's a food.": {
+"dung": true,
+"ly_do": "Candy is a type of food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's a fruit.": {
+"dung": false,
+"ly_do": "It's a candy, not a fruit.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's candy.": {
+"dung": true,
+"ly_do": "The picture shows a piece of candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's food.": {
+"dung": true,
+"ly_do": "The picture shows a piece of candy, which is food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/candy.webp|It's noodles.": {
+"dung": false,
+"ly_do": "The picture shows candy, not noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/clap_your_hands.webp|Clap your hands.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/clap_your_hands.webp|Open your mouth.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/clap_your_hands.webp|Stamp your feet.": {
+"dung": false,
+"ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/cloudy.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "Sentence has a grammar error ('a cloudy').",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cloudy.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a boy and clouds, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cloudy.webp|It's an umbrella.": {
+"dung": false,
+"ly_do": "The picture shows clouds and a boy, not an umbrella.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cloudy.webp|It's cloudy.": {
+"dung": true,
+"ly_do": "The picture shows many clouds in the sky.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/coat.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "The picture shows a coat, not the weather.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/coat.webp|It's a coat.": {
+"dung": true,
+"ly_do": "The picture clearly shows a red coat on a hanger.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/coat.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a red coat, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/count.webp|It's a count.": {
+"dung": false,
+"ly_do": "The sentence 'It's a count.' is meaningless here.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/count.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "\"Hooray\" is an exclamation, not a visible object or action.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/count.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a girl, but not a party context.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/count.webp|It's a shoe.": {
+"dung": true,
+"ly_do": "Shoes are visible in the picture.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cross.webp|It's a burger.": {
+"dung": false,
+"ly_do": "The picture shows a candy, not a burger.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cross.webp|It's a cross.": {
+"dung": false,
+"ly_do": "The picture shows a candy with a cross over it.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/cross.webp|It's an ice cream.": {
+"dung": false,
+"ly_do": "Picture shows candy, not ice cream.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/dining_room.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The picture shows a dining room, not a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/dining_room.webp|It's a dining room.": {
+"dung": true,
+"ly_do": "The picture clearly shows a dining room with a table and chairs.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/dining_room.webp|It's a window.": {
+"dung": true,
+"ly_do": "A window is clearly visible in the picture.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/door.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The picture shows a door, not a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/door.webp|It's a door.": {
+"dung": true,
+"ly_do": "The picture shows a door and the sentence identifies it.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/door.webp|It's a flat.": {
+"dung": false,
+"ly_do": "The picture shows a door, not a flat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/door.webp|It's a window.": {
+"dung": false,
+"ly_do": "The picture shows a door, not a window.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/dress.webp|It's a dress.": {
+"dung": true,
+"ly_do": "The picture clearly shows a dress.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/dress.webp|It's a skirt.": {
+"dung": false,
+"ly_do": "It is a dress, not a skirt.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/drop.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "Picture shows a water drop, not clouds.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/drop.webp|It's a drop.": {
+"dung": true,
+"ly_do": "The picture clearly shows a water drop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/drop.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a water droplet, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/duck.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a duck, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/duck.webp|It's a duck.": {
+"dung": true,
+"ly_do": "The picture clearly shows a duck.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/duck.webp|It's a frog.": {
+"dung": false,
+"ly_do": "The picture shows a duck, not a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/eight.webp|It's eight.": {
+"dung": true,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/eight.webp|It's nine.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/eight.webp|It's ten.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/excited.webp|I feel excited.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/excited.webp|I feel sleepy.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/finger.webp|It's a finger.": {
+"dung": true,
+"ly_do": "tranh vẽ cả bạn trai",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/finger.webp|It's an arm.": {
+"dung": false,
+"ly_do": "tranh vẽ cả bạn trai",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/flat.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The picture shows an apartment building, not a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/flat.webp|It's a flat.": {
+"dung": true,
+"ly_do": "The image clearly shows an apartment building (flat).",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/flat.webp|It's a window.": {
+"dung": true,
+"ly_do": "The picture shows multiple windows.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's a candy.": {
+"dung": false,
+"ly_do": "The picture shows a meal, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's a food.": {
+"dung": true,
+"ly_do": "The meal is clearly food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's a fruit.": {
+"dung": false,
+"ly_do": "The picture shows food, not fruit.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's candy.": {
+"dung": false,
+"ly_do": "The picture shows a meal with rice, chicken, and soup, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's food.": {
+"dung": true,
+"ly_do": "The picture clearly shows food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's fruit.": {
+"dung": false,
+"ly_do": "The picture shows rice, chicken, and vegetables.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/food.webp|It's noodles.": {
+"dung": false,
+"ly_do": "The picture shows rice and soup, not noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/frog.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a frog, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/frog.webp|It's a frog.": {
+"dung": true,
+"ly_do": "The picture clearly shows a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/frog.webp|It's a hop.": {
+"dung": false,
+"ly_do": "The picture shows a frog sitting, not hopping.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/frog.webp|It's a tail.": {
+"dung": false,
+"ly_do": "The picture shows a frog, not a tail.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's a candy.": {
+"dung": false,
+"ly_do": "The picture shows fruit, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's a food.": {
+"dung": true,
+"ly_do": "The picture shows food in a basket.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's a fruit.": {
+"dung": true,
+"ly_do": "The basket holds fruit.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's candy.": {
+"dung": false,
+"ly_do": "The picture shows fruits, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's food.": {
+"dung": true,
+"ly_do": "The basket contains various types of food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's fruit.": {
+"dung": true,
+"ly_do": "The picture clearly shows a basket of fruit.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/fruit.webp|It's noodles.": {
+"dung": false,
+"ly_do": "The picture shows fruit, not noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glasses.webp|They're glasses.": {
+"dung": true,
+"ly_do": "The picture clearly shows a pair of glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glasses.webp|They're socks.": {
+"dung": false,
+"ly_do": "The picture shows glasses, not socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glasses.webp|They're trousers.": {
+"dung": false,
+"ly_do": "The picture shows glasses, not trousers.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glue.webp|It's a board.": {
+"dung": false,
+"ly_do": "The picture shows glue bottles, not a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glue.webp|It's a glue.": {
+"dung": true,
+"ly_do": "The picture shows a bottle of glue.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glue.webp|It's a letter.": {
+"dung": false,
+"ly_do": "The picture shows glue bottles, not a letter.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glue.webp|It's a shop.": {
+"dung": false,
+"ly_do": "The picture shows glue bottles, not a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/glue.webp|It's glue.": {
+"dung": true,
+"ly_do": "The picture shows two bottles of glue.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/gold.webp|It's a gold.": {
+"dung": false,
+"ly_do": "'gold' is an adjective here, noun missing.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/gold.webp|It's a silver.": {
+"dung": false,
+"ly_do": "The trophy is gold, not silver.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/gold.webp|It's a skirt.": {
+"dung": false,
+"ly_do": "She is wearing a t-shirt, not a skirt.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/happy.webp|I feel happy.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/happy.webp|I feel sad.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hat.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "The picture shows a hat, not weather.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hat.webp|It's a hat.": {
+"dung": true,
+"ly_do": "The picture clearly shows a hat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hat.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a winter hat, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hooray.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "\"Hooray\" is an exclamation, not a visible object or action.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/hooray.webp|It's a party.": {
+"dung": true,
+"ly_do": "Confetti and happy jumping show a party scene.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hooray.webp|It's a shoe.": {
+"dung": true,
+"ly_do": "Shoes are visible on the jumping children.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hooray.webp|It's a sunday.": {
+"dung": false,
+"ly_do": "Days of the week are not visually shown.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/hop.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a frog, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hop.webp|It's a frog.": {
+"dung": true,
+"ly_do": "The picture clearly shows a frog jumping.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hop.webp|It's a hop.": {
+"dung": true,
+"ly_do": "The picture shows a frog hopping.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hungry.webp|I feel hungry.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/hungry.webp|I feel thirsty.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ice_cream.webp|It's a burger.": {
+"dung": false,
+"ly_do": "The picture shows an ice cream, not a burger.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ice_cream.webp|It's a cross.": {
+"dung": false,
+"ly_do": "The picture shows an ice cream, not a cross.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ice_cream.webp|It's an ice cream.": {
+"dung": true,
+"ly_do": "The picture clearly shows an ice cream.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/jeans.webp|They're glasses.": {
+"dung": false,
+"ly_do": "The picture shows pants, not glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/jeans.webp|They're jeans.": {
+"dung": true,
+"ly_do": "The picture shows jeans.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/jeans.webp|They're socks.": {
+"dung": false,
+"ly_do": "The picture shows pants, not socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/juice.webp|It's candy.": {
+"dung": false,
+"ly_do": "The picture shows juice, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/juice.webp|It's food.": {
+"dung": false,
+"ly_do": "Juice is a drink, not food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/juice.webp|It's juice.": {
+"dung": true,
+"ly_do": "The picture clearly shows orange juice.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/juice.webp|It's noodles.": {
+"dung": false,
+"ly_do": "The picture shows orange juice, not noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/keyboard.webp|It's a board.": {
+"dung": true,
+"ly_do": "The keyboard is clearly a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/keyboard.webp|It's a keyboard.": {
+"dung": true,
+"ly_do": "The picture shows a keyboard and the sentence correctly identifies it.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/keyboard.webp|It's a letter.": {
+"dung": false,
+"ly_do": "The picture shows a keyboard, not a letter.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/keyboard.webp|It's a shop.": {
+"dung": false,
+"ly_do": "The picture shows a keyboard, not a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/knee.webp|It's a knee.": {
+"dung": true,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/knee.webp|It's an arm.": {
+"dung": false,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/lamp.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The room context is not shown.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/lamp.webp|It's a door.": {
+"dung": false,
+"ly_do": "The picture shows a lamp, not a door.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/lamp.webp|It's a flat.": {
+"dung": false,
+"ly_do": "Picture shows a lamp on a table, not a flat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/lamp.webp|It's a lamp.": {
+"dung": true,
+"ly_do": "The picture clearly shows a lamp.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/lamp.webp|It's a window.": {
+"dung": false,
+"ly_do": "The picture shows a lamp, not a window.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/leg.webp|It's a leg.": {
+"dung": true,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/leg.webp|It's an arm.": {
+"dung": false,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/letter.webp|It's a board.": {
+"dung": false,
+"ly_do": "The picture shows letter blocks, not a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/letter.webp|It's a keyboard.": {
+"dung": false,
+"ly_do": "The picture shows toy blocks, not a keyboard.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/letter.webp|It's a shop.": {
+"dung": false,
+"ly_do": "Picture shows alphabet blocks, not a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/mouse.webp|It's a board.": {
+"dung": false,
+"ly_do": "The picture shows a computer mouse, not a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/mouse.webp|It's a letter.": {
+"dung": false,
+"ly_do": "The picture shows a computer mouse, not a letter.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/mouse.webp|It's a mouse.": {
+"dung": true,
+"ly_do": "The picture shows a computer mouse clearly.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/mouse.webp|It's a shop.": {
+"dung": false,
+"ly_do": "The picture shows a computer mouse, not a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/nine.webp|It's eight.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/nine.webp|It's nine.": {
+"dung": true,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/nine.webp|It's seven.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/noodles.webp|It's candy.": {
+"dung": false,
+"ly_do": "The picture shows noodles, not candy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/noodles.webp|It's food.": {
+"dung": true,
+"ly_do": "The picture shows a bowl of noodles, which is food.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/noodles.webp|It's noodles.": {
+"dung": true,
+"ly_do": "The picture clearly shows a bowl of noodles.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/open_your_mouth.webp|Clap your hands.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/open_your_mouth.webp|Open your mouth.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/party.webp|It's a count.": {
+"dung": false,
+"ly_do": "The sentence introduces an unknown noun not in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/party.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "\"Hooray\" is an exclamation not visually depicted.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/party.webp|It's a party.": {
+"dung": true,
+"ly_do": "Picture clearly shows a party celebration with children and balloons.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/party.webp|It's a shoe.": {
+"dung": true,
+"ly_do": "Shoes are visible on the children's feet.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/people.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "Hooray is an exclamation, not depicted.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/people.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a family standing, not a party.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/people.webp|It's a people.": {
+"dung": false,
+"ly_do": "Grammatically incorrect sentence ('a people').",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/people.webp|It's a shoe.": {
+"dung": true,
+"ly_do": "Shoes are visible on the people's feet.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/person.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "\"Hooray\" is an exclamation, not a physical object.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/person.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a teacher holding a book, not a party.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/person.webp|It's a person.": {
+"dung": true,
+"ly_do": "The picture clearly shows a person.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/person.webp|It's a shoe.": {
+"dung": false,
+"ly_do": "The picture shows a woman, not a shoe.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/polar_bear.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a polar bear, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/polar_bear.webp|It's a frog.": {
+"dung": false,
+"ly_do": "The picture shows a polar bear, not a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/polar_bear.webp|It's a polar bear.": {
+"dung": true,
+"ly_do": "The picture shows a polar bear, matching the sentence.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/scarf.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "The picture shows a scarf, not cloudy weather.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/scarf.webp|It's a scarf.": {
+"dung": true,
+"ly_do": "The picture shows a scarf.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/scarf.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a scarf, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/scissors.webp|They're scissors.": {
+"dung": true,
+"ly_do": "The picture clearly shows scissors.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/seven.webp|It's eight.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/seven.webp|It's nine.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/seven.webp|It's seven.": {
+"dung": true,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shoe.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a shoe, not a party.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shoe.webp|It's a shoe.": {
+"dung": true,
+"ly_do": "The picture shows a shoe.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shoe.webp|It's a sunday.": {
+"dung": false,
+"ly_do": "Picture shows a shoe, not a day.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shop.webp|It's a board.": {
+"dung": false,
+"ly_do": "The picture shows a shop, not a board.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shop.webp|It's a keyboard.": {
+"dung": false,
+"ly_do": "The picture shows a toy shop, not a keyboard.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shop.webp|It's a letter.": {
+"dung": false,
+"ly_do": "The picture shows a toy shop, not a letter.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shop.webp|It's a shop.": {
+"dung": true,
+"ly_do": "The picture clearly shows a shop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shorts.webp|They're glasses.": {
+"dung": false,
+"ly_do": "The picture shows shorts, not glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shorts.webp|They're shorts.": {
+"dung": true,
+"ly_do": "The picture clearly shows a pair of shorts.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shorts.webp|They're socks.": {
+"dung": false,
+"ly_do": "The picture shows shorts, not socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shorts.webp|They're trousers.": {
+"dung": false,
+"ly_do": "The picture shows shorts, not trousers.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/shoulder.webp|It's a shoulder.": {
+"dung": true,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/shoulder.webp|It's an arm.": {
+"dung": false,
+"ly_do": "tranh vẽ cả bạn gái",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/silver.webp|It's a gold.": {
+"dung": false,
+"ly_do": "The robot is silver, not gold.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/silver.webp|It's a silver.": {
+"dung": false,
+"ly_do": "The sentence is grammatically incomplete ('a silver').",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/silver.webp|It's a skirt.": {
+"dung": false,
+"ly_do": "The picture shows a boy and a robot toy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/skirt.webp|It's a gold.": {
+"dung": false,
+"ly_do": "The skirt is red, not gold.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/skirt.webp|It's a skirt.": {
+"dung": true,
+"ly_do": "The picture shows a skirt.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/skirt.webp|It's a sock.": {
+"dung": false,
+"ly_do": "The picture shows a skirt, not a sock.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/smile.webp|It's a smile.": {
+"dung": true,
+"ly_do": "The picture clearly shows a smiling face.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/smile.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a girl, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/snowman.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "The weather is snowy, not cloudy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/snowman.webp|It's a coat.": {
+"dung": true,
+"ly_do": "The girl is wearing a coat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/snowman.webp|It's a smile.": {
+"dung": true,
+"ly_do": "The girl's happy expression shows a clear smile.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/snowman.webp|It's a snowman.": {
+"dung": true,
+"ly_do": "The picture clearly shows a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/snowman.webp|It's an umbrella.": {
+"dung": false,
+"ly_do": "The picture shows a snowman, not an umbrella.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|It's a gold.": {
+"dung": false,
+"ly_do": "The picture shows socks, not gold.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|It's a skirt.": {
+"dung": false,
+"ly_do": "The picture shows socks, not a skirt.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|It's a sock.": {
+"dung": false,
+"ly_do": "Sentence says 'sock' (singular) but picture shows two socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|They're glasses.": {
+"dung": false,
+"ly_do": "The picture shows socks, not glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|They're jeans.": {
+"dung": false,
+"ly_do": "The picture shows socks, not jeans.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|They're socks.": {
+"dung": true,
+"ly_do": "The picture clearly shows two socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sock.webp|They're trousers.": {
+"dung": false,
+"ly_do": "The picture shows socks, not trousers.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/stamp_your_feet.webp|Clap your hands.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/stamp_your_feet.webp|Open your mouth.": {
+"dung": false,
+"ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/stamp_your_feet.webp|Stamp your feet.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sunday.webp|It's a hooray.": {
+"dung": false,
+"ly_do": "\"Hooray\" is an exclamation, not a visible object.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/sunday.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a sun calendar, not a party.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/sunday.webp|It's a shoe.": {
+"dung": false,
+"ly_do": "The picture shows a calendar, not a shoe.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/table_tennis.webp|It's table tennis.": {
+"dung": true,
+"ly_do": "The children are playing table tennis.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tail.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a cat, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tail.webp|It's a frog.": {
+"dung": false,
+"ly_do": "The picture shows a cat, not a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tail.webp|It's a hop.": {
+"dung": false,
+"ly_do": "The picture shows a cat, not a hop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tail.webp|It's a tail.": {
+"dung": true,
+"ly_do": "The picture clearly shows a cat's tail.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ten.webp|It's eight.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ten.webp|It's nine.": {
+"dung": false,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/ten.webp|It's ten.": {
+"dung": true,
+"ly_do": "thẻ số: tranh là chữ số to",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tennis_racket.webp|It's a party.": {
+"dung": false,
+"ly_do": "Picture shows a tennis racket and ball, not a party.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tennis_racket.webp|It's a shoe.": {
+"dung": false,
+"ly_do": "The picture shows a tennis racket and ball, not a shoe.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/tennis_racket.webp|It's a tennis racket.": {
+"dung": true,
+"ly_do": "The picture clearly shows a tennis racket.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/thirsty.webp|I feel hungry.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/thirsty.webp|I feel thirsty.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/trousers.webp|They're glasses.": {
+"dung": false,
+"ly_do": "The picture shows pants, not glasses.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/trousers.webp|They're socks.": {
+"dung": false,
+"ly_do": "The picture shows pants, not socks.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/trousers.webp|They're trousers.": {
+"dung": true,
+"ly_do": "The picture clearly shows a pair of trousers.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/umbrella.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "It is raining, not cloudy.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/umbrella.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a girl with an umbrella, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/umbrella.webp|It's an umbrella.": {
+"dung": true,
+"ly_do": "The picture shows an umbrella clearly.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/uncle.webp|This is my aunt.": {
+"dung": false,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/uncle.webp|This is my uncle.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wear.webp|It's a cloudy.": {
+"dung": false,
+"ly_do": "Weather is not shown in the picture.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/wear.webp|It's a snowman.": {
+"dung": false,
+"ly_do": "The picture shows a boy, not a snowman.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wear.webp|It's a wear.": {
+"dung": false,
+"ly_do": "Grammatically incorrect phrase; 'wear' is not a noun.",
+"ro": false
+},
+"seedling/tai-nguyen/tranh/window.webp|It's a bedroom.": {
+"dung": false,
+"ly_do": "The picture shows a window, not a bedroom.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/window.webp|It's a flat.": {
+"dung": false,
+"ly_do": "The picture shows a window, not a flat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/window.webp|It's a lamp.": {
+"dung": false,
+"ly_do": "The picture shows a window, not a lamp.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/window.webp|It's a window.": {
+"dung": true,
+"ly_do": "The picture clearly shows a window.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wing.webp|It's a boat.": {
+"dung": false,
+"ly_do": "The picture shows a wing, not a boat.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wing.webp|It's a frog.": {
+"dung": false,
+"ly_do": "The picture shows a wing, not a frog.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wing.webp|It's a hop.": {
+"dung": false,
+"ly_do": "The picture shows a wing, not a hop.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/wing.webp|It's a wing.": {
+"dung": true,
+"ly_do": "The picture shows a wing.",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/young.webp|It's a baby.": {
+"dung": true,
+"ly_do": "thẻ từ: tranh chỉ vẽ đúng ý này",
+"nguoi_soi": "Claude 15/12",
+"ro": true
+},
+"seedling/tai-nguyen/tranh/young.webp|It's a girl.": {
+"dung": false,
+"ly_do": "chân bị cắt khỏi tranh / em bé không rõ trai gái / lời chào, tên không vẽ ra",
+"nguoi_soi": "Claude 15/12",
+"ro": false
+}
+}
