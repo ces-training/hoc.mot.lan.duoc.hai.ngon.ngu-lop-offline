@@ -87,9 +87,9 @@ function kit(u, kind) {
   if (kind === 'mini') [['img', 'tranh'], ['en', 'English'], ['zh', '中文']].forEach(([f]) => chunk(f === 'img' ? W.filter(w => (u.pics || []).includes(w.img)) : W, 12).forEach(ch => pg(`<div class="ph"><span>${tag(u.name)} · ${f === 'img' ? 'picture cards' : f === 'en' ? 'word cards' : '汉字卡'}</span>${ICON.scissors}</div>
     <div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,64mm)">${ch.map(w => `<div class="cell cut">${f === 'img' ? img(w.img, 'max-height:54mm') : f === 'en' ? `<div class="en" style="font-size:${w.en.length > 12 ? 16 : 24}pt">${esc(w.en)}</div>` : `<div class="zh" style="font-size:${w.zh.length > 4 ? 22 : 34}pt;font-weight:700">${esc(w.zh)}</div><div class="py" style="font-size:12pt">${esc(w.py)}</div>`}</div>`).join('')}</div>`)));
   if (kind === 'bingo') { const pool = P.length >= 9 ? P : W; const boards = [0, 1, 2, 3].map(b => { const a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (i * 7 + b * 13 + 5) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 9); });
-    chunk(boards, 2).forEach((pair, pi) => pg(`<div class="ph"><span>${tag(u.name)} · Bingo · 宾果</span></div>${pair.map((b, k) => `<div style="margin:3mm auto;width:150mm"><b>Bingo ${pi * 2 + k + 1}</b><div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,42mm);border:.6mm solid #333">${b.map(w => `<div class="cell" style="border:.3mm solid #999">${img(w.img, 'max-height:30mm')}<div style="font-size:9pt" class="en">${esc(w.en)}</div></div>`).join('')}</div></div>`).join('')}`));
+    chunk(boards, 2).forEach((pair, pi) => pg(`<div class="ph"><span>${tag(u.name)} · Bingo · 宾果</span></div>${pair.map((b, k) => `<div style="margin:3mm auto;width:150mm"><b>Bingo ${pi * 2 + k + 1}</b><div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,40mm);border:.6mm solid #333">${b.map(w => `<div class="cell" style="border:.3mm solid #999">${img(w.img, 'max-height:30mm')}<div style="font-size:9pt" class="en">${esc(w.en)}</div></div>`).join('')}</div></div>`).join('')}`));
     pg(`<div class="ph"><span>${tag(u.name)} · Bingo · calling cards · 叫号卡</span>${ICON.scissors}</div><div class="grid" style="grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,42mm)">${pool.slice(0, 24).map(w => `<div class="cell cut"><div class="en" style="font-size:13pt">${esc(w.en)}</div><div class="zh" style="font-size:16pt">${esc(w.zh)}</div><div class="py" style="font-size:9pt">${esc(w.py)}</div></div>`).join('')}</div>`); }
-  if (kind === 'strips') chunk(u.strips, 6).forEach(ch => pg(`<div class="ph"><span>${tag(u.name)} · pair strips · 对话条</span>${ICON.scissors}</div>${ch.map(x => `<div class="cut" style="display:grid;grid-template-columns:1fr 1fr;height:42mm;margin-bottom:2mm">
+  if (kind === 'strips') chunk(u.strips, 6).forEach(ch => pg(`<div class="ph"><span>${tag(u.name)} · pair strips · 对话条</span>${ICON.scissors}</div>${ch.map(x => `<div class="cut" style="display:grid;grid-template-columns:1fr 1fr;height:41mm;margin-bottom:2mm">
     <div class="cell" style="border-right:.4mm dashed #888;align-items:flex-start;padding-left:5mm"><div class="en" style="font-size:${x.en.length > 40 ? 15 : 19}pt;text-align:left">${esc(x.en)}</div></div>
     <div class="cell" style="align-items:flex-start;padding-left:5mm"><div class="zh" style="font-size:${x.zh.length > 14 ? 17 : 22}pt;font-weight:700;text-align:left">${esc(x.zh)}</div><div class="py" style="font-size:11pt;text-align:left">${esc(x.py)}</div></div></div>`).join('')}`));
   if (kind === 'puppets') chunk(u.chars, 6).forEach(ch => pg(`<div class="ph"><span>${tag(u.name)} · stick puppets</span>${ICON.scissors}</div><div class="grid" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,130mm)">${ch.map(c => `<div class="cell"><div class="cut" style="border-radius:50% 50% 8mm 8mm;width:58mm;height:92mm;display:flex;align-items:flex-end;justify-content:center;padding:2mm">${img(c.img, 'max-height:86mm')}</div>
@@ -120,7 +120,7 @@ function craft(u) {
   const c = u.craft;
   pg(`<div class="hd"><div class="t">${esc(c.name)}</div><div class="nm">${tag(u.name)}</div></div><p style="font-size:12pt"><b>Chuẩn bị:</b> ${esc(c.mat)}</p>
     <ol style="font-size:13pt;line-height:1.6">${c.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
-    <div class="note" style="font-size:11pt">Trang này cho cô. Các trang sau là mẫu in cho con (không có chữ tiếng Việt).</div>`);
+    <div class="note" style="font-size:11pt">Trang này cho cô, chỉ hiện trên màn hình, KHÔNG in (tiết kiệm giấy). Các trang sau là mẫu in cho con.</div>`, false, 'noprint');
   if (c.kind === 'necklace') pg(`<div class="ph"><span>${tag('name necklace')}</span>${ICON.scissors}${ICON.crayon}</div><div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;height:262mm">${c.kids.map(k => `<div class="cut" style="border-radius:8mm;display:flex;flex-direction:column;align-items:center;padding:4mm;position:relative">
     <div style="position:absolute;top:4mm;left:12mm" class="dot"></div><div style="position:absolute;top:4mm;right:12mm" class="dot"></div>${img(k.line, 'height:68mm;margin-top:6mm')}
     <div class="en" style="font-size:15pt;margin-top:2mm">${esc(c.en)}</div><div style="border-bottom:.5mm solid #333;width:70mm;height:10mm"></div><div class="zh" style="font-size:15pt;margin-top:2mm">${esc(c.zh)}</div><div style="border-bottom:.5mm solid #333;width:70mm;height:10mm"></div></div>`).join('')}</div>`);
@@ -201,74 +201,97 @@ function bcard(c) {
 
 /* Thủ công U5–12 (15/12): khuôn chung theo hình (shape) – hình nền để tô + thẻ cắt dán lấy tranh nét của thẻ từ unit.
    Câu in chỉ là câu đã duyệt của web dạy (c.en / c.zh) và tên thẻ từ; không thêm chữ tiếng Việt trên đồ của con. */
+/* (15/12, chị góp ý trang ếch "nhìn vào chưa biết chơi thế nào") dải các bước bằng hình, đánh số – không chữ, con nhìn là làm theo được */
+const BI = {
+  to: ICON.crayon, cat: ICON.scissors, dan: ICON.glue, viet: ICON.pencil,
+  gap: '<svg class="ico" viewBox="0 0 40 40"><path d="M4 30 L14 10 L24 30 L34 10" fill="none" stroke="#333" stroke-width="2.6" stroke-dasharray="4 3"/><path d="M28 34 C 34 34, 37 30, 37 25" fill="none" stroke="#C8372D" stroke-width="2"/><path d="M34 23 L37 27 L40 23" fill="none" stroke="#C8372D" stroke-width="2"/></svg>',
+  que: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="13" r="10" fill="#FCE9B0" stroke="#333" stroke-width="2"/><circle cx="16" cy="11" r="1.6"/><circle cx="24" cy="11" r="1.6"/><path d="M15 16 Q20 20 25 16" fill="none" stroke="#333" stroke-width="1.6"/><rect x="18" y="23" width="4" height="16" fill="#E2B866" stroke="#333" stroke-width="1.4"/></svg>',
+  bang: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="24" r="11" fill="#FCE9B0" stroke="#333" stroke-width="2"/><path d="M8 18 C 14 12, 26 12, 32 18" fill="none" stroke="#2E8B80" stroke-width="4"/><circle cx="20" cy="9" r="6" fill="#fff" stroke="#333" stroke-width="1.6"/></svg>',
+  ghim: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#333" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#C8372D"/><path d="M20 20 L31 12" stroke="#333" stroke-width="2.4"/></svg>',
+  quay: '<svg class="ico" viewBox="0 0 40 40"><path d="M32 20 A12 12 0 1 1 26 9.6" fill="none" stroke="#2E8B80" stroke-width="3"/><path d="M22 5 L28 9 L23 14" fill="none" stroke="#2E8B80" stroke-width="3"/></svg>',
+  an: '<svg class="ico" viewBox="0 0 40 40"><path d="M14 4 L14 20 M8 14 L14 21 L20 14" fill="none" stroke="#C8372D" stroke-width="3"/><path d="M6 34 C 14 20, 26 20, 34 34" fill="none" stroke="#2E8B80" stroke-width="2.4" stroke-dasharray="3 3"/><circle cx="30" cy="30" r="4" fill="#7BC67E" stroke="#333" stroke-width="1.4"/></svg>',
+  mac: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="8" r="5" fill="#FCE9B0" stroke="#333" stroke-width="1.6"/><path d="M12 16 L28 16 L30 28 L10 28 Z" fill="#7CC4E8" stroke="#333" stroke-width="1.6"/><path d="M16 28 L16 38 M24 28 L24 38" stroke="#333" stroke-width="2"/></svg>',
+  giau: '<svg class="ico" viewBox="0 0 40 40"><circle cx="17" cy="17" r="10" fill="none" stroke="#333" stroke-width="2.6"/><path d="M24 24 L35 35" stroke="#333" stroke-width="4"/></svg>',
+  anh: '<svg class="ico" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="24" rx="3" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="20" cy="18" r="5" fill="none" stroke="#333" stroke-width="1.6"/><path d="M11 30 C 14 23, 26 23, 29 30" fill="none" stroke="#333" stroke-width="1.6"/></svg>',
+  dem: '<svg class="ico" viewBox="0 0 40 40"><text x="20" y="27" font-size="15" text-anchor="middle" font-weight="800" style="font-family:Arial">123</text></svg>',
+  noi: '<svg class="ico" viewBox="0 0 40 40"><path d="M6 8 H34 V26 H18 L10 33 V26 H6 Z" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="14" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="26" cy="17" r="2"/></svg>',
+  tick: '<svg class="ico" viewBox="0 0 40 40"><rect x="4" y="8" width="14" height="14" fill="none" stroke="#333" stroke-width="2"/><path d="M6 15 L10 19 L17 10" fill="none" stroke="#2E8B80" stroke-width="2.6"/><rect x="22" y="8" width="14" height="14" fill="none" stroke="#333" stroke-width="2"/><path d="M25 11 L33 19 M33 11 L25 19" stroke="#C8372D" stroke-width="2.6"/></svg>',
+};
+const BUOC = { matque: ['to', 'cat', 'que', 'noi'], mask: ['to', 'cat', 'bang', 'noi'], bag: ['to', 'cat', 'gap', 'dan', 'noi'], box: ['to', 'cat', 'gap', 'dan', 'noi'],
+  house: ['to', 'cat', 'dan', 'giau', 'noi'], plate: ['to', 'cat', 'dan', 'noi'], wheel: ['to', 'cat', 'ghim', 'quay', 'noi'], cover: ['to', 'anh'], count: ['to', 'dem', 'viet', 'noi'],
+  frog: ['to', 'cat', 'gap', 'dan', 'an'], doll: ['to', 'cat', 'gap', 'mac', 'noi'], invite: ['to', 'cat', 'gap', 'viet'] };
+const buoc = (S, extra) => { const L = (BUOC[S] || []).slice(); if (extra) L.splice(L.length - 1, 0, extra);
+  return `<div style="display:flex;justify-content:center;gap:2.5mm;margin:0 0 2.5mm">${L.map((k, i) => `<div style="display:flex;align-items:center;gap:1mm;border:.4mm solid #ddd;border-radius:3mm;padding:1mm 2mm">
+    <span style="width:6mm;height:6mm;border-radius:50%;background:#F2C14E;font-weight:800;font-size:10pt;display:inline-flex;align-items:center;justify-content:center">${i + 1}</span><span style="display:inline-block;width:10mm;height:10mm">${BI[k].replace('class="ico"', 'style="width:10mm;height:10mm"')}</span>
+    ${i < L.length - 1 ? '' : ''}</div>`).join('<span style="align-self:center;color:#bbb">›</span>')}</div>`; };
 /* chia câu dài thành nhiều dòng tô (không thu nhỏ chữ): mỗi dòng tối đa n ký tự, ngắt ở dấu cách */
 const dong = (t, n) => String(t).split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 function mau(c) {
+  /* (15/12, chị góp ý "tranh nhoè, nhiều trang, tốn giấy") MỖI THỦ CÔNG GỌN TRONG 1 TRANG A4: hình nền + thẻ cắt chung một trang.
+     Tranh thẻ từ gốc chỉ 360 px nên in tối đa ~45 mm (≈ 200 dpi) cho nét sắc; hướng dẫn cho cô chỉ hiện trên màn hình, không in. */
   const P = c.pieces || [], st = 'fill="#fff" stroke="#555" stroke-width="2.4"', ct = 'fill="#fff" stroke="#555" stroke-width="2.4" stroke-dasharray="9 6"';
   const tim = re => P.find(p => re.test(p.en)) || P[0] || {};
-  const say = (sz) => `<div style="text-align:center;margin-top:3mm"><div class="en" style="font-size:${sz || 22}pt">${esc(c.en)}</div><div class="zh" style="font-size:${sz || 22}pt;font-weight:700">${esc(c.zh)}</div></div>`;
-  const lab = (p, sz) => `<div class="en" style="font-size:${sz || 12}pt;line-height:1.1">${esc(p.en)}</div><div class="zh" style="font-size:${sz || 12}pt">${esc(p.zh)}</div>`;
-  const the = (list, cols, h, extra) => chunk(list, cols * Math.floor(250 / (h + 3))).forEach(ch => pg(`<div class="ph"><span>${tag('cut out')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div>
-    <div class="grid" style="grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${h}mm;gap:3mm">${ch.map(p => `<div class="cell cut" style="border-radius:4mm;position:relative">${extra ? extra(p) : ''}${img(p.line, `max-height:${h - 16}mm;max-width:92%`)}${lab(p, h > 50 ? 13 : 11)}</div>`).join('')}</div>`));
+  const say = (sz, mt) => `<div style="text-align:center;margin-top:${mt == null ? 3 : mt}mm"><span class="en" style="font-size:${sz || 20}pt;font-weight:700">${esc(c.en)}</span> <span class="zh" style="font-size:${sz || 20}pt;font-weight:700">${esc(c.zh)}</span></div>`;
+  const lab = (p, sz) => `<div class="en" style="font-size:${sz || 11}pt;line-height:1.1;font-weight:600">${esc(p.en)}</div><div class="zh" style="font-size:${sz || 11}pt">${esc(p.zh)}</div>`;
+  const MAX = 45;   // mm – cỡ in tối đa của tranh nét 360 px
+  const ph = (t) => `<div class="ph"><span>${tag(t)}</span></div>${buoc(c.shape, !LS && c.shape === 'plate' ? 'tick' : null)}`;
+  // lưới thẻ cắt: cột, chiều cao ô (mm); tranh không quá MAX
+  const cards = (list, cols, h, extra) => `<div class="grid" style="grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${h}mm;gap:2.5mm;margin-top:3mm">${list.map(p => `<div class="cell cut" style="border-radius:3mm;position:relative;padding:1.5mm">${extra ? extra(p) : ''}${img(p.line, `max-height:${Math.min(MAX, h - 13)}mm;max-width:${Math.min(MAX, 180 / cols - 6)}mm`)}${lab(p, h > 46 ? 11 : 10)}</div>`).join('')}</div>`;
   const S = c.shape;
-  if (S === 'matque') {   // 2 mặt tròn dán que
-    pg(`<div class="ph"><span>${tag('stick masks')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><div style="display:flex;flex-direction:column;align-items:center;gap:4mm">${P.slice(0, 2).map(p => `<div style="display:flex;align-items:center;gap:6mm">
-      <div class="cut" style="width:112mm;height:112mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">${img(p.line, 'max-height:86mm;max-width:90mm')}${lab(p, 14)}</div>
-      <div class="cut" style="width:12mm;height:100mm;border-radius:2mm;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div></div>`).join('')}</div>${say(20)}`); }
-  if (S === 'mask') {   // mặt nạ băng đô: mỗi con vật một hình tròn + dải băng đô
-    chunk(P, 4).forEach(ch => pg(`<div class="ph"><span>${tag('animal masks')}</span>${ICON.crayon}${ICON.scissors}</div><div class="grid" style="grid-template-columns:1fr 1fr;grid-auto-rows:122mm;gap:4mm">${ch.map(p => `<div class="cell"><div class="cut" style="width:100mm;height:100mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(p.line, 'max-height:84mm;max-width:84mm')}</div>${lab(p, 13)}</div>`).join('')}</div>`));
-    pg(`<div class="ph"><span>${tag('headbands')}</span>${ICON.scissors}${ICON.glue}</div>${[0, 1, 2, 3].map(() => `<div class="cut" style="height:30mm;margin:8mm 0;border-radius:3mm;display:flex;align-items:center;justify-content:center"><span style="font-size:20pt;color:#bbb">★ ★ ★ ★ ★ ★</span></div>`).join('')}${say(22)}`); }
-  if (S === 'bag') {
-    pg(`<div class="ph"><span>${tag('paper school bag')}</span>${ICON.crayon}${ICON.scissors}</div><svg viewBox="0 0 400 470" style="width:160mm;height:188mm;display:block;margin:2mm auto">
-      <path d="M150 70 C 150 10, 250 10, 250 70" fill="none" stroke="#555" stroke-width="10"/><rect x="40" y="70" width="320" height="380" rx="30" ${ct}/>
-      <path d="M40 200 L360 200" stroke="#999" stroke-width="2" stroke-dasharray="4 6"/><path d="M60 80 L340 80 L340 230 C 340 260, 60 260, 60 230 Z" ${st}/><rect x="185" y="225" width="30" height="40" rx="6" ${st}/>
-      <rect x="80" y="300" width="240" height="120" rx="14" fill="none" stroke="#bbb" stroke-width="2" stroke-dasharray="6 6"/></svg>${say(24)}`);
-    the(P, 3, 62); }
-  if (S === 'box') {
-    pg(`<div class="ph"><span>${tag('pencil box')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><svg viewBox="0 0 400 500" style="width:170mm;height:212mm;display:block;margin:2mm auto">
-      <rect x="110" y="150" width="180" height="200" fill="none" stroke="#555" stroke-width="2.4"/>${[[110, 70, 180, 80], [110, 350, 180, 80], [30, 150, 80, 200], [290, 150, 80, 200]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="9 6"/>`).join('')}
-      ${[[90, 70, 20, 80], [290, 70, 20, 80], [90, 350, 20, 80], [290, 350, 20, 80]].map(([x, y, w, h]) => `<path d="M${x} ${y} l${w} 0 l0 ${h} l-${w} 0 Z" fill="#eee" stroke="#555" stroke-width="1.6" stroke-dasharray="5 4"/>`).join('')}</svg>${say(22)}`);
-    the(P, 4, 46); }
-  if (S === 'house') {   // nhà nhiều phòng (Seedling: 3 phòng có nếp gấp)
-    const n = LS ? 4 : 3, rooms = P.filter(p => /room|kitchen/i.test(p.en)).slice(0, n);
-    pg(`<div class="ph"><span>${tag('paper house')}</span>${ICON.crayon}${ICON.glue}</div><svg viewBox="0 0 400 470" style="width:172mm;height:202mm;display:block;margin:0 auto">
-      <path d="M20 160 L200 20 L380 160 Z" ${st}/><rect x="20" y="160" width="360" height="300" ${st}/>
-      ${LS ? '<path d="M200 160 L200 460 M20 310 L380 310" stroke="#555" stroke-width="2.4"/>' : '<path d="M140 160 L140 460 M260 160 L260 460" stroke="#999" stroke-width="2" stroke-dasharray="8 6"/>'}
-      ${rooms.map((r, i) => `<text x="${80 + i * 120}" y="190" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(r.en)}</text>`).join('')}</svg>${say(22)}`);
-    the(P.filter(p => !rooms.includes(p)), 4, 48); }
-  if (S === 'plate') {
-    pg(`<div class="ph"><span>${tag('my plate')}</span>${ICON.crayon}${ICON.glue}</div><svg viewBox="0 0 400 400" style="width:180mm;height:180mm;display:block;margin:4mm auto"><circle cx="200" cy="200" r="190" ${st}/><circle cx="200" cy="200" r="140" fill="none" stroke="#999" stroke-width="2"/></svg>${say(24)}`);
-    the(P, 4, 50, LS ? null : () => `<div style="position:absolute;top:2mm;right:2mm;width:8mm;height:8mm;border:.5mm solid #555;border-radius:1mm"></div>`); }
+  if (S === 'matque') {   // 2 bộ mặt (2 con) trên 1 trang: mỗi mặt tròn 78 mm + que
+    const face = p => `<div class="cell"><div class="cut" style="width:78mm;height:78mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">${img(p.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}${lab(p, 13)}</div>
+      <div class="cut" style="width:9mm;height:34mm;border-radius:2mm;margin-top:1mm;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div></div>`;
+    pg(`${ph('stick masks', ICON.crayon, ICON.scissors, ICON.glue)}<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:220mm;border-bottom:0">${[0, 1].map(() => P.slice(0, 2).map(face).join('')).join('')}</div>${say(18, 1)}`); }
+  if (S === 'mask') {   // tối đa 6 con vật (vòng 56 mm) + 3 dải băng đô, 1 trang
+    const A = P.slice(0, 6);
+    pg(`${ph('animal masks', ICON.crayon, ICON.scissors)}<div class="grid" style="grid-template-columns:repeat(3,1fr);grid-auto-rows:64mm;gap:2mm">${A.map(p => `<div class="cell"><div class="cut" style="width:58mm;height:58mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(p.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}</div>${lab(p, 11)}</div>`).join('')}</div>
+      ${[0, 1, 2].map(() => `<div class="cut" style="height:20mm;margin:2.5mm 0;border-radius:3mm;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:16pt">★ ★ ★ ★ ★ ★ ★ ★</div>`).join('')}${say(18, 2)}`); }
+  if (S === 'bag' || S === 'box' || S === 'plate' || S === 'house') {   // hình nền (≈ 150 mm) + thẻ cắt bên dưới, chung 1 trang
+    const n = P.length, cols = n > 8 ? 6 : n > 4 ? 5 : 4, rows = Math.max(1, Math.ceil(n / cols)), ty = S === 'plate' ? 1 : 0.75;
+    // (15/12) hình nền rộng tối đa 186 mm; phần cao còn lại chia hết cho thẻ cắt (không để nửa trang trống)
+    const hb = Math.min(150, 186 * ty), ch = Math.max(40, Math.min(75, (248 - hb - 16) / rows - 2.5));
+    let base = '', rest = P;
+    if (S === 'bag') base = `<svg viewBox="0 0 400 300" style="height:${hb}mm;max-width:186mm;display:block;margin:0 auto"><path d="M150 50 C 150 4, 250 4, 250 50" fill="none" stroke="#555" stroke-width="9"/><rect x="40" y="50" width="320" height="244" rx="26" ${ct}/><path d="M60 58 L340 58 L340 150 C 340 172, 60 172, 60 150 Z" ${st}/><rect x="185" y="146" width="30" height="34" rx="6" ${st}/></svg>`;
+    if (S === 'box') base = `<svg viewBox="0 0 400 300" style="height:${hb}mm;max-width:186mm;display:block;margin:0 auto"><rect x="100" y="80" width="200" height="140" fill="none" stroke="#555" stroke-width="2.4"/>${[[100, 10, 200, 70], [100, 220, 200, 70], [30, 80, 70, 140], [300, 80, 70, 140]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${ct}/>`).join('')}${[[82, 10], [300, 10], [82, 220], [300, 220]].map(([x, y]) => `<rect x="${x}" y="${y}" width="18" height="70" fill="#eee" stroke="#555" stroke-width="1.4" stroke-dasharray="5 4"/>`).join('')}</svg>`;
+    if (S === 'plate') base = `<svg viewBox="0 0 400 400" style="height:${hb}mm;display:block;margin:0 auto"><circle cx="200" cy="200" r="194" ${st}/><circle cx="200" cy="200" r="150" fill="none" stroke="#999" stroke-width="2"/></svg>`;
+    if (S === 'house') { const k = LS ? 4 : 3, rooms = P.filter(p => /room|kitchen/i.test(p.en)).slice(0, k); rest = P.filter(p => !rooms.includes(p));
+      base = `<svg viewBox="0 0 400 300" style="height:${hb}mm;max-width:186mm;display:block;margin:0 auto"><path d="M10 100 L200 6 L390 100 Z" ${st}/><rect x="10" y="100" width="380" height="196" ${st}/>
+        ${LS ? '<path d="M200 100 L200 296 M10 198 L390 198" stroke="#555" stroke-width="2.4"/>' : '<path d="M136.7 100 L136.7 296 M263.3 100 L263.3 296" stroke="#999" stroke-width="2" stroke-dasharray="8 6"/>'}
+        ${rooms.map((r, i) => `<text x="${73 + i * 126.7}" y="124" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(r.en)}</text>`).join('')}</svg>`; }
+    const tick = !LS && S === 'plate' ? () => `<div style="position:absolute;top:1.5mm;right:1.5mm;width:6mm;height:6mm;border:.5mm solid #555;border-radius:1mm"></div>` : null;
+    pg(`${ph(S === 'house' ? 'paper house' : S === 'plate' ? 'my plate' : S === 'box' ? 'pencil box' : 'paper school bag', ICON.crayon, ICON.scissors, ICON.glue)}${base}${say(18, 1)}${cards(rest, Math.max(cols, Math.min(6, rest.length)), ch, tick)}`); }
   if (S === 'wheel') {
     const W = P.slice(0, 6), n = W.length || 1, R = 190;
     const sec = W.map((p, i) => { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
-      const x0 = 200 + R * Math.cos(a0), y0 = 200 + R * Math.sin(a0), x1 = 200 + R * Math.cos(a1), y1 = 200 + R * Math.sin(a1), cx = 200 + 120 * Math.cos(am), cy = 200 + 120 * Math.sin(am);
-      return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="#fff" stroke="#555" stroke-width="2.4"/><image href="${esc(src(p.line))}" x="${(cx - 42).toFixed(1)}" y="${(cy - 50).toFixed(1)}" width="84" height="76"/>
-        <text x="${cx.toFixed(1)}" y="${(cy + 42).toFixed(1)}" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(p.en)}</text>`; }).join('');
-    pg(`<div class="ph"><span>${tag('weather wheel')}</span>${ICON.crayon}${ICON.scissors}</div><svg viewBox="0 0 400 400" style="width:185mm;height:185mm;display:block;margin:2mm auto">${sec}<circle cx="200" cy="200" r="8" fill="#555"/></svg>
-      <div style="display:flex;justify-content:center;gap:10mm;align-items:center"><svg viewBox="0 0 200 60" style="width:80mm"><path d="M10 22 L140 22 L140 6 L192 30 L140 54 L140 38 L10 38 Z" ${ct}/><circle cx="30" cy="30" r="4" fill="#555"/></svg>${say(20)}</div>`); }
-  if (S === 'cover') {   // bìa album: cầu vồng các màu, tên màu dưới mỗi vòng
-    const C = P.slice(0, 7);
-    pg(`<div class="ph"><span>${tag('album cover')}</span>${ICON.crayon}</div><svg viewBox="0 0 400 230" style="width:186mm;display:block;margin:6mm auto">${C.map((p, i) => `<path d="M${20 + i * 22} 220 A${180 - i * 22} ${180 - i * 22} 0 0 1 ${380 - i * 22} 220" fill="none" stroke="#555" stroke-width="2"/>`).join('')}</svg>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4mm;margin:4mm 0">${C.map(p => `<div class="cell" style="width:24mm"><div style="width:16mm;height:16mm;border:.5mm solid #555;border-radius:50%"></div>${lab(p, 12)}</div>`).join('')}</div>
-      <div style="height:62mm;border:1mm solid #F2C14E;border-radius:6mm;margin:4mm 20mm"></div>${say(26)}`); }
+      const x0 = 200 + R * Math.cos(a0), y0 = 200 + R * Math.sin(a0), x1 = 200 + R * Math.cos(a1), y1 = 200 + R * Math.sin(a1), cx = 200 + 118 * Math.cos(am), cy = 200 + 118 * Math.sin(am);
+      return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="#fff" stroke="#555" stroke-width="2.4"/><image href="${esc(src(p.line))}" x="${(cx - 40).toFixed(1)}" y="${(cy - 48).toFixed(1)}" width="80" height="72"/>
+        <text x="${cx.toFixed(1)}" y="${(cy + 40).toFixed(1)}" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(p.en)}</text>`; }).join('');
+    pg(`${ph('weather wheel', ICON.crayon, ICON.scissors)}<svg viewBox="0 0 400 400" style="width:166mm;height:166mm;display:block;margin:1mm auto">${sec}<circle cx="200" cy="200" r="8" fill="#555"/></svg>
+      <div style="display:flex;justify-content:center;gap:8mm;align-items:center;margin-top:4mm"><svg viewBox="0 0 200 60" style="width:70mm">${'<path d="M10 22 L140 22 L140 6 L192 30 L140 54 L140 38 L10 38 Z" ' + ct + '/><circle cx="30" cy="30" r="4" fill="#555"/>'}</svg>${say(18, 0)}</div>`); }
+  if (S === 'cover') {   // bìa album: cầu vồng + chấm màu có tên, ô dán ảnh
+    const C = P.slice(0, 8);
+    pg(`${ph('album cover', ICON.crayon)}<svg viewBox="0 0 400 214" style="width:180mm;display:block;margin:4mm auto">${C.map((p, i) => `<path d="M${14 + i * 20} 210 A${186 - i * 20} ${186 - i * 20} 0 0 1 ${386 - i * 20} 210" fill="none" stroke="#555" stroke-width="2"/>`).join('')}</svg>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:3mm;margin:3mm 0">${C.map(p => `<div class="cell" style="width:21mm"><div style="width:14mm;height:14mm;border:.5mm solid #555;border-radius:50%"></div>${lab(p, 10)}</div>`).join('')}</div>
+      <div style="height:64mm;border:1mm solid #F2C14E;border-radius:6mm;margin:3mm 24mm"></div>${say(22, 4)}`); }
   if (S === 'count') {   // trang cuối album: 10 cái bánh để tô, đếm, viết số
     const k = tim(/cake/i);
-    pg(`<div class="ph"><span>${tag('party page')}</span>${ICON.crayon}${ICON.pencil}</div><div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,44mm);margin-top:4mm">${Array.from({ length: 10 }, () => `<div class="cell">${img(k.line, 'max-height:40mm;max-width:34mm')}</div>`).join('')}</div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:8mm;margin-top:4mm">${img(c.kid, 'max-height:96mm')}<div>${say(24)}<div style="display:flex;justify-content:center;margin-top:6mm"><div style="width:30mm;height:30mm;border:.8mm solid #555;border-radius:4mm"></div></div></div></div>`); }
-  if (S === 'frog') {   // ếch nhảy: thân ếch dán lên lò xo giấy gấp đàn xếp
+    pg(`${ph('party page', ICON.crayon, ICON.pencil)}<div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,42mm);margin-top:4mm">${Array.from({ length: 10 }, () => `<div class="cell">${img(k.line, 'max-height:38mm;max-width:33mm')}</div>`).join('')}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8mm;margin-top:6mm">${img(c.kid, 'max-height:96mm')}<div>${say(22)}<div style="display:flex;justify-content:center;margin-top:6mm"><div style="width:30mm;height:30mm;border:.8mm solid #555;border-radius:4mm"></div></div></div></div>`); }
+  if (S === 'frog') {   // ếch nhảy: 4 ếch (2 con mỗi trang) + 4 lò xo gấp đàn xếp
     const f = tim(/frog/i);
-    pg(`<div class="ph"><span>${tag('jumping frog')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><div style="display:flex;justify-content:center;gap:8mm">${[0, 1].map(() => `<div class="cut" style="width:86mm;height:86mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(f.line, 'max-height:70mm;max-width:70mm')}</div>`).join('')}</div>
-      <div style="display:flex;justify-content:center;gap:12mm;margin-top:8mm">${[0, 1].map(() => `<svg viewBox="0 0 60 240" style="width:22mm;height:88mm"><rect x="2" y="2" width="56" height="236" ${ct}/>${[48, 96, 144, 192].map((y, i) => `<path d="M2 ${y} L58 ${y}" stroke="${i % 2 ? '#C8372D' : '#2E8B80'}" stroke-width="2" stroke-dasharray="4 4"/>`).join('')}</svg>`).join('')}</div>${say(26)}`); }
-  if (S === 'doll') {   // búp bê giấy: thân búp bê + quần áo có mấu gấp
-    pg(`<div class="ph"><span>${tag('paper doll')}</span>${ICON.crayon}${ICON.scissors}</div><div class="cell" style="height:230mm"><div class="cut" style="border-radius:8mm;padding:4mm">${img(c.kid, 'max-height:210mm')}</div></div>${say(22)}`);
-    the(P, 3, 70, () => `<div style="position:absolute;top:-1mm;left:42%;width:10mm;height:5mm;border:.4mm dashed #888;border-bottom:0;background:#eee"></div>`); }
-  if (S === 'invite') {   // thiệp gấp đôi: mặt ngoài tranh + câu, mặt trong đồng hồ để vẽ kim + dòng kẻ
-    const k = tim(/party|cake|balloon/i), fold = 'border-left:.6mm dashed #999';
-    pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%"><div class="cell" style="justify-content:flex-end;padding-bottom:14mm"><div style="display:flex;align-items:flex-end;gap:3mm"><span class="en" style="font-size:18pt">From:</span><span style="border-bottom:.5mm solid #333;width:80mm;height:10mm;display:inline-block"></span></div></div>
-      <div class="cell" style="${fold}">${img(k.line, 'max-height:120mm;max-width:120mm')}${say(24)}</div></div>`, true);
-    pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%"><div class="cell"><svg viewBox="0 0 300 300" style="width:120mm;height:120mm"><circle cx="150" cy="150" r="140" fill="#fff" stroke="#555" stroke-width="4"/>${Array.from({ length: 12 }, (_, i) => { const a = (i + 1) / 12 * 2 * Math.PI - Math.PI / 2; return `<text x="${(150 + 112 * Math.cos(a)).toFixed(1)}" y="${(160 + 112 * Math.sin(a)).toFixed(1)}" font-size="28" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${i + 1}</text>`; }).join('')}<circle cx="150" cy="150" r="7" fill="#555"/></svg>${ICON.pencil}</div>
-      <div class="cell" style="${fold};align-items:flex-start;padding-left:8mm">${ICON.pencil}${dong(c.en, 18).map(t => guide(esc(t), 125)).join('')}${guide('', 125)}<div class="zh" style="font-size:26pt;font-weight:700;margin-top:8mm">${esc(c.zh)}</div></div></div>`, true); }
+    pg(`${ph('jumping frog', ICON.crayon, ICON.scissors, ICON.glue)}<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:228mm">${[0, 1, 2, 3].map(() => `<div style="display:flex;align-items:center;justify-content:center;gap:4mm">
+      <div class="cut" style="width:62mm;height:62mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(f.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}</div>
+      <svg viewBox="0 0 50 240" style="width:15mm;height:72mm"><rect x="2" y="2" width="46" height="236" ${ct}/>${[48, 96, 144, 192].map((y, i) => `<path d="M2 ${y} L48 ${y}" stroke="${i % 2 ? '#C8372D' : '#2E8B80'}" stroke-width="2" stroke-dasharray="4 4"/>`).join('')}</svg></div>`).join('')}</div>${say(18, 0)}`); }
+  if (S === 'doll') {   // búp bê bên trái, quần áo có mấu gấp bên phải – 1 trang
+    const tab = () => `<div style="position:absolute;top:-1mm;left:40%;width:8mm;height:4mm;border:.4mm dashed #888;border-bottom:0;background:#eee"></div>`;
+    pg(`${ph('paper doll', ICON.crayon, ICON.scissors)}<div style="display:grid;grid-template-columns:78mm 1fr;gap:4mm;height:230mm"><div class="cell"><div class="cut" style="border-radius:6mm;padding:3mm">${img(c.kid, 'max-height:150mm;max-width:68mm')}</div>${say(14)}</div>
+      <div>${cards(P.slice(0, 8), 2, 54, tab)}</div></div>`); }
+  if (S === 'invite') {   // 2 thiệp mỗi trang A4 (1 mặt in): cắt đôi, gấp đôi – mặt trước tranh + câu, mặt sau đồng hồ vẽ kim + dòng tô
+    const k = tim(/party|cake|balloon/i);
+    const clock = `<svg viewBox="0 0 300 300" style="width:62mm;height:62mm"><circle cx="150" cy="150" r="140" fill="#fff" stroke="#555" stroke-width="4"/>${Array.from({ length: 12 }, (_, i) => { const a = (i + 1) / 12 * 2 * Math.PI - Math.PI / 2; return `<text x="${(150 + 112 * Math.cos(a)).toFixed(1)}" y="${(160 + 112 * Math.sin(a)).toFixed(1)}" font-size="28" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${i + 1}</text>`; }).join('')}<circle cx="150" cy="150" r="7" fill="#555"/></svg>`;
+    const one = `<div class="cut" style="display:grid;grid-template-columns:1fr 1fr;height:114mm;border-radius:4mm"><div class="cell">${img(k.line, `max-height:${MAX + 15}mm;max-width:80mm`)}${say(15)}</div>
+      <div class="cell" style="border-left:.6mm dashed #999;align-items:flex-start;padding-left:4mm">${clock}${dong(c.en, 18).map(t => guide(esc(t), 82)).join('')}<div style="display:flex;align-items:flex-end;gap:2mm;margin-top:3mm"><span class="en" style="font-size:12pt">From:</span><span style="border-bottom:.5mm solid #333;width:52mm;height:7mm;display:inline-block"></span></div></div></div>`;
+    pg(`${ph('party invitation', ICON.crayon, ICON.scissors, ICON.pencil)}${one}<div style="height:4mm"></div>${one}`); }
 }
 
 function reader(r, u) {
@@ -291,11 +314,19 @@ const sw = c => `<svg viewBox="0 0 60 22" style="width:15mm;height:5.5mm;vertica
 const anh = (p, st) => p ? img(p, st) : `<div style="border:.6mm dashed #bbb;border-radius:4mm;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:11pt">(tranh tô mới · chờ vẽ)</div>`;
 const DICE = n => { const P = { 1: [[20, 20]], 2: [[10, 10], [30, 30]], 3: [[10, 10], [20, 20], [30, 30]], 4: [[10, 10], [30, 10], [10, 30], [30, 30]], 5: [[10, 10], [30, 10], [20, 20], [10, 30], [30, 30]], 6: [[10, 10], [30, 10], [10, 20], [30, 20], [10, 30], [30, 30]] }[n];
   return `<svg viewBox="0 0 40 40" style="width:11mm;height:11mm"><rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="#fff" stroke="#333" stroke-width="2"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="#333"/>`).join('')}</svg>`; };
-const TITLE = { 'doc-to': 'Read and colour', ma: 'Colour by code', xucxac: 'Roll and colour', ispy: 'Find, count and colour', banhxe: 'Colour, cut and spin', vehinh: 'Draw with me', vemat: 'Draw the face' };
-const TICON = { 'doc-to': 'crayon', ma: 'crayon', xucxac: 'crayon', ispy: 'crayon', banhxe: 'scissors', vehinh: 'pencil', vemat: 'pencil' };
+const TITLE = { 'the-to': 'Read and colour', 'the-ma': 'Colour by code', 'doc-to': 'Read and colour', ma: 'Colour by code', xucxac: 'Roll and colour', ispy: 'Find, count and colour', banhxe: 'Colour, cut and spin', vehinh: 'Draw with me', vemat: 'Draw the face' };
+const TICON = { 'the-to': 'crayon', 'the-ma': 'crayon', 'doc-to': 'crayon', ma: 'crayon', xucxac: 'crayon', ispy: 'crayon', banhxe: 'scissors', vehinh: 'pencil', vemat: 'pencil' };
 function toMau(t, h) {   // h = chiều cao vùng (mm)
   const lab = `<div class="lab">${ICON[TICON[t.kind]]} ${TITLE[t.kind]}</div>`;
   const H2 = h - 10;
+  /* (15/12, chị góp ý mục Colour cũ "khó hiểu, chưa có key màu") tô theo lệnh bằng tranh thẻ từ của buổi (tranh gốc nhỏ nên in ≤ 45 mm):
+     the-to: mỗi tranh có tên + ô màu (đọc và tô); the-ma: bảng mã màu ở trên, tranh bên dưới không ghi tên – con đọc mã, tìm tranh, tô */
+  if (t.kind === 'the-to' || t.kind === 'the-ma') { const n = t.items.length, cols = n > 4 ? 3 : n, rows = Math.ceil(n / cols), ma = t.kind === 'the-ma';
+    const keyH = ma ? 14 : 0, cellH = (H2 - keyH - 2) / rows, im = Math.min(45, cellH - (ma ? 6 : 15));
+    const order = ma ? t.items.map((x, i) => [((i * 7 + 3) % n), x]).sort((a, b) => a[0] - b[0]).map(a => a[1]) : t.items;
+    return `<div class="sec">${lab}${ma ? `<div style="display:flex;flex-wrap:wrap;gap:2mm 5mm;justify-content:center;border:.4mm solid #ddd;border-radius:3mm;padding:1.5mm 2mm;margin-bottom:2mm">${t.items.map(l => `<span style="display:inline-flex;align-items:center;gap:1.5mm"><span class="en" style="font-size:12pt;font-weight:700">${esc(l.en)}</span> = ${sw(l.col)}</span>`).join('')}</div>` : ''}
+      <div style="display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},${cellH.toFixed(1)}mm);gap:0 2mm">${order.map(x => `<div class="cell" style="border:.3mm solid #eee;border-radius:3mm">${img(x.line, `max-height:${im.toFixed(0)}mm;max-width:${Math.min(45, 180 / cols - 8)}mm`)}
+        ${ma ? '' : `<div style="display:flex;align-items:center;gap:2mm;margin-top:1.5mm"><span class="en" style="font-size:12pt">${esc(x.en)}</span>${sw(x.col)}</div>`}</div>`).join('')}</div></div>`; }
   if (t.kind === 'doc-to' || t.kind === 'ma') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:1fr ${t.kind === 'ma' ? 52 : 70}mm;gap:4mm;height:${H2}mm;align-items:center">
       <div class="cell" style="height:${H2}mm">${anh(t.img, `max-height:${H2 - 2}mm`)}</div>
       <div style="display:flex;flex-direction:column;gap:${t.kind === 'ma' ? 3 : 4}mm">${t.kind === 'ma' ? '<div style="font-weight:800;font-size:12pt;border-bottom:.4mm solid #ddd;padding-bottom:1mm">Colour key</div>' : ''}
@@ -391,7 +422,7 @@ function wb(s) {
     <div class="sec"><div class="lab">${ICON.pencil} Trace and write.</div>${e.words.map(x => `<div style="display:grid;grid-template-columns:28mm 1fr;gap:3mm;align-items:center;margin-bottom:3mm"><div class="cell" style="height:26mm;border:.3mm solid #eee;border-radius:3mm">${x.img ? img(x.img, 'max-height:24mm') : ''}</div>
       <div>${guide(x.w.length > 7 ? esc(x.w) : esc(x.w) + '\u2003\u2003' + esc(x.w))}${guide('')}</div></div>`).join('')}</div>
     <div class="sec"><div class="lab">${ICON.tick} Look and read. Tick ✓ or cross ✗.</div>${e.tick.map((t, i) => `<div style="display:grid;grid-template-columns:42mm 1fr 22mm;gap:4mm;align-items:center;border-bottom:.3mm solid #eee;padding:2mm 0">
-      <div class="cell" style="height:36mm">${img(t.img || t.line, 'max-height:35mm;border-radius:2mm')}</div><div class="en" style="font-size:16pt;font-weight:600">${i + 1}. ${esc(t.en)}</div><div><span class="box">✓</span> <span class="box">✗</span></div></div>`).join('')}</div>`);
+      <div class="cell" style="height:31mm">${img(t.img || t.line, 'max-height:30mm;border-radius:2mm')}</div><div class="en" style="font-size:16pt;font-weight:600">${i + 1}. ${esc(t.en)}</div><div><span class="box">✓</span> <span class="box">✗</span></div></div>`).join('')}</div>`);
   if (w.to) pg(`${head(tag('Session ' + s.n) + ' · Colour', esc(u.name))}${toMau(w.to, 240)}`);
   pg(`${head(tag('Session ' + s.n) + ' · 中文', esc(u.name))}
     <div class="sec"><div class="lab">${ICON.pencil} <span class="zh">描一描，写一写</span></div>${z.chars.map(ch => { const n = ((H.hz || {})[ch] || []).length; return `<div style="margin-bottom:4mm">

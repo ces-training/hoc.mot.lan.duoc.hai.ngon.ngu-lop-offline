@@ -328,7 +328,7 @@ for L, (lv, C) in LV.items():
                 ew = [w['w'] for w in S['wb']['en']['words']]; zc = S['wb']['zh']['chars']
             else:
                 wb = Lp.get('wb', ['', ''])
-                ew = [x.strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', wb[0])) if x.strip()]
+                ew = [x.split('=')[0].strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', wb[0])) if x.split('=')[0].strip()]   # "candy = sweets" → candy
                 zc = HAN.findall(wb[1] if len(wb) > 1 and not wb[1].startswith('(') else '')
             if not ew or not zc:   # buổi ôn trong unit: lấy lại từ, chữ của các buổi trước
                 prev = [x for x in sorted(sess.values(), key=lambda s: s['n']) if x['unit'] == uk and x['n'] < k]
@@ -523,8 +523,39 @@ for L, (lv, C) in LV.items():
         S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
         chon(S, U, k, uk, sw, lines, Lp)
         sess[k] = S
+    # (15/12) buổi chưa có phiếu tô riêng: tô theo lệnh màu bằng tranh thẻ từ của buổi (thay mục Colour tranh cảnh cũ – chị chê "khó hiểu,
+    # chưa có key màu"). Buổi lẻ: đọc và tô (tên + ô màu dưới tranh); buổi chẵn: tô theo mã (bảng mã ở trên, tranh không ghi tên).
+    TU_NHIEN = {'frog': 'green', 'duck': 'yellow', 'banana': 'yellow', 'apple': 'red', 'sun': 'yellow', 'sunny': 'yellow', 'tree': 'green', 'grass': 'green',
+                'fish': 'orange', 'orange': 'orange', 'cloudy': 'blue', 'rainy': 'blue', 'snowy': 'blue', 'bread': 'brown', 'horse': 'brown', 'bear': 'brown',
+                'red': 'red', 'yellow': 'yellow', 'blue': 'blue', 'green': 'green', 'pink': 'pink', 'purple': 'purple', 'brown': 'brown', 'black': 'black'}
+    DONG_TU = {'run', 'jump', 'swim', 'fly', 'walk', 'eat', 'drink', 'sing', 'dance', 'read', 'write', 'draw', 'play', 'clap', 'stamp', 'touch', 'open',
+               'close', 'go', 'come', 'sit', 'stand', 'cross', 'wear', 'hop', 'meet', 'wave', 'count', 'use', 'pick up', 'listen', 'look', 'say', 'sleep', 'cry', 'smile'}   # tô màu cho đồ vật, con vật, người – không tô "swim" màu hồng
+    MAU_TU = {'red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'brown', 'black', 'white', 'grey', 'gray', 'rainbow', 'colour', 'gold', 'silver'}
+    BO_TO = {'wow', 'love', 'number', 'family', 'how old', 'like', 'long', 'short', 'tall', 'big', 'small', 'fun', "it's fun", 'make a line', 'flat', 'board',
+             'hooray', 'people', 'person', 'person / people', 'ten people', 'drop', 'tail', 'wing', 'hot', 'cold', 'go home', 'birthday', 'toy', 'letter',
+             'body', 'hair', 'food', 'feel', 'excited', 'angry', 'tired', 'class', 'kids', 'year', 'nice', 'again', 'number', 'park', 'town', 'the first of june'}
+    def ve_duoc(e):   # đồ vật, con vật, người, số – tô màu được; bỏ từ trừu tượng, hành động, câu, tên màu (tô "white" màu hồng gây rối)
+        l = e.lower().strip()
+        return (re.fullmatch(r"[a-z]+( [a-z]+)?", l) is not None and not re.match(r'(a|an|the|i|my|your) ', l) and l not in DONG_TU and l not in BO_TO and l not in MAU_TU and l not in STOP
+                and not re.search(r'\b(sunday|monday|tuesday|wednesday|thursday|friday|saturday|take|pick|bounce|make|go|come)\b', l))
+    VONG = ['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'brown']
+    def to_the(x):
+        U = next(u for u in HLD['units'] if u['key'] == x['unit'])
+        ws = [w for w in (x.get('words') or []) + U['words'] if has_pic(w['img']) and w.get('line') and not la_canh(w['img']) and w['en'].lower() not in STOP and ve_duoc(w['en'])]
+        k = 6 if L == 'SD' else 4
+        if len(uniq(ws)) < k:   # unit ít đồ vật vẽ được (gia đình, màu sắc…): lấy thêm tranh đồ vật của unit khác (unit trước ưu tiên)
+            khac_u = sorted([u for u in HLD['units'] if u['key'] not in (x['unit'], 'on')], key=lambda u: (int(u['key']) > int(x['unit']), abs(int(u['key']) - int(x['unit']))))
+            ws = ws + [w for u in khac_u for w in u['words'] if has_pic(w['img']) and w.get('line') and not la_canh(w['img']) and ve_duoc(w['en'])]
+        chon_ = khac_nhau(uniq(ws), k)[:k]
+        if len(chon_) < 3: return None
+        dung, out = set(), []
+        for i, w in enumerate(chon_):
+            c = TU_NHIEN.get(w['en'].lower())
+            if not c or c in dung: c = next(v for v in VONG[(x['n'] + i) % len(VONG):] + VONG if v not in dung)
+            dung.add(c); out.append({'en': w['en'], 'line': w['line'], 'col': c})
+        return {'kind': 'the-to' if x['n'] % 2 else 'the-ma', 'items': out}
     for n, x in sess.items():
-        t = to_cua(L, n)
+        t = to_cua(L, n) or to_the(x)
         if t: x['wb']['to'] = t
         else: x['wb'].pop('to', None)
     HLD['sessions'] = [sess[n] for n in sorted(sess)]
