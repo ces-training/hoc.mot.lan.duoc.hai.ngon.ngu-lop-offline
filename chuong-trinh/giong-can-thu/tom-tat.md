@@ -2,12 +2,11 @@
 
 Quy tắc (chị chốt 12/11/2026): ghi lại mọi câu cần thu giọng, **chưa gửi thu**; khi đủ kế hoạch 12 unit thì gửi thu một lần theo batch.
 
-Tổng: **1957 câu** · tiếng Anh 928 · lời cô tiếng Việt 64 · tiếng Trung 965
+Tổng: **1918 câu** · tiếng Anh 910 · lời cô tiếng Việt 64 · tiếng Trung 944
 
 | Nguồn | Tiếng | Số câu |
 |---|---|---|
-| buoi/giong-thieu.json | en | 40 |
-| buoi/giong-thieu.json | zh | 46 |
+| buoi/giong-thieu.json | zh | 1 |
 | chuong-trinh/giong_thieu_thu_lai_zh.json | zh | 10 |
 | little-seed/giong_thieu.json | en | 408 |
 | little-seed/giong_thieu.json | zh | 414 |

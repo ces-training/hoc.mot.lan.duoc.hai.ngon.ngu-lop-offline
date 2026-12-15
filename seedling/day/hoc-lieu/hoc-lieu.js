@@ -149,6 +149,7 @@ function craft(u) {
     <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5mm;height:240mm;margin-top:3mm">${c.slots.map(([en, zh]) => `<div style="border:1mm solid #F2C14E;border-radius:5mm;display:flex;flex-direction:column;padding:3mm">
     <div style="flex:1;border:.5mm dashed #bbb;border-radius:3mm"></div><div style="text-align:center;margin-top:2mm"><span class="en" style="font-size:14pt">He / She is my ${esc(en)}.</span><br><span class="zh" style="font-size:14pt">他 / 她是我${esc(zh)}。</span></div></div>`).join('')}</div>`);  if (c.kind === 'robot') robot(c);
   if (c.kind === 'card') bcard(c);
+  if (c.kind === 'mau') mau(c);
 }
 
 /* Robo giấy (LS Unit 4): trang 1 thân Robo để tô và dán, trang 2 các chi tiết cắt sẵn (nhãn lấy đúng thẻ từ của unit) */
@@ -196,6 +197,78 @@ function bcard(c) {
       <div style="margin-top:2mm">${ICON.crayon}</div></div>
     <div class="cell" style="${fold};align-items:flex-start;padding-left:8mm">${ICON.pencil}${guide('Happy birthday!', 125)}${guide('', 125)}${guide('', 125)}
       <div class="zh" style="font-size:30pt;font-weight:700;margin-top:8mm">生日快乐！</div></div></div>`, true);
+}
+
+/* Thủ công U5–12 (15/12): khuôn chung theo hình (shape) – hình nền để tô + thẻ cắt dán lấy tranh nét của thẻ từ unit.
+   Câu in chỉ là câu đã duyệt của web dạy (c.en / c.zh) và tên thẻ từ; không thêm chữ tiếng Việt trên đồ của con. */
+/* chia câu dài thành nhiều dòng tô (không thu nhỏ chữ): mỗi dòng tối đa n ký tự, ngắt ở dấu cách */
+const dong = (t, n) => String(t).split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= n) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
+function mau(c) {
+  const P = c.pieces || [], st = 'fill="#fff" stroke="#555" stroke-width="2.4"', ct = 'fill="#fff" stroke="#555" stroke-width="2.4" stroke-dasharray="9 6"';
+  const tim = re => P.find(p => re.test(p.en)) || P[0] || {};
+  const say = (sz) => `<div style="text-align:center;margin-top:3mm"><div class="en" style="font-size:${sz || 22}pt">${esc(c.en)}</div><div class="zh" style="font-size:${sz || 22}pt;font-weight:700">${esc(c.zh)}</div></div>`;
+  const lab = (p, sz) => `<div class="en" style="font-size:${sz || 12}pt;line-height:1.1">${esc(p.en)}</div><div class="zh" style="font-size:${sz || 12}pt">${esc(p.zh)}</div>`;
+  const the = (list, cols, h, extra) => chunk(list, cols * Math.floor(250 / (h + 3))).forEach(ch => pg(`<div class="ph"><span>${tag('cut out')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div>
+    <div class="grid" style="grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${h}mm;gap:3mm">${ch.map(p => `<div class="cell cut" style="border-radius:4mm;position:relative">${extra ? extra(p) : ''}${img(p.line, `max-height:${h - 16}mm;max-width:92%`)}${lab(p, h > 50 ? 13 : 11)}</div>`).join('')}</div>`));
+  const S = c.shape;
+  if (S === 'matque') {   // 2 mặt tròn dán que
+    pg(`<div class="ph"><span>${tag('stick masks')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><div style="display:flex;flex-direction:column;align-items:center;gap:4mm">${P.slice(0, 2).map(p => `<div style="display:flex;align-items:center;gap:6mm">
+      <div class="cut" style="width:112mm;height:112mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">${img(p.line, 'max-height:86mm;max-width:90mm')}${lab(p, 14)}</div>
+      <div class="cut" style="width:12mm;height:100mm;border-radius:2mm;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div></div>`).join('')}</div>${say(20)}`); }
+  if (S === 'mask') {   // mặt nạ băng đô: mỗi con vật một hình tròn + dải băng đô
+    chunk(P, 4).forEach(ch => pg(`<div class="ph"><span>${tag('animal masks')}</span>${ICON.crayon}${ICON.scissors}</div><div class="grid" style="grid-template-columns:1fr 1fr;grid-auto-rows:122mm;gap:4mm">${ch.map(p => `<div class="cell"><div class="cut" style="width:100mm;height:100mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(p.line, 'max-height:84mm;max-width:84mm')}</div>${lab(p, 13)}</div>`).join('')}</div>`));
+    pg(`<div class="ph"><span>${tag('headbands')}</span>${ICON.scissors}${ICON.glue}</div>${[0, 1, 2, 3].map(() => `<div class="cut" style="height:30mm;margin:8mm 0;border-radius:3mm;display:flex;align-items:center;justify-content:center"><span style="font-size:20pt;color:#bbb">★ ★ ★ ★ ★ ★</span></div>`).join('')}${say(22)}`); }
+  if (S === 'bag') {
+    pg(`<div class="ph"><span>${tag('paper school bag')}</span>${ICON.crayon}${ICON.scissors}</div><svg viewBox="0 0 400 470" style="width:160mm;height:188mm;display:block;margin:2mm auto">
+      <path d="M150 70 C 150 10, 250 10, 250 70" fill="none" stroke="#555" stroke-width="10"/><rect x="40" y="70" width="320" height="380" rx="30" ${ct}/>
+      <path d="M40 200 L360 200" stroke="#999" stroke-width="2" stroke-dasharray="4 6"/><path d="M60 80 L340 80 L340 230 C 340 260, 60 260, 60 230 Z" ${st}/><rect x="185" y="225" width="30" height="40" rx="6" ${st}/>
+      <rect x="80" y="300" width="240" height="120" rx="14" fill="none" stroke="#bbb" stroke-width="2" stroke-dasharray="6 6"/></svg>${say(24)}`);
+    the(P, 3, 62); }
+  if (S === 'box') {
+    pg(`<div class="ph"><span>${tag('pencil box')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><svg viewBox="0 0 400 500" style="width:170mm;height:212mm;display:block;margin:2mm auto">
+      <rect x="110" y="150" width="180" height="200" fill="none" stroke="#555" stroke-width="2.4"/>${[[110, 70, 180, 80], [110, 350, 180, 80], [30, 150, 80, 200], [290, 150, 80, 200]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#555" stroke-width="2.4" stroke-dasharray="9 6"/>`).join('')}
+      ${[[90, 70, 20, 80], [290, 70, 20, 80], [90, 350, 20, 80], [290, 350, 20, 80]].map(([x, y, w, h]) => `<path d="M${x} ${y} l${w} 0 l0 ${h} l-${w} 0 Z" fill="#eee" stroke="#555" stroke-width="1.6" stroke-dasharray="5 4"/>`).join('')}</svg>${say(22)}`);
+    the(P, 4, 46); }
+  if (S === 'house') {   // nhà nhiều phòng (Seedling: 3 phòng có nếp gấp)
+    const n = LS ? 4 : 3, rooms = P.filter(p => /room|kitchen/i.test(p.en)).slice(0, n);
+    pg(`<div class="ph"><span>${tag('paper house')}</span>${ICON.crayon}${ICON.glue}</div><svg viewBox="0 0 400 470" style="width:172mm;height:202mm;display:block;margin:0 auto">
+      <path d="M20 160 L200 20 L380 160 Z" ${st}/><rect x="20" y="160" width="360" height="300" ${st}/>
+      ${LS ? '<path d="M200 160 L200 460 M20 310 L380 310" stroke="#555" stroke-width="2.4"/>' : '<path d="M140 160 L140 460 M260 160 L260 460" stroke="#999" stroke-width="2" stroke-dasharray="8 6"/>'}
+      ${rooms.map((r, i) => `<text x="${80 + i * 120}" y="190" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(r.en)}</text>`).join('')}</svg>${say(22)}`);
+    the(P.filter(p => !rooms.includes(p)), 4, 48); }
+  if (S === 'plate') {
+    pg(`<div class="ph"><span>${tag('my plate')}</span>${ICON.crayon}${ICON.glue}</div><svg viewBox="0 0 400 400" style="width:180mm;height:180mm;display:block;margin:4mm auto"><circle cx="200" cy="200" r="190" ${st}/><circle cx="200" cy="200" r="140" fill="none" stroke="#999" stroke-width="2"/></svg>${say(24)}`);
+    the(P, 4, 50, LS ? null : () => `<div style="position:absolute;top:2mm;right:2mm;width:8mm;height:8mm;border:.5mm solid #555;border-radius:1mm"></div>`); }
+  if (S === 'wheel') {
+    const W = P.slice(0, 6), n = W.length || 1, R = 190;
+    const sec = W.map((p, i) => { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+      const x0 = 200 + R * Math.cos(a0), y0 = 200 + R * Math.sin(a0), x1 = 200 + R * Math.cos(a1), y1 = 200 + R * Math.sin(a1), cx = 200 + 120 * Math.cos(am), cy = 200 + 120 * Math.sin(am);
+      return `<path d="M200 200 L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="#fff" stroke="#555" stroke-width="2.4"/><image href="${esc(src(p.line))}" x="${(cx - 42).toFixed(1)}" y="${(cy - 50).toFixed(1)}" width="84" height="76"/>
+        <text x="${cx.toFixed(1)}" y="${(cy + 42).toFixed(1)}" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(p.en)}</text>`; }).join('');
+    pg(`<div class="ph"><span>${tag('weather wheel')}</span>${ICON.crayon}${ICON.scissors}</div><svg viewBox="0 0 400 400" style="width:185mm;height:185mm;display:block;margin:2mm auto">${sec}<circle cx="200" cy="200" r="8" fill="#555"/></svg>
+      <div style="display:flex;justify-content:center;gap:10mm;align-items:center"><svg viewBox="0 0 200 60" style="width:80mm"><path d="M10 22 L140 22 L140 6 L192 30 L140 54 L140 38 L10 38 Z" ${ct}/><circle cx="30" cy="30" r="4" fill="#555"/></svg>${say(20)}</div>`); }
+  if (S === 'cover') {   // bìa album: cầu vồng các màu, tên màu dưới mỗi vòng
+    const C = P.slice(0, 7);
+    pg(`<div class="ph"><span>${tag('album cover')}</span>${ICON.crayon}</div><svg viewBox="0 0 400 230" style="width:186mm;display:block;margin:6mm auto">${C.map((p, i) => `<path d="M${20 + i * 22} 220 A${180 - i * 22} ${180 - i * 22} 0 0 1 ${380 - i * 22} 220" fill="none" stroke="#555" stroke-width="2"/>`).join('')}</svg>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:4mm;margin:4mm 0">${C.map(p => `<div class="cell" style="width:24mm"><div style="width:16mm;height:16mm;border:.5mm solid #555;border-radius:50%"></div>${lab(p, 12)}</div>`).join('')}</div>
+      <div style="height:62mm;border:1mm solid #F2C14E;border-radius:6mm;margin:4mm 20mm"></div>${say(26)}`); }
+  if (S === 'count') {   // trang cuối album: 10 cái bánh để tô, đếm, viết số
+    const k = tim(/cake/i);
+    pg(`<div class="ph"><span>${tag('party page')}</span>${ICON.crayon}${ICON.pencil}</div><div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,44mm);margin-top:4mm">${Array.from({ length: 10 }, () => `<div class="cell">${img(k.line, 'max-height:40mm;max-width:34mm')}</div>`).join('')}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:8mm;margin-top:4mm">${img(c.kid, 'max-height:96mm')}<div>${say(24)}<div style="display:flex;justify-content:center;margin-top:6mm"><div style="width:30mm;height:30mm;border:.8mm solid #555;border-radius:4mm"></div></div></div></div>`); }
+  if (S === 'frog') {   // ếch nhảy: thân ếch dán lên lò xo giấy gấp đàn xếp
+    const f = tim(/frog/i);
+    pg(`<div class="ph"><span>${tag('jumping frog')}</span>${ICON.crayon}${ICON.scissors}${ICON.glue}</div><div style="display:flex;justify-content:center;gap:8mm">${[0, 1].map(() => `<div class="cut" style="width:86mm;height:86mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(f.line, 'max-height:70mm;max-width:70mm')}</div>`).join('')}</div>
+      <div style="display:flex;justify-content:center;gap:12mm;margin-top:8mm">${[0, 1].map(() => `<svg viewBox="0 0 60 240" style="width:22mm;height:88mm"><rect x="2" y="2" width="56" height="236" ${ct}/>${[48, 96, 144, 192].map((y, i) => `<path d="M2 ${y} L58 ${y}" stroke="${i % 2 ? '#C8372D' : '#2E8B80'}" stroke-width="2" stroke-dasharray="4 4"/>`).join('')}</svg>`).join('')}</div>${say(26)}`); }
+  if (S === 'doll') {   // búp bê giấy: thân búp bê + quần áo có mấu gấp
+    pg(`<div class="ph"><span>${tag('paper doll')}</span>${ICON.crayon}${ICON.scissors}</div><div class="cell" style="height:230mm"><div class="cut" style="border-radius:8mm;padding:4mm">${img(c.kid, 'max-height:210mm')}</div></div>${say(22)}`);
+    the(P, 3, 70, () => `<div style="position:absolute;top:-1mm;left:42%;width:10mm;height:5mm;border:.4mm dashed #888;border-bottom:0;background:#eee"></div>`); }
+  if (S === 'invite') {   // thiệp gấp đôi: mặt ngoài tranh + câu, mặt trong đồng hồ để vẽ kim + dòng kẻ
+    const k = tim(/party|cake|balloon/i), fold = 'border-left:.6mm dashed #999';
+    pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%"><div class="cell" style="justify-content:flex-end;padding-bottom:14mm"><div style="display:flex;align-items:flex-end;gap:3mm"><span class="en" style="font-size:18pt">From:</span><span style="border-bottom:.5mm solid #333;width:80mm;height:10mm;display:inline-block"></span></div></div>
+      <div class="cell" style="${fold}">${img(k.line, 'max-height:120mm;max-width:120mm')}${say(24)}</div></div>`, true);
+    pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%"><div class="cell"><svg viewBox="0 0 300 300" style="width:120mm;height:120mm"><circle cx="150" cy="150" r="140" fill="#fff" stroke="#555" stroke-width="4"/>${Array.from({ length: 12 }, (_, i) => { const a = (i + 1) / 12 * 2 * Math.PI - Math.PI / 2; return `<text x="${(150 + 112 * Math.cos(a)).toFixed(1)}" y="${(160 + 112 * Math.sin(a)).toFixed(1)}" font-size="28" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${i + 1}</text>`; }).join('')}<circle cx="150" cy="150" r="7" fill="#555"/></svg>${ICON.pencil}</div>
+      <div class="cell" style="${fold};align-items:flex-start;padding-left:8mm">${ICON.pencil}${dong(c.en, 18).map(t => guide(esc(t), 125)).join('')}${guide('', 125)}<div class="zh" style="font-size:26pt;font-weight:700;margin-top:8mm">${esc(c.zh)}</div></div></div>`, true); }
 }
 
 function reader(r, u) {

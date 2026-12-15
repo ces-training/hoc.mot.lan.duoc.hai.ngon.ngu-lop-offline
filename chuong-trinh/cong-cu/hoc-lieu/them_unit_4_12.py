@@ -52,6 +52,45 @@ CFG = {
                              en='Happy birthday, Leo!', zh='Leo，生日快乐！', who='leo')),
     },
 }
+# Thủ công U5–12 (15/12): đúng hoạt động "Làm tay / Thủ công" đã có trên web dạy (buoi/data-uN.js), câu đã duyệt của web dạy.
+# Mẫu in dựng bằng khuôn chung mau() trong hoc-lieu.js (hình nền để tô + thẻ cắt dán lấy tranh nét của thẻ từ unit), không cần vẽ AI.
+THU = {
+    'LS': {'5': ('matque', 'Mặt nạ cảm xúc (que)', 'Hai mặt in sẵn vui – buồn; con tô, dán que.', 'I am happy! I am sad!', '我很开心！我很难过！', ['happy', 'sad']),
+           '6': ('bag', 'Cặp sách giấy', 'Cặp bế sẵn có nếp gấp; con dán thẻ đồ dùng vào trong.', 'This is my book!', '这是我的书！', None),
+           '7': ('house', 'Nhà giấy', 'Nhà bế sẵn; con dán giường, sô-pha, bàn, ghế, giấu sách giấy ở một chỗ.', 'Where is my book? On the bed!', '我的书在哪儿？在床上！', None),
+           '8': ('mask', 'Mặt nạ con vật', 'Mặt nạ bế sẵn; con tô con vật mình chọn.', 'I am a rabbit. I can jump!', '我是兔子。我会跳！', None),
+           '9': ('plate', 'Đĩa ăn của con', 'Đĩa giấy và thẻ món ăn in sẵn; con dán món mình thích.', 'I like bananas!', '我喜欢香蕉！', None),
+           '10': ('wheel', 'Vòng thời tiết', 'Đĩa giấy in sẵn, kim đã bấm ghim; con tô và quay.', 'It is sunny today!', '今天是晴天！', None),
+           '11': ('cover', 'Bìa Album nhiều màu', 'Bìa in sẵn; con tô bằng các màu đã học.', 'I like red!', '我喜欢红色！', None),
+           '12': ('count', 'Album · trang cuối Tiệc của con', 'Trang in sẵn bánh và bạn; con tô, đếm và viết số.', 'How many cakes? Ten cakes!', '几个蛋糕？十个蛋糕！', None)},
+    'SD': {'6': ('box', 'Hộp bút của con', 'Hộp bế sẵn; con trang trí, dán thẻ tên đồ dùng.', 'This is a pencil.', '这是铅笔。', None),
+           '7': ('house', 'Ngôi nhà gấp', 'Bìa có nếp gấp sẵn 3 phòng; con dán đồ, giấu quả bóng giấy.', 'This is my bedroom.', '这是我的卧室。', None),
+           '8': ('frog', 'Ếch bìa có nếp sẵn', 'Ếch bìa đã có nếp gấp; con tô, ấn cho nhảy.', 'It can jump!', '它会跳！', None),
+           '9': ('plate', 'Đĩa món yêu thích', 'Đĩa giấy và thẻ món in sẵn; con dán món thích, đánh ✗ món không thích.', 'I like noodles!', '我喜欢面条！', None),
+           '10': ('wheel', 'Vòng thời tiết', 'Đĩa in sẵn, kim đã bấm ghim; con tô và quay.', "It's sunny today!", '今天是晴天！', None),
+           '11': ('doll', 'Búp bê giấy thay quần áo', 'Búp bê và quần áo bế sẵn; con tô và mặc cho búp bê.', "It's a brown jacket!", '这是一件棕色的夹克！', None),
+           '12': ('invite', 'Thiệp mời ngày hội', 'Thiệp bế sẵn; con tô, bạn lớn viết giờ.', "The party is at eight o'clock!", '派对八点开始！', None)},
+}
+# thẻ cắt dán chỉ lấy từ đúng loại của thủ công (15/12: vòng thời tiết lẫn "park, play"; búp bê lẫn "cool, gold")
+LOAI = {'bag': 'book pen pencil ruler rubber eraser crayon crayons glue scissors bag schoolbag notebook paper pencil case',
+        'box': 'pen pencil ruler rubber eraser crayon crayons glue scissors notebook paper',
+        'house': 'bed sofa table chair lamp door window ball book bedroom bathroom kitchen living room dining room toy box clock tv',
+        'mask': 'rabbit cat dog duck frog bird fish monkey tiger lion elephant bear polar bear panda horse cow pig sheep chicken mouse',
+        'plate': 'apple banana orange rice noodles bread cake pizza burger ice cream candy fruit egg milk juice water chicken fish soup dumplings',
+        'wheel': 'sunny cloudy rainy windy snowy',
+        'doll': 'dress skirt trousers shorts jeans socks sock shoes shoe jacket coat hat scarf t-shirt shirt glasses',
+        'cover': 'red blue yellow green pink purple orange brown black white',
+        'count': 'cake cakes', 'frog': 'frog', 'invite': 'party cake balloon'}
+VAT = {'matque': 'giấy bìa A4, que kem, bút sáp, kéo đầu tròn, keo khô', 'mask': 'giấy bìa A4, dây chun hoặc dải giấy kẹp ghim, bút sáp, kéo đầu tròn',
+       'wheel': 'giấy bìa A4 hoặc đĩa giấy, đinh ghim mũ (cô bấm sẵn), bút sáp, kéo đầu tròn', 'frog': 'giấy bìa A4 (cô gấp nếp sẵn), bút sáp, kéo đầu tròn, keo khô',
+       'invite': 'giấy A4 (in 2 mặt, lật cạnh ngắn), bút sáp, bút chì'}
+for L_, d_ in THU.items():
+    for uk_, (shape, ten, con, en, zh, pieces) in d_.items():
+        CFG[L_][uk_] = dict(photo=(en, zh), craft=dict(kind='mau', shape=shape, name=ten + ' · ' + en, en=en, zh=zh, pick=pieces,
+            mat=VAT.get(shape, 'giấy bìa A4 (mẫu in các trang sau), bút sáp, kéo đầu tròn, keo khô'),
+            steps=['Trước buổi: cô in các trang mẫu, cắt sẵn (hoặc bế sẵn) theo sĩ số; mỗi rổ nhóm một bộ.', con,
+                   f'Vừa làm vừa nói câu: "{en} {zh}"', 'Bạn lớn chỉ cách một lần, không làm hộ. Phần trang trí thêm làm ở nhà.',
+                   'Dùng sản phẩm: đôi bạn hỏi – đáp bằng câu của unit; 1′ cuối đứng cất đồ vào rổ.']))
 # Truyện ôn có big book in: buổi của từng lớp (truyen-on-py.json)
 ON = {'LS': ['48'], 'SD': ['12', '29', '30', '47', '48']}
 
@@ -117,8 +156,12 @@ for L, (lv, C) in LV.items():
         return os.path.normpath(os.path.join(web, img)).replace('\\', '/')
     def has_pic(p): return p and '/the/' not in p and os.path.exists(p)
     def LA(p): return lineart(p, out, '') if has_pic(p) else ''
+    # (15/12) thẻ trên web đang dùng tranh SAI nghĩa: LS U8 "mouse 老鼠" (con chuột) đang là tranh chuột máy tính; "dog", "cat" dùng chung tranh
+    # cả đàn con vật. Chưa vẽ lại thì in thẻ chữ (không đưa tranh sai vào thẻ, mê cung, thủ công).
+    TRANH_SAI = {'LS': {'mouse', 'dog', 'cat'}, 'SD': set()}
     def card(c):
         img = R(c.get('img', ''))
+        if c['en'].lower() in TRANH_SAI[L] and re.search(r'/(mouse|animal)\.webp$', img): img = ''
         moi = 'buoi/tranh-on/the/' + re.sub(r'\s+', '-', c['en'].lower().strip()) + '/p1.webp'   # thẻ đã vẽ tranh cho web dạy (thay thẻ chữ)
         if (not img or not os.path.exists(img)) and os.path.exists(moi): img = moi
         if not img or not os.path.exists(img):
@@ -188,6 +231,23 @@ for L, (lv, C) in LV.items():
             W = {w['en']: w for w in words}
             cr['parts'] = [{'en': k, 'zh': W[k]['zh'], 'py': W[k]['py']} for k in cr['parts']]
         if cr['kind'] == 'card': cr['line'] = LA(R(SD['who'][cr['who']][1]))
+        if cr['kind'] == 'mau':   # thẻ cắt dán: tranh nét của thẻ từ unit (tranh nền trắng), không trùng tranh
+            ws = [w for w in uniq(words) if has_pic(w['img']) and w['line'] and w['en'].lower() not in STOP]
+            if cr.get('pick'): ws = [w for k_ in cr['pick'] for w in ws if w['en'].lower() == k_][:len(cr['pick'])] or ws
+            elif cr['shape'] in LOAI:
+                lo = LOAI[cr['shape']]; ws = [w for w in ws if any(re.search(r'\b' + re.escape(x) + r'\b', lo) for x in [w['en'].lower()])] or ws[:0]
+                if len(ws) < 4 and cr['shape'] in ('wheel', 'doll', 'plate', 'house', 'mask', 'box', 'bag', 'cover'):   # unit ít thẻ đúng loại: lấy thẻ đã học ở cả khoá (kể cả thẻ ôn)
+                    co = {w['en'].lower() for w in ws}
+                    for n_ in sorted(D, key=int):
+                        for s_ in D[n_]['steps']:
+                            for c_ in (s_.get('cards') or []) if s_['type'] in ('the', 'nen') else []:
+                                e_ = c_['en'].lower()
+                                if e_ in co or not re.search(r'\b' + re.escape(e_) + r'\b', lo) or len(ws) >= 6: continue
+                                w_ = card(c_)
+                                if has_pic(w_['img']) and w_['line']: ws.append(w_); co.add(e_)
+            cr['pieces'] = [{'en': w['en'], 'zh': w['zh'], 'py': w['py'], 'line': w['line'], 'img': w['img']} for w in ws][:12]
+            kid = next((c for c in chars if c['key'] in ('anna', 'bong', 'xiaomei', 'leo')), chars[0] if chars else None)
+            cr['kid'] = kid['line'] if kid else ''
         tr0 = next(s for n in days for s in D[str(n)]['steps'] if s['type'] == 'truyen')
         t_en, t_zh = tr0['title'].split(' · ')[0], (tr0.get('title_zh') or '').split(' · ')[0].strip()
         UNITS[uk] = {'key': uk, 'name': f'Unit {uk} · {t_en}', 'name_zh': t_zh, 'days': days, 'words': words, 'pics': [w['img'] for w in uniq(words)],
@@ -301,7 +361,12 @@ for L, (lv, C) in LV.items():
             # (15/12, chị góp ý "Ha ha, my cat wants water, too!" dễ hiểu lầm) câu đứng một mình phải tự đủ nghĩa: bỏ câu dựa vào câu trước
             # (too, Me too, Ha ha, also, again) và câu hỏi; ưu tiên câu có từ của unit nhìn thấy được trong tranh
             noi = [w['en'].lower() for w in U['words'] if w['en'].lower() not in STOP]
-            tu_du = lambda e: not re.search(r"\b(too|also|again|ha ha|ha|me too|that's right|really)\b", e, re.I) and not e.strip().endswith('?')
+            # (15/12) câu đáp lời / câu hỏi / mở đầu bằng lời chào cũng không đứng một mình được: "Yes, it can! Look at its wings!",
+            # "Are they under the clothes? No!", "Good morning, door!", "Saturday, at eight o'clock?"
+            tu_du = lambda e: (not re.search(r"\b(too|also|again|ha ha|ha|me too|that's right|really)\b", e, re.I) and '?' not in e
+                               and not re.match(r"\W*(yes|no|but|and|hmm+|great|oh|ok|okay|so|wow, yes|good morning|good afternoon|hello|hi|goodbye|bye)\b", e, re.I)
+                               and not re.search(r"\b(it'?s|it is|they'?re|they are)( right)? (under|on|in|behind|next to)\b", e, re.I)   # "It's right under the bed!": "it" là gì phải đọc câu trước
+                               and not re.search(r"\b(o'clock|monday|tuesday|wednesday|thursday|friday|saturday|sunday|hooray|a lot of|great)\b", e, re.I))
             co_tu = lambda e: any(re.search(r'\b' + re.escape(w), e.lower()) for w in noi)
             tot = [x for x in cand if tu_du(x['en']) and co_tu(x['en'])]
             vua = [x for x in cand if tu_du(x['en']) and x not in tot]
@@ -351,7 +416,7 @@ for L, (lv, C) in LV.items():
             #     + AI nhìn tranh xác nhận "trẻ 6 tuổi chỉ nhìn tranh biết câu đúng hay sai" (kiem_look_read.py, lưu kiem-look-read.json)
             #  2. Ba câu dùng ba tranh khác nhau.  3. Câu ✗ đổi đúng một điều nhìn thấy, AI xác nhận câu ✗ sai rõ so với tranh.
             def hop(img, e, ok):
-                if KHONG_THAY.search(e): return False
+                if KHONG_THAY.search(e) or not tu_du(e): return False   # điều 1: câu tự đủ nghĩa, ý vẽ ra được
                 v = KL.get(img + '|' + e)
                 if v is None: CHO.append({'img': img, 'en': e, 'ok': ok}); return None   # chưa kiểm: tạm dùng, báo số chưa kiểm
                 return bool(v['ro']) and bool(v['dung']) == ok
@@ -377,13 +442,27 @@ for L, (lv, C) in LV.items():
                     'favourite', 'feel', 'older', 'younger', 'family', 'photo', 'body', 'town', 'long', 'short', 'tall', 'write', 'sorry', 'toy', 'hair', 'water',
                     'milk', 'juice', 'big', 'small', 'hot', 'cold', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'chinese', 'vietnamese'}
             SO = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+            TROI = ['sunny', 'cloudy', 'rainy', 'windy', 'snowy']
+            NHIEU = {'trousers', 'shorts', 'jeans', 'glasses', 'socks', 'shoes', 'scissors'}
+            DONG = {'pick', 'take', 'bounce', 'go', 'open', 'clap', 'stamp', 'touch', 'tell', 'look', 'come', 'sit', 'stand', 'table', 'play', 'make', 'put'}
+            KHONG_DEM = {'table tennis', 'bread', 'glue', 'food', 'fruit', 'rice', 'noodles', 'candy', 'water', 'milk', 'juice'}
+            # từ không phải danh từ đếm được vẽ ra được (động từ, tính từ, thán từ, thứ, bộ phận con vật dễ lẫn với cả con) – không ghép khung "It's a …"
+            TRUU |= {'count', 'drop', 'flat', 'gold', 'silver', 'hooray', 'hop', 'people', 'person', 'smile', 'wear', 'tail', 'wing', 'board', 'letter',
+                     'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday', 'jump', 'run', 'swim', 'fly', 'eat', 'drink',
+                     'sing', 'dance', 'draw', 'play', 'like', 'can', 'now', 'here', 'there', 'yes', 'no', 'oops', 'yay', 'red', 'blue', 'yellow', 'green',
+                     'pink', 'purple', 'orange', 'brown', 'black', 'white', 'colour', 'today', 'weather', 'time', 'clock', 'o', "o'clock"}
             def khung(w):
                 w = w.strip(); lw = w.lower()
                 if re.fullmatch(r"[a-z]+ your [a-z]+", lw): return 'act', w[0].upper() + w[1:] + '.'
                 if lw in FEEL: return 'feel', 'I feel ' + lw + '.'
                 if lw in NGUOI: return 'nguoi', 'This is my ' + lw + '.'
                 if lw in SO: return 'so', "It's " + lw + '.'   # thẻ số: tranh là chữ số to
-                if re.fullmatch(r'[a-z]+', lw) and lw not in TRUU and lw not in STOP and not KHONG_THAY.search(lw) and not lw.endswith('s'):
+                if lw in TROI: return 'troi', "It's " + lw + '.'   # thẻ thời tiết
+                if lw in KHONG_DEM: return 'kd', "It's " + lw + '.'   # danh từ không đếm được: không có a/an
+                if lw in NHIEU: return 'nhieu', "They're " + lw + '.'   # đồ đi theo đôi / số nhiều: "They're jeans."
+                if re.fullmatch(r'[a-z]+ [a-z]+', lw) and lw.split()[0] not in DONG and not set(lw.split()) & (TRUU | STOP | {'the', 'a', 'my', 'your'}):
+                    return 'vat', "It's " + ('an ' if lw[0] in 'aeiou' else 'a ') + lw + '.'   # cụm danh từ 2 chữ: polar bear, tennis racket
+                if re.fullmatch(r'[a-z]+', lw) and lw not in TRUU and lw not in KHONG_DEM and lw not in TROI and lw not in STOP and not KHONG_THAY.search(lw) and not (lw.endswith('s') and not lw.endswith('ss')):
                     return 'vat', "It's " + ('an ' if lw[0] in 'aeiou' else 'a ') + lw + '.'
                 return None
             the = []

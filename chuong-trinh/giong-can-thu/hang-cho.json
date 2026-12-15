@@ -374,8 +374,7 @@
 "l": "en",
 "t": "Good night, ___!",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -396,8 +395,7 @@
 "l": "en",
 "t": "Good night, puppy!",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -425,8 +423,7 @@
 "l": "en",
 "t": "Goodbye, all! See you tomorrow!",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -1462,8 +1459,7 @@
 "t": "Leo, Leo, that's my name!",
 "nguon": [
 "little-seed/giong_thieu.json",
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -1533,8 +1529,7 @@
 "l": "en",
 "t": "Let's go!",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -2668,8 +2663,7 @@
 "l": "en",
 "t": "Woof!",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -2796,8 +2790,7 @@
 "l": "en",
 "t": "all",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -2846,8 +2839,7 @@
 "l": "en",
 "t": "good night",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -2889,8 +2881,7 @@
 "l": "en",
 "t": "see you",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -3213,8 +3204,7 @@
 "l": "zh",
 "t": "___，晚安！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -4233,8 +4223,7 @@
 "l": "zh",
 "t": "大家再见！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -4248,8 +4237,7 @@
 "l": "zh",
 "t": "大家再见！明天见！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -4454,8 +4442,7 @@
 "l": "zh",
 "t": "小狗，晚安！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -4589,8 +4576,7 @@
 "t": "我叫Leo，Leo呀！",
 "nguon": [
 "little-seed/giong_thieu.json",
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -5172,8 +5158,7 @@
 "l": "zh",
 "t": "晚安",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -5250,8 +5235,7 @@
 "l": "zh",
 "t": "汪汪！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -5619,8 +5603,7 @@
 "l": "zh",
 "t": "走吧！",
 "nguon": [
-"little-seed/giong_thieu.json",
-"buoi/giong-thieu.json"
+"little-seed/giong_thieu.json"
 ]
 },
 {
@@ -6152,8 +6135,7 @@
 "l": "en",
 "t": "CLAP your HANDS and COUNT your TOES!",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -6437,16 +6419,14 @@
 "l": "en",
 "t": "Good morning! I'm Anna.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "en",
 "t": "Good morning! I'm Xiaomei.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -6698,24 +6678,21 @@
 "l": "en",
 "t": "Hello! I'm Bông.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "en",
 "t": "Hello! I'm Leo.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "en",
 "t": "Hello! I'm ___.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -7485,8 +7462,7 @@
 "l": "en",
 "t": "Look at your feet. Five toes!",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -8005,8 +7981,7 @@
 "l": "en",
 "t": "TOUCH your HEAD and TOUCH your NOSE!",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -8321,8 +8296,7 @@
 "l": "en",
 "t": "This is my head.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -8371,24 +8345,21 @@
 "l": "en",
 "t": "Touch your arms.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "en",
 "t": "Touch your head, ___!",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "en",
 "t": "Touch your knees.",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -9012,8 +8983,7 @@
 "l": "en",
 "t": "___, ___, STAMP your FEET!",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -9730,8 +9700,7 @@
 "l": "zh",
 "t": "___，___，跺跺脚！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -9815,8 +9784,7 @@
 "l": "zh",
 "t": "___，摸摸你的头！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -10160,8 +10128,7 @@
 "l": "zh",
 "t": "你叫什么名字呀？",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -10226,24 +10193,21 @@
 "l": "zh",
 "t": "你好！我是Bông。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "zh",
 "t": "你好！我是Leo。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "zh",
 "t": "你好！我是___。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -11216,8 +11180,7 @@
 "l": "zh",
 "t": "我有长长的黑头发。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -11301,8 +11264,7 @@
 "l": "zh",
 "t": "拍拍手，数脚趾！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -11330,24 +11292,21 @@
 "l": "zh",
 "t": "摸摸你的胳膊。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "zh",
 "t": "摸摸你的膝盖。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "zh",
 "t": "摸摸头，摸鼻子！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -11389,16 +11348,14 @@
 "l": "zh",
 "t": "早上好！我是Anna。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
 "l": "zh",
 "t": "早上好！我是Xiaomei。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -11699,8 +11656,7 @@
 "l": "zh",
 "t": "看你的脚。五个脚趾！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -12134,8 +12090,7 @@
 "l": "zh",
 "t": "跺跺跺，真好笑！",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -12212,8 +12167,7 @@
 "l": "zh",
 "t": "这是我的头。",
 "nguon": [
-"seedling/giong_thieu_sd48.json",
-"buoi/giong-thieu.json"
+"seedling/giong_thieu_sd48.json"
 ]
 },
 {
@@ -13057,281 +13011,8 @@
 ]
 },
 {
-"l": "en",
-"t": "An, An, that's my name!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Stand up!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Listen!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Where is Puppy?",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Who do you say good morning to?",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Who do you say good night to?",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Hello, friends!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Hello! I'm An.",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Who do you say good morning to at school?",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Find a friend!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Touch your head!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Is your hair long?",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Touch your shoulders!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Touch your knees!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Touch your arms!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Stand up, please.",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Look at me!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "en",
-"t": "Well done!",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
 "l": "zh",
-"t": "大家早上好！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "我叫An，An呀！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "起立！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "请坐。",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "听！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "小狗在哪儿？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "你跟谁说早上好？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "你跟谁说晚安？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "朋友们，你们好！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "三、二、一！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "你好！我是An。",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "在学校你跟谁说早上好？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "找朋友！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "摸摸头！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "你的头发长吗？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "摸摸肩膀！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "摸摸膝盖！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "摸摸胳膊！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "五个手指！",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "几个手指？",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "请站起来。",
-"nguon": [
-"buoi/giong-thieu.json"
-]
-},
-{
-"l": "zh",
-"t": "看我！",
+"t": "妈妈，我可以出去吗？",
 "nguon": [
 "buoi/giong-thieu.json"
 ]
@@ -13782,97 +13463,6 @@
 "t": "Đến lượt con!",
 "nguon": [
 "little-seed/giong_vi_bbve.json"
-]
-},
-{
-"l": "zh",
-"t": "今天是晴天。",
-"nguon": [
-"doi_cau_2311 (chị duyệt 今天是晴天, 这些都是字母)"
-]
-},
-{
-"l": "zh",
-"t": "字母",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "打叉",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "打开",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "最喜欢",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "比我小",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "游戏",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "牛仔裤",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "男孩",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "网球拍",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "耶",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "轮胎",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
-]
-},
-{
-"l": "zh",
-"t": "钢笔",
-"nguon": [
-"seedling/cong-cu/va_chu_trung_0212.py"
 ]
 }
 ]
