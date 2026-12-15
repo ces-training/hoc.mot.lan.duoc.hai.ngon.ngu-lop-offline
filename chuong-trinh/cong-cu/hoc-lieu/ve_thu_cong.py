@@ -5,7 +5,7 @@ Chỉ 2 bộ thủ công U4–12 cần vẽ: mặt nạ con vật (Little Seed U
   python3 chuong-trinh/cong-cu/hoc-lieu/ve_thu_cong.py cat mat-na                        # cắt ô → little-seed/day/thu-cong/mat-na/<con vật>.png
 """
 import os, sys, io, base64, json
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 RAW = os.path.join(HERE, 'tranh-tho'); os.makedirs(RAW, exist_ok=True)
 STYLE = 'seedling/cong-cu/gemini/mau_phong_cach_21ngay.png'
 

@@ -6,7 +6,7 @@ Quy tắc tranh: nét đen trên nền trắng để tô, không chữ, không b
   python3 chuong-trinh/cong-cu/hoc-lieu/ve_to_mau.py cat ls-u4                         # cắt ô → <thư mục in>/to-moi/<ô>.png
 """
 import os, sys, io, base64, json
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 RAW = os.path.join(HERE, 'tranh-tho'); os.makedirs(RAW, exist_ok=True)
 LS, SD = 'little-seed/day/to-moi', 'seedling/day/hoc-lieu/to-moi'
 
@@ -77,7 +77,16 @@ def cut(gid):
     xs = bands(dark.mean(axis=0), cols, W); ys = bands(dark.mean(axis=1), rows, H)
     for i, (base, rel, _) in enumerate(g['panels']):
         r, c = divmod(i, cols); (x0, x1), (y0, y1) = xs[c], ys[r]
-        bw = im.crop((x0, y0, x1, y1)).point(lambda v: 0 if v < 150 else 255).convert('1')
+        cell = np.asarray(im.crop((x0, y0, x1, y1))) < 150; h, w = cell.shape
+        # bỏ khung ô nếu AI vẽ khung: dòng/cột gần mép tối > 60% thì cắt vào trong nó
+        t = next((i + 1 for i in range(min(h // 8, 120)) if cell[i].mean() > .6), 0); b = h - next((i + 1 for i in range(min(h // 8, 120)) if cell[h - 1 - i].mean() > .6), 0)
+        l = next((j + 1 for j in range(min(w // 8, 120)) if cell[:, j].mean() > .6), 0); r = w - next((j + 1 for j in range(min(w // 8, 120)) if cell[:, w - 1 - j].mean() > .6), 0)
+        while t < b and cell[t].mean() > .3: t += 1
+        while b > t and cell[b - 1].mean() > .3: b -= 1
+        while l < r and cell[:, l].mean() > .3: l += 1
+        while r > l and cell[:, r - 1].mean() > .3: r -= 1
+        m = 6; t, b, l, r = t + m, b - m, l + m, r - m
+        bw = im.crop((x0 + l, y0 + t, x0 + r, y0 + b)).point(lambda v: 0 if v < 150 else 255).convert('1')
         bb = Image.eval(bw.convert('L'), lambda v: 255 - v).getbbox()
         if bb: bw = bw.crop((max(0, bb[0] - 16), max(0, bb[1] - 16), min(bw.width, bb[2] + 16), min(bw.height, bb[3] + 16)))
         out = os.path.join(ROOT, base, rel + '.png'); os.makedirs(os.path.dirname(out), exist_ok=True)

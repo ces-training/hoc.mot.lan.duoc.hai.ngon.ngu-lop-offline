@@ -61,7 +61,7 @@ TO = {
     },
     'SD': {
         13: dict(kind='banhxe', say='I feel excited!', items=[dict(en=w, img='sd-u5/' + w) for w in ('happy', 'sad', 'excited', 'sleepy', 'hungry', 'thirsty')]),
-        14: dict(kind='ispy', seed=14, key=[dict(img='sd-u5/xe', col='red', n=5), dict(img='sd-u5/gau', col='brown', n=4), dict(img='sd-u5/qua', col='blue', n=3), dict(img='sd-u5/cup', col='green', n=6)], nhieu=6),
+        14: dict(kind='ispy', seed=14, key=[dict(img='sd-u5/xe', en='toy car', col='red', n=5), dict(img='sd-u5/gau', en='teddy', col='brown', n=4), dict(img='sd-u5/qua', en='gift', col='blue', n=3), dict(img='sd-u5/cup', en='water', col='green', n=6)], nhieu=6),
         15: dict(kind='vemat', items=[dict(en="I'm hungry."), dict(en="I'm thirsty."), dict(en="I'm sleepy."), dict(en="I'm excited.")]),
         16: dict(kind='doc-to', img='sd-u5/ban-tiec', lines=[dict(en='the cake', col='pink'), dict(en='the toy car', col='red'), dict(en='the teddy', col='brown'), dict(en='the gift', col='purple'), dict(en='the water', col='blue')]),
     },

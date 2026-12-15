@@ -234,9 +234,9 @@ function toMau(t, h) {   // h = chiều cao vùng (mm)
   if (t.kind === 'ispy' && !t.img) { let seed = t.seed || 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
     const items = []; t.key.forEach((k, i) => { for (let j = 0; j < k.n; j++) items.push(k); });
     for (let j = 0; j < (t.nhieu || 8); j++) items.push({ svg: j % 2 ? '<path d="M50 12 L61 40 L91 40 L67 58 L76 88 L50 70 L24 88 L33 58 L9 40 L39 40 Z" fill="none" stroke="#333" stroke-width="4"/>' : '<path d="M50 86 C 10 58, 8 22, 32 18 C 42 16, 48 24, 50 30 C 52 24, 58 16, 68 18 C 92 22, 90 58, 50 86 Z" fill="none" stroke="#333" stroke-width="4"/>' });
-    const cols = 6, rows = Math.ceil(items.length / cols), order = items.map((x, i) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
-    const W = 128, cw = W / cols, ch = (H2 - 4) / rows;
-    const field = order.map((x, i) => { const c = i % cols, r = Math.floor(i / cols), sz = Math.min(cw, ch) * (0.62 + rnd() * 0.22), dx = (cw - sz) * rnd(), dy = (ch - sz) * rnd(), rot = Math.round(rnd() * 50 - 25);
+    const cols = H2 > 150 ? 4 : 6, rows = Math.ceil(items.length / cols), order = items.map((x, i) => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
+    const W = 132, cw = W / cols, ch = (H2 - 4) / rows;
+    const field = order.map((x, i) => { const c = i % cols, r = Math.floor(i / cols), sz = Math.min(cw, ch) * (0.78 + rnd() * 0.18), dx = (cw - sz) * rnd(), dy = (ch - sz) * rnd(), rot = Math.round(rnd() * 50 - 25);
       const st = `position:absolute;left:${(c * cw + dx).toFixed(1)}mm;top:${(r * ch + dy).toFixed(1)}mm;width:${sz.toFixed(1)}mm;height:${sz.toFixed(1)}mm;transform:rotate(${rot}deg)`;
       return x.svg ? `<svg viewBox="0 0 100 100" style="${st};width:${(sz * .6).toFixed(1)}mm;height:${(sz * .6).toFixed(1)}mm">${x.svg}</svg>` : (x.img ? `<img src="${esc(src(x.img))}" style="${st};object-fit:contain" alt="">` : `<div style="${st};border:.4mm dashed #ccc;border-radius:2mm"></div>`); }).join('');
     return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:${W}mm 1fr;gap:3mm;height:${H2}mm"><div style="position:relative;height:${H2}mm;border:.4mm solid #eee;border-radius:3mm">${field}</div>
@@ -249,8 +249,8 @@ function toMau(t, h) {   // h = chiều cao vùng (mm)
   if (t.kind === 'banhxe') { const n = t.items.length, R0 = 46;
     const seg = t.items.map((x, i) => { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
       return `<path d="M50 50 L${50 + R0 * Math.cos(a0)} ${50 + R0 * Math.sin(a0)} A${R0} ${R0} 0 0 1 ${50 + R0 * Math.cos(a1)} ${50 + R0 * Math.sin(a1)} Z" fill="none" stroke="#333" stroke-width=".7"/>
-        ${x.line || x.img ? `<image href="${esc(src(x.line || x.img))}" x="${50 + 29 * Math.cos(am) - 11}" y="${50 + 29 * Math.sin(am) - 11}" width="22" height="22"/>` : ''}
-        <text x="${50 + 41 * Math.cos(am)}" y="${50 + 41 * Math.sin(am) + 1.2}" font-size="3.6" text-anchor="middle" style="font-family:'Be Vietnam Pro',Arial;font-weight:700">${esc(x.en)}</text>`; }).join('');
+        ${x.line || x.img ? `<image href="${esc(src(x.line || x.img))}" x="${50 + 25 * Math.cos(am) - 10}" y="${50 + 25 * Math.sin(am) - 10}" width="20" height="20"/>` : ''}
+        <text x="${50 + 40 * Math.cos(am)}" y="${50 + 40 * Math.sin(am) + 1.2}" font-size="3.4" transform="rotate(${(am * 180 / Math.PI + 90 + 360) % 360 > 90 && (am * 180 / Math.PI + 90 + 360) % 360 < 270 ? (am * 180 / Math.PI - 90) : (am * 180 / Math.PI + 90)} ${50 + 40 * Math.cos(am)} ${50 + 40 * Math.sin(am)})" text-anchor="middle" style="font-family:'Be Vietnam Pro',Arial;font-weight:700">${esc(x.en)}</text>`; }).join('');
     const big = H2 > 150, D = big ? 165 : Math.min(H2, 112);
     return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:${big ? '1fr' : '1fr 58mm'};gap:3mm;align-items:center;overflow:hidden">
       <svg viewBox="0 0 100 100" style="width:${D}mm;height:${D}mm;margin:auto"><circle cx="50" cy="50" r="${R0 + 2}" fill="none" stroke="#999" stroke-width=".5" stroke-dasharray="1.6 1.2"/>${seg}<circle cx="50" cy="50" r="2.2" fill="#fff" stroke="#333" stroke-width=".6"/></svg>
@@ -260,8 +260,8 @@ function toMau(t, h) {   // h = chiều cao vùng (mm)
     return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(${st.length},1fr) 1.4fr;gap:3mm;height:${H2}mm;align-items:stretch">
       ${st.map((sv, i) => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm"><div style="font-weight:800;color:#C8372D">${i + 1}</div><svg viewBox="0 0 100 100" style="width:100%;max-height:${H2 - 22}mm">${sv.svg}</svg><span class="en" style="font-size:11pt">${esc(sv.en)}</span></div>`).join('')}
       <div class="cell" style="border:.7mm dashed #F2C14E;border-radius:4mm"><span class="en" style="font-size:13pt;font-weight:700;margin-top:auto">Now you!</span></div></div></div>`; }
-  if (t.kind === 'vemat') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(${t.items.length > 4 ? 3 : 2},1fr);gap:4mm">
-      ${t.items.map(x => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm"><svg viewBox="0 0 100 100" style="width:${t.items.length > 4 ? 38 : 50}mm">${MAT}</svg><span class="en" style="font-size:14pt;font-weight:600">${esc(x.en)}</span></div>`).join('')}</div></div>`;
+  if (t.kind === 'vemat') return `<div class="sec">${lab}<div style="display:grid;grid-template-columns:repeat(${t.items.length > 4 ? 3 : 2},1fr);gap:4mm;${H2 > 150 ? 'grid-auto-rows:' + ((H2 - 8) / 2).toFixed(0) + 'mm' : ''}">
+      ${t.items.map(x => `<div class="cell" style="border:.4mm solid #eee;border-radius:3mm"><svg viewBox="0 0 100 100" style="width:${H2 > 150 ? 78 : (t.items.length > 4 ? 38 : 50)}mm">${MAT}</svg><span class="en" style="font-size:14pt;font-weight:600">${esc(x.en)}</span></div>`).join('')}</div></div>`;
   return '';
 }
 const MAT = '<circle cx="50" cy="52" r="40" fill="none" stroke="#333" stroke-width="2.2"/><path d="M14 40 C 18 12, 82 12, 86 40" fill="none" stroke="#333" stroke-width="2.2"/><circle cx="9" cy="54" r="6" fill="none" stroke="#333" stroke-width="2"/><circle cx="91" cy="54" r="6" fill="none" stroke="#333" stroke-width="2"/>';
@@ -315,6 +315,7 @@ function key(u) {
     ${ss.map(s => { const w = s.wb; if (LS) return `<tr><td>${s.n}</td><td>${w.match.map((x, i) => `${i + 1} → ${w.order.indexOf(i) + 1} (${esc(x.en)})`).join(' · ')}</td></tr>`;
       return `<tr><td>${s.n}</td><td>—</td><td>${w.en.tick.map((t, i) => `${i + 1}. ${t.ok ? '✓' : '✗ (đúng: ' + esc(t.goc) + ')'}`).join('<br>')}</td>
         <td class="zh">${w.zh.match.map((x, i) => `${i + 1} → ${w.zh.order.indexOf(i) + 1} (${esc(x.zh)})`).join(' · ')}</td></tr>`; }).join('')}</table>
+    ${ss.filter(s => s.wb.to && s.wb.to.kind === 'ispy').map(s => `<p style="font-size:12pt"><b>Buổi ${s.n} · Find, count and colour:</b> ${s.wb.to.key.map(k => `${esc(k.en || '')} ${k.n}`).join(' · ')}</p>`).join('')}
     <p style="font-size:11pt;color:#666">${LS ? 'Phiếu tô – dán khoảng 10 phút, ba mẹ ngồi cùng con. Cô xem trang dán ảnh ở buổi sau và cho con kể "This is me! / This is my ___."' : 'Trang tiếng Anh: tô 2 lần rồi tự viết 1 lần trên dòng trống; đọc câu, nhìn tranh, đánh dấu. Trang tiếng Trung: tô theo thứ tự nét (nét đỏ là nét mới), viết ở ô trống.'}</p>`);
 }
 
