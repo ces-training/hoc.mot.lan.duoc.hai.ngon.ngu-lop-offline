@@ -103,6 +103,11 @@ TO = {
         13: dict(kind='ma', img='ls-u4/ban-nho', lines=[dict(en='head', col='yellow'), dict(en='ears', col='pink'), dict(en='hands', col='green'), dict(en='feet', col='red')]),
         14: dict(kind='vehinh', steps='face'),
         15: dict(kind='xucxac', items=[dict(en=w, img='ls-u4/' + w) for w in ('head', 'eyes', 'nose', 'mouth', 'ears', 'hand')]),
+        # U8 The Animal Games (lưới ls-u8, vẽ 15/12)
+        28: dict(kind='doc-to', img='ls-u8/cong-vien', lines=[dict(en='the duck', col='yellow'), dict(en='the frog', col='green'), dict(en='the bird', col='blue'), dict(en='the fish', col='orange'), dict(en='the horse', col='brown')]),
+        29: dict(kind='ma', img='ls-u8/ao-ho', lines=[dict(en='duck', col='yellow'), dict(en='frog', col='green'), dict(en='fish', col='orange'), dict(en='rabbit', col='pink')]),
+        30: dict(kind='xucxac', items=[dict(en=w, img='ls-u8/' + w) for w in ('duck', 'frog', 'bird', 'fish', 'rabbit', 'horse')]),
+        31: dict(kind='ispy', seed=31, key=[dict(img='ls-u8/duck', en='duck', col='yellow', n=3), dict(img='ls-u8/frog', en='frog', col='green', n=4), dict(img='ls-u8/fish', en='fish', col='orange', n=2), dict(img='ls-u8/rabbit', en='rabbit', col='pink', n=5)], nhieu=4),
     },
     'SD': {
         13: dict(kind='banhxe', say='I feel excited!', items=[dict(en=w, img='sd-u5/' + w) for w in ('happy', 'sad', 'excited', 'sleepy', 'hungry', 'thirsty')]),
@@ -158,7 +163,7 @@ for L, (lv, C) in LV.items():
     def LA(p): return lineart(p, out, '') if has_pic(p) else ''
     # (15/12) thẻ trên web đang dùng tranh SAI nghĩa: LS U8 "mouse 老鼠" (con chuột) đang là tranh chuột máy tính; "dog", "cat" dùng chung tranh
     # cả đàn con vật. Chưa vẽ lại thì in thẻ chữ (không đưa tranh sai vào thẻ, mê cung, thủ công).
-    TRANH_SAI = {'LS': {'mouse', 'dog', 'cat'}, 'SD': set()}
+    TRANH_SAI = {'LS': set(), 'SD': set()}   # (15/12 chiều) đã vẽ lại mouse (con chuột), dog, cat – web dùng tranh mới
     def card(c):
         img = R(c.get('img', ''))
         if c['en'].lower() in TRANH_SAI[L] and re.search(r'/(mouse|animal)\.webp$', img): img = ''
