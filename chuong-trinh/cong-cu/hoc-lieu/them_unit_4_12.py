@@ -308,9 +308,14 @@ for L, (lv, C) in LV.items():
                      'arms': 'ears', 'legs': 'ears', 'knees': 'ears', 'cake!': 'pizza!'}
             GIOI = {'Mummy', 'Daddy', 'mother', 'father', 'Grandpa', 'Grandma', 'grandfather', 'grandmother', 'brother', 'sister'}
             HE = {'He': 'She', 'She': 'He', 'he': 'she', 'she': 'he', 'his': 'her', 'her': 'his'}
+            P.update({'sleepy': 'happy', 'thirsty': 'happy', 'hungry': 'happy'})   # cảm xúc đổi sang mặt khác hẳn
             def doi(e):
-                for w, r in P.items():
+                # (15/12, chị góp ý "I feel sleepy, Daddy." vẫn khó hiểu) đổi ĐIỀU TRANH THỂ HIỆN trước (cảm xúc, đồ vật, số, bộ phận);
+                # chỉ đổi người khi là chủ ngữ/đối tượng, KHÔNG đổi người được gọi (", Daddy." / "Hello, Grandma!")
+                for w, r in sorted(P.items(), key=lambda kv: kv[0] in GIOI):
                     m = re.search(r'\b' + re.escape(w) + r'\b', e)
+                    if m and w in GIOI and re.search(r'(^|[,!?.]\s*)(Hello,?\s*|Hi,?\s*|Good morning,?\s*)?$', e[:m.start()]) and re.match(r'\s*[,!?.]', e[m.end():]): continue
+                    if m and w in GIOI and re.search(r',\s*$', e[:m.start()]) and re.match(r'\s*[!?.]', e[m.end():]): continue
                     if m and r not in e:
                         e2 = e[:m.start()] + r + e[m.end():]
                         if w in GIOI:   # đổi giới thì đổi MỌI từ chỉ giới trong câu cho khớp ("She is my mother! Hello, Mummy!" → "He is my father! Hello, Daddy!")
