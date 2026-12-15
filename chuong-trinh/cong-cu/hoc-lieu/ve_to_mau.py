@@ -60,6 +60,10 @@ LUOI = {
                 (LS, 'ls-u8/dua', 'a race track seen from the side: a rabbit and a horse running side by side towards a finish line marked only by two plain poles and a plain ribbon, no writing')]),
 }
 
+# Lô còn lại (chị duyệt 15/12 sau lưới thử): đặc tả ở lo_to_mau.py
+sys.path.insert(0, HERE); import lo_to_mau as _lo
+for _g, _G in _lo.LO.items(): LUOI[_g] = dict(style=_lo.KIEU[_G['kieu']], panels=_lo.panels(_g))
+
 # Thẻ từ MÀU thay tranh sai nghĩa trên web (LS U8: "mouse 老鼠" đang là chuột máy tính; "dog", "cat" dùng chung tranh cả đàn con vật).
 # Vẽ đúng nét thẻ từ CES hiện có: gửi kèm 3 thẻ cùng unit (duck, rabbit, horse) làm mẫu nét; lưới 2K 2×2, nền trắng, không chữ.
 THE = {

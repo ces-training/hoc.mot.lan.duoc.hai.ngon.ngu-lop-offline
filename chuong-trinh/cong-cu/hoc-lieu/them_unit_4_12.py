@@ -116,8 +116,10 @@ TO = {
         16: dict(kind='doc-to', img='sd-u5/ban-tiec', lines=[dict(en='the cake', col='pink'), dict(en='the toy car', col='red'), dict(en='the teddy', col='brown'), dict(en='the gift', col='purple'), dict(en='the water', col='blue')]),
     },
 }
+sys.path.insert(0, HERE); import lo_to_mau as LO_TO   # lô tranh tô các unit còn lại (chị duyệt 15/12)
 def to_cua(L, k):
-    t = TO[L].get(k)
+    t = TO[L].get(k); tu_lo = False
+    if not t: t = LO_TO.to_cua_lo(L, k); tu_lo = True
     if not t: return None
     t = json.loads(json.dumps(t))
     def f(rel):   # ảnh đã cắt từ lưới; chưa vẽ thì để trống (trang in hiện khung "chờ vẽ")
@@ -126,6 +128,7 @@ def to_cua(L, k):
     if 'img' in t: t['img'] = f(t['img'])
     for x in t.get('items', []) + t.get('key', []):
         if 'img' in x: x['img'] = f(x['img']); x['line'] = x['img']
+    if tu_lo and (('img' in t and not t['img']) or any(not x.get('img') for x in t.get('items', []) + t.get('key', []))): return None   # chưa vẽ: dùng phiếu tô thẻ từ
     return t
 LV = {'LS': ('ls', LEVELS['LS']), 'SD': ('sd', LEVELS['SD'])}
 
