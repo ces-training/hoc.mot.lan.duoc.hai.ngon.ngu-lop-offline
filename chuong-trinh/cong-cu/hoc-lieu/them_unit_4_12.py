@@ -168,20 +168,39 @@ for L, (lv, C) in LV.items():
     HLD['units'] = [UNITS[k] for k in sorted(UNITS, key=order)]
     # sách bài tập / phiếu tô – dán theo buổi của các unit vừa thêm
     UK = HLD['units']; sess = {s['n']: s for s in HLD['sessions']}; HZD = HLD.setdefault('hz', {})
-    for k in range(1, 49):
-        Lp = SD['lop'].get(str(k))
-        if not Lp: continue
-        uk = next((str(D[str(n)].get('unit')) for n in Lp['days'] if str(D[str(n)].get('unit')) in CFG[L]), None)
-        if not uk or k in sess and sess[k]['unit'] != uk: continue
-        U = UNITS[uk]; ds = Lp['days']
-        sw, seen = [], set()
-        for n in ds:
-            for s in D[str(n)]['steps']:
-                if s['type'] == 'the':
-                    for c in s['cards']:
-                        if not c.get('on') and c['en'] not in seen: seen.add(c['en']); sw.append(card(c))
-        lines = [x for p in U['parts'] if p['day'] in ds for x in p['scenes']]
-        S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
+    # (15/12) tranh nét LUÔN tách từ đúng tranh màu của thẻ: bản U1–3 cũ có 6 từ one→six dùng chung tranh nét Xiaomei, young/little sister lệch
+    for U in HLD['units']:
+        for w in U['words'] + (U.get('chars') or []): w['line'] = LA(w['img'])
+    for x in sess.values():
+        for w in x.get('words') or []: w['line'] = LA(w['img'])
+    _thu = {}
+    CUNG_Y = [r'cake|birthday|v2_n1[01]_tu_']   # nhóm tranh cùng một hình chính (đều là bánh kem: cake, birthday, one→six)
+    def giong(a, b):   # hai tranh nhìn gần như nhau khi in nhỏ (vd. bánh 1 nến / 2 nến, các cảnh cả lớp)
+        if any(re.search(g, a) and re.search(g, b) for g in CUNG_Y): return True
+        def t(p):
+            if p not in _thu:
+                im = Image.open(p).convert('RGBA'); bg = Image.new('RGBA', im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+                _thu[p] = np.asarray(bg.convert('L').resize((24, 24), Image.LANCZOS)).astype(float)
+            return _thu[p]
+        return abs(t(a) - t(b)).mean() < 14
+    _canh = {}
+    def la_canh(p):   # tranh cảnh có nền (phòng, phố) – khác thẻ đồ vật nền trắng; tách nét ra rất rối
+        if p not in _canh:
+            a = np.asarray(Image.open(p).convert('RGB').resize((48, 48)))
+            vien = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+            _canh[p] = (vien.min(axis=1) > 235).mean() < 0.6
+        return _canh[p]
+    def khac_nhau(ws, n=3, da_dung=()):   # chọn n tranh không giống nhau, tối đa 1 tranh cảnh, không lặp tranh buổi trước; thiếu thì nới dần
+        o = []
+        for w in ws:
+            if len(o) == n: break
+            if w['img'] in da_dung: continue
+            if not any(giong(w['img'], x['img']) for x in o) and not (la_canh(w['img']) and any(la_canh(x['img']) for x in o)): o.append(w)
+        for w in ws:
+            if len(o) == n: break
+            if w not in o and not any(giong(w['img'], x['img']) for x in o): o.append(w)
+        return o + [w for w in ws if w not in o][:n - len(o)]
+    def chon(S, U, k, uk, sw, lines, Lp):
         # (15/12, chị góp ý phiếu buổi 13 "quanh quẩn mỗi hình touch your nose") tranh nối: 3 TỪ KHÁC NGHĨA, tranh khác nhau;
         # bỏ từ chức năng / động từ có tranh trùng ý (touch = tranh chạm mũi); buổi ôn không lặp từ của các buổi trước trong unit.
         used = [w['en'] for x in sess.values() if x['unit'] == uk and x['n'] < k for w in (x['wb'].get('match') or x['wb'].get('zh', {}).get('match') or []) if 'en' in w]
@@ -190,12 +209,12 @@ for L, (lv, C) in LV.items():
         own = [w for w in sw if ok(w)]
         rest = [w for w in U['words'] if ok(w) and w['img'] not in used_img and w['en'] not in used]
         pics = uniq(own + rest)
-        if len(pics) < 3:   # thiếu thì thêm từ của unit, từ ít dùng trước
+        if True:   # thêm từ của unit làm dự phòng (từ ít dùng trước) để còn chọn được tranh không giống nhau
             from collections import Counter
             cnt = Counter(w['img'] for x in sess.values() if x['unit'] == uk and x['n'] < k for w in (x['wb'].get('match') or x['wb'].get('zh', {}).get('match') or []))
             pics = uniq(pics + sorted([w for w in U['words'] if ok(w)], key=lambda w: (cnt[w['img']], -U['words'].index(w))))   # cùng số lần: từ học sau trước (buổi ôn trộn từ cả unit)
         if L == 'LS':
-            m3 = pics[:3]
+            m3 = khac_nhau(pics, da_dung=used_img)
             # tranh tô: câu có nhân vật nói, KHÔNG nhắc lại từ của phần nối; buổi ôn lấy cảnh của phần khác
             pool = lines or [x for p in U['parts'][::-1] for x in p['scenes']]
             used_sc = {x['wb']['scene']['en'] for x in sess.values() if x['unit'] == uk and x['n'] < k}
@@ -205,11 +224,14 @@ for L, (lv, C) in LV.items():
                   or next((x for x in pool if good(x) and x['en'] not in used_sc), None)
                   or next((x for x in pool if x['who'] != 'narr' and x['en'] not in used_sc), None) or (pool[0] if pool else None))
             S['wb'] = {'scene': {'line': LA(sc['img']), 'en': sc['en'], 'zh': sc['zh']}, 'match': [{'img': w['img'], 'line': w['line'], 'en': w['en'], 'zh': w['zh']} for w in m3],
-                       'order': [(i + 2) % len(m3) for i in range(len(m3))] if len(m3) > 1 else [0], 'photo': U['photo']}
+                       'order': [(i + 2) % len(m3) for i in range(len(m3))] if len(m3) > 1 else [0], 'photo': S.get('wb', {}).get('photo') or U['photo']}
         else:
-            wb = Lp.get('wb', ['', ''])
-            ew = [x.strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', wb[0])) if x.strip()]
-            zc = HAN.findall(wb[1] if len(wb) > 1 and not wb[1].startswith('(') else '')
+            if S.get('wb', {}).get('en'):   # buổi U1–3 đã có: giữ từ tô, chữ Hán đã duyệt
+                ew = [w['w'] for w in S['wb']['en']['words']]; zc = S['wb']['zh']['chars']
+            else:
+                wb = Lp.get('wb', ['', ''])
+                ew = [x.strip() for x in re.split(r'[,;]', re.sub(r'\([^)]*\)', '', wb[0])) if x.strip()]
+                zc = HAN.findall(wb[1] if len(wb) > 1 and not wb[1].startswith('(') else '')
             if not ew or not zc:   # buổi ôn trong unit: lấy lại từ, chữ của các buổi trước
                 prev = [x for x in sorted(sess.values(), key=lambda s: s['n']) if x['unit'] == uk and x['n'] < k]
                 ew = ew or [w['w'] for x in prev for w in x['wb']['en']['words']][-3:]
@@ -218,7 +240,23 @@ for L, (lv, C) in LV.items():
                 for c in sw + U['words']:
                     if re.search(r'\b' + re.escape(w.lower()), c['en'].lower()) and has_pic(c['img']): return c['img']
                 return ''
-            ewords = [{'w': w, 'img': pic_of(w)} for w in ew[:3]]
+            ewords = S['wb']['en']['words'] if S.get('wb', {}).get('en') else [{'w': w, 'img': pic_of(w)} for w in ew[:3]]
+            if '(ôn' in (Lp.get('wb') or [''])[0]:   # buổi ôn (15/12): lấy từ, chữ của các buổi TRƯỚC NỮA trong unit, không chép y buổi liền trước
+                prev = sorted([x for x in sess.values() if x['unit'] == uk and x['n'] < k], key=lambda x: x['n'])
+                if prev:
+                    gan = prev[-1]['wb']; xa = prev[:-1]
+                    def tron(ds, key):   # lấy xen kẽ từ các buổi, bỏ mục trùng
+                        o, i = [], 0
+                        while any(i < len(d) for d in ds):
+                            for d in ds:
+                                if i < len(d) and key(d[i]) not in [key(x) for x in o]: o.append(d[i])
+                            i += 1
+                        return o
+                    ew_ = tron([x['wb']['en']['words'] for x in xa], lambda w: w['w'])
+                    ew_ = [w for w in ew_ if w['w'] not in [v['w'] for v in gan['en']['words']]] + [w for w in gan['en']['words']]
+                    ewords = ew_[:3]
+                    zc_ = tron([x['wb']['zh']['chars'] for x in xa], lambda c: c)
+                    zc = ([c for c in zc_ if c not in gan['zh']['chars']] + gan['zh']['chars'])[:2]
             cand, _seen = [], set()
             for x in (lines or [s for p in U['parts'] for s in p['scenes']]):
                 if x['who'] != 'narr' and 3 <= len(x['en'].split()) <= 9 and '___' not in x['en'] and x['en'] not in _seen: _seen.add(x['en']); cand.append(x)
@@ -235,12 +273,21 @@ for L, (lv, C) in LV.items():
                  'book': 'pen', 'pen': 'book', 'bag': 'box', 'happy': 'sad', 'sad': 'happy', 'sleepy': 'hungry', 'hungry': 'sleepy',
                  'thirsty': 'sleepy', 'excited': 'sad', 'big': 'small', 'small': 'big', 'tall': 'small', 'hot': 'cold', 'cold': 'hot',
                  'sunny': 'rainy', 'rainy': 'sunny', 'red': 'blue', 'blue': 'red', 'yellow': 'green', 'green': 'yellow',
-                 'one': 'three', 'two': 'three', 'three': 'two', 'four': 'two', 'five': 'two', 'eyes': 'ears', 'ears': 'eyes', 'hands': 'feet', 'feet': 'hands',
-                 'nose': 'mouth', 'mouth': 'nose', 'head': 'foot', 'cake.': 'pizza.', 'run': 'swim', 'swim': 'run', 'jump': 'fly', 'fly': 'jump'}
+                 'one': 'three', 'two': 'three', 'three': 'two', 'four': 'two', 'five': 'two', 'eyes': 'ears', 'ears': 'eyes', 
+                 'nose': 'mouth', 'mouth': 'nose', 'head': 'foot', 'cake.': 'pizza.', 'run': 'swim', 'swim': 'run', 'jump': 'fly', 'fly': 'jump',
+                     'brother': 'sister', 'sister': 'brother', 'grandfather': 'grandmother', 'grandmother': 'grandfather', 'long': 'short', 'short': 'long',
+                     'arms': 'ears', 'legs': 'ears', 'knees': 'ears', 'cake!': 'pizza!'}
+            GIOI = {'Mummy', 'Daddy', 'mother', 'father', 'Grandpa', 'Grandma', 'grandfather', 'grandmother', 'brother', 'sister'}
+            HE = {'He': 'She', 'She': 'He', 'he': 'she', 'she': 'he', 'his': 'her', 'her': 'his'}
             def doi(e):
                 for w, r in P.items():
                     m = re.search(r'\b' + re.escape(w) + r'\b', e)
-                    if m and r not in e: return e[:m.start()] + r + e[m.end():], w, r
+                    if m and r not in e:
+                        e2 = e[:m.start()] + r + e[m.end():]
+                        if w in GIOI:   # đổi giới thì đổi MỌI từ chỉ giới trong câu cho khớp ("She is my mother! Hello, Mummy!" → "He is my father! Hello, Daddy!")
+                            G = {**HE, **{a: P[a] for a in GIOI}}
+                            e2 = re.sub(r'\b(' + '|'.join(G) + r')\b', lambda t: G[t.group(1)], e)
+                        return e2, w, r
                 return None
             tick, sai = [], False
             for x in cand:
@@ -250,12 +297,43 @@ for L, (lv, C) in LV.items():
                     if not d: continue
                     tick.append({'img': x['img'], 'en': d[0], 'ok': False, 'goc': x['en']}); sai = True; continue
                 tick.append({'img': x['img'], 'en': x['en'], 'ok': True, 'goc': x['en']})   # tranh màu gốc (chị góp ý 14/12)
+            if len(tick) < 3:   # không có câu đổi được: đủ 3 câu ✓ (không đặt câu ✗ gượng)
+                for x in cand:
+                    if len(tick) == 3: break
+                    if x['en'] not in [t['goc'] for t in tick]: tick.append({'img': x['img'], 'en': x['en'], 'ok': True, 'goc': x['en']})
             for c in zc:
                 if c not in HZD: HZD[c] = hz_data(c)
-            zm = [w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4][:3]
+            zm = khac_nhau([w for w in pics if w['zh'] and len(HAN.findall(w['zh'])) <= 4], da_dung=used_img)
             S['wb'] = {'en': {'words': ewords, 'tick': tick}, 'zh': {'chars': zc[:2], 'match': [{'img': w['img'], 'zh': w['zh'], 'py': w['py']} for w in zm], 'order': [(i + 1) % len(zm) for i in range(len(zm))] if len(zm) > 1 else [0]}}
+    for k in range(1, 49):
+        Lp = SD['lop'].get(str(k))
+        if not Lp: continue
+        uk = next((str(D[str(n)].get('unit')) for n in Lp['days'] if str(D[str(n)].get('unit')) in CFG[L]), None)
+        if not uk and k in sess:   # buổi U1–3 (dữ liệu đã vá chữ Trung): chỉ chọn lại tranh nối, tranh tô, Look and read theo quy tắc 15/12
+            S = sess[k]; U = UNITS[S['unit']]
+            chon(S, U, k, S['unit'], S['words'], [x for p in U['parts'] if p['day'] in S['days'] for x in p['scenes']], Lp); continue
+        if not uk or k in sess and sess[k]['unit'] != uk: continue
+        U = UNITS[uk]; ds = Lp['days']
+        sw, seen = [], set()
+        for n in ds:
+            for s in D[str(n)]['steps']:
+                if s['type'] == 'the':
+                    for c in s['cards']:
+                        if not c.get('on') and c['en'] not in seen: seen.add(c['en']); sw.append(card(c))
+        lines = [x for p in U['parts'] if p['day'] in ds for x in p['scenes']]
+        S = {'n': k, 't': Lp['t'], 'about': Lp.get('about', ''), 'days': ds, 'unit': uk, 'words': sw}
+        chon(S, U, k, uk, sw, lines, Lp)
         sess[k] = S
     HLD['sessions'] = [sess[n] for n in sorted(sess)]
+    # phiếu cuối unit (mọi unit): lựa chọn nhiễu không được giống tranh đáp án / giống nhau khi in nhỏ
+    for U in HLD['units']:
+        pool = [p for p in (U.get('pics') or []) if has_pic(p)]
+        for q in U.get('check') or []:
+            for i in range(len(q['opts'])):
+                if i == q['ans']: continue
+                if any(giong(q['opts'][i], q['opts'][j]) for j in range(len(q['opts'])) if j != i):
+                    thay = next((p for p in pool if p not in q['opts'] and not any(giong(p, x) for x in q['opts'])), None)
+                    if thay: q['opts'][i] = thay
     open(hl_path, 'w', encoding='utf-8').write('window.HL=' + json.dumps(HLD, ensure_ascii=False) + ';\n')
     for fn in ('hoc-lieu.js', 'hoc-lieu.css'): open(f'{out}/{fn}', 'w', encoding='utf-8').write(open(os.path.join(HERE, fn), encoding='utf-8').read())
     VER = hashlib.md5(b''.join(open(f'{out}/{fn}', 'rb').read() for fn in ('hoc-lieu-data.js', 'hoc-lieu.js', 'hoc-lieu.css'))).hexdigest()[:8]

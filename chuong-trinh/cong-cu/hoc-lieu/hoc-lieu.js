@@ -75,7 +75,13 @@ const coverFrame = b => `<div style="display:flex;gap:10mm;align-items:center;ju
 
 /* ---------------- đồ dùng in theo unit ---------------- */
 function kit(u, kind) {
-  const W = u.words, P = W.filter(w => w.line && (u.pics || []).includes(w.img));
+  // (15/12) các từ dùng chung một tranh (eye/eyes, foot/feet…) gộp thành một thẻ, để thẻ từ, bingo không có hai ô giống hệt nhau
+  const W = [], byImg = {};
+  u.words.forEach(w => { const g = byImg[w.img]; if (!g) { byImg[w.img] = { ...w }; W.push(byImg[w.img]); return; }
+    for (const f of ['en', 'zh', 'py']) if (w[f] && !g[f].split(' / ').includes(w[f])) g[f] += ' / ' + w[f]; });
+  // bingo: bỏ từ chức năng có tranh trùng ý với từ khác (touch = tranh chạm mũi, giống thẻ nose)
+  const PHU = ['touch', 'have', 'i', 'feel', 'a pair', 'right', 'want', 'can', 'these', 'those', 'that', 'this', 'look', 'how old'];
+  const P = W.filter(w => w.line && (u.pics || []).includes(w.img) && !PHU.includes(w.en.split(' / ')[0].toLowerCase()));
   if (kind === 'flash') W.forEach(w => pg(`<div style="display:grid;grid-template-columns:1fr 1fr;height:100%"><div class="cell" style="border-right:.5mm dashed #999">${img(w.img, 'max-height:150mm;max-width:125mm')}</div>
     <div class="cell"><div class="en" style="font-size:${w.en.length > 14 ? 30 : 46}pt">${esc(w.en)}</div><div class="zh" style="font-size:${w.zh.length > 4 ? 40 : 60}pt;font-weight:700;margin-top:6mm">${esc(w.zh)}</div><div class="py" style="font-size:20pt">${esc(w.py)}</div></div></div>`, true));
   if (kind === 'mini') [['img', 'tranh'], ['en', 'English'], ['zh', '中文']].forEach(([f]) => chunk(f === 'img' ? W.filter(w => (u.pics || []).includes(w.img)) : W, 12).forEach(ch => pg(`<div class="ph"><span>${tag(u.name)} · ${f === 'img' ? 'picture cards' : f === 'en' ? 'word cards' : '汉字卡'}</span>${ICON.scissors}</div>
