@@ -19,6 +19,7 @@ const ICON = {
   pencil: '<svg class="ico" viewBox="0 0 40 40"><path d="M8 32 L10 24 L28 6 L34 12 L16 30 Z" fill="#F2C14E" stroke="#333" stroke-width="1.6"/><path d="M8 32 L10 24 L16 30 Z" fill="#fff" stroke="#333" stroke-width="1.4"/></svg>',
   link: '<svg class="ico" viewBox="0 0 40 40"><circle cx="8" cy="12" r="4" fill="#333"/><circle cx="32" cy="28" r="4" fill="#333"/><path d="M8 12 C 20 12, 20 28, 32 28" fill="none" stroke="#C8372D" stroke-width="2.4"/></svg>',
   glue: '<svg class="ico" viewBox="0 0 40 40"><rect x="13" y="12" width="14" height="22" rx="3" fill="#7CC4E8" stroke="#333" stroke-width="1.6"/><rect x="15" y="5" width="10" height="8" rx="2" fill="#F2C14E" stroke="#333" stroke-width="1.6"/></svg>',
+  lo: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="9" cy="20" r="2.6" fill="#333"/><circle cx="31" cy="20" r="2.6" fill="#333"/><path d="M2 12 C 6 18, 6 22, 9 20 M38 12 C 34 18, 34 22, 31 20" fill="none" stroke="#C8372D" stroke-width="1.8"/></svg>',
   tick: '<svg class="ico" viewBox="0 0 40 40"><path d="M7 21 L16 30 L33 10" fill="none" stroke="#2E8B80" stroke-width="4"/></svg>',
   scissors: '<svg class="ico" viewBox="0 0 40 40"><circle cx="10" cy="29" r="5" fill="none" stroke="#333" stroke-width="2"/><circle cx="22" cy="31" r="5" fill="none" stroke="#333" stroke-width="2"/><path d="M13 25 L33 6 M19 27 L34 12" stroke="#333" stroke-width="2"/></svg>',
   ear: '<svg class="ico" viewBox="0 0 40 40"><path d="M14 30 C 8 22, 10 8, 21 7 C 31 7, 33 17, 27 22 C 23 25, 24 30, 19 32 C 16 33, 15 32, 14 30" fill="#FCD9B6" stroke="#333" stroke-width="1.6"/></svg>',
@@ -203,7 +204,7 @@ function bcard(c) {
    Câu in chỉ là câu đã duyệt của web dạy (c.en / c.zh) và tên thẻ từ; không thêm chữ tiếng Việt trên đồ của con. */
 /* (15/12, chị góp ý trang ếch "nhìn vào chưa biết chơi thế nào") dải các bước bằng hình, đánh số – không chữ, con nhìn là làm theo được */
 const BI = {
-  to: ICON.crayon, cat: ICON.scissors, dan: ICON.glue, viet: ICON.pencil,
+  to: ICON.crayon, cat: ICON.scissors, dan: ICON.glue, viet: ICON.pencil, lo: ICON.lo,
   gap: '<svg class="ico" viewBox="0 0 40 40"><path d="M4 30 L14 10 L24 30 L34 10" fill="none" stroke="#333" stroke-width="2.6" stroke-dasharray="4 3"/><path d="M28 34 C 34 34, 37 30, 37 25" fill="none" stroke="#C8372D" stroke-width="2"/><path d="M34 23 L37 27 L40 23" fill="none" stroke="#C8372D" stroke-width="2"/></svg>',
   que: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="13" r="10" fill="#FCE9B0" stroke="#333" stroke-width="2"/><circle cx="16" cy="11" r="1.6"/><circle cx="24" cy="11" r="1.6"/><path d="M15 16 Q20 20 25 16" fill="none" stroke="#333" stroke-width="1.6"/><rect x="18" y="23" width="4" height="16" fill="#E2B866" stroke="#333" stroke-width="1.4"/></svg>',
   bang: '<svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="24" r="11" fill="#FCE9B0" stroke="#333" stroke-width="2"/><path d="M8 18 C 14 12, 26 12, 32 18" fill="none" stroke="#2E8B80" stroke-width="4"/><circle cx="20" cy="9" r="6" fill="#fff" stroke="#333" stroke-width="1.6"/></svg>',
@@ -217,8 +218,8 @@ const BI = {
   noi: '<svg class="ico" viewBox="0 0 40 40"><path d="M6 8 H34 V26 H18 L10 33 V26 H6 Z" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="14" cy="17" r="2"/><circle cx="20" cy="17" r="2"/><circle cx="26" cy="17" r="2"/></svg>',
   tick: '<svg class="ico" viewBox="0 0 40 40"><rect x="4" y="8" width="14" height="14" fill="none" stroke="#333" stroke-width="2"/><path d="M6 15 L10 19 L17 10" fill="none" stroke="#2E8B80" stroke-width="2.6"/><rect x="22" y="8" width="14" height="14" fill="none" stroke="#333" stroke-width="2"/><path d="M25 11 L33 19 M33 11 L25 19" stroke="#C8372D" stroke-width="2.6"/></svg>',
 };
-const BUOC = { matque: ['to', 'cat', 'que', 'noi'], mask: ['to', 'cat', 'bang', 'noi'], bag: ['to', 'cat', 'gap', 'dan', 'noi'], box: ['to', 'cat', 'gap', 'dan', 'noi'],
-  house: ['to', 'cat', 'dan', 'giau', 'noi'], plate: ['to', 'cat', 'dan', 'noi'], wheel: ['to', 'cat', 'ghim', 'quay', 'noi'], cover: ['to', 'anh'], count: ['to', 'dem', 'viet', 'noi'],
+const BUOC = { matque: ['to', 'cat', 'dan', 'que', 'noi'], mask: ['to', 'cat', 'lo', 'bang', 'noi'], bag: ['to', 'cat', 'gap', 'dan', 'noi'], box: ['to', 'cat', 'gap', 'dan', 'noi'],
+  house: ['to', 'cat', 'dan', 'giau', 'noi'], plate: ['to', 'cat', 'dan', 'noi'], wheel: ['to', 'cat', 'ghim', 'quay', 'noi'], cover: ['to', 'noi'], count: ['to', 'dem', 'viet', 'noi'],
   frog: ['to', 'cat', 'gap', 'dan', 'an'], doll: ['to', 'cat', 'gap', 'mac', 'noi'], invite: ['to', 'cat', 'gap', 'viet'] };
 const buoc = (S, extra) => { const L = (BUOC[S] || []).slice(); if (extra) L.splice(L.length - 1, 0, extra);
   return `<div style="display:flex;justify-content:center;gap:2.5mm;margin:0 0 2.5mm">${L.map((k, i) => `<div style="display:flex;align-items:center;gap:1mm;border:.4mm solid #ddd;border-radius:3mm;padding:1mm 2mm">
@@ -238,14 +239,16 @@ function mau(c) {
   // lưới thẻ cắt: cột, chiều cao ô (mm); tranh không quá MAX
   const cards = (list, cols, h, extra) => `<div class="grid" style="grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${h}mm;gap:2.5mm;margin-top:3mm">${list.map(p => `<div class="cell cut" style="border-radius:3mm;position:relative;padding:1.5mm">${extra ? extra(p) : ''}${img(p.line, `max-height:${Math.min(MAX, h - 13)}mm;max-width:${Math.min(MAX, 180 / cols - 6)}mm`)}${lab(p, h > 46 ? 11 : 10)}</div>`).join('')}</div>`;
   const S = c.shape;
-  if (S === 'matque') {   // 2 bộ mặt (2 con) trên 1 trang: mỗi mặt tròn 78 mm + que
-    const face = p => `<div class="cell"><div class="cut" style="width:78mm;height:78mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">${img(p.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}${lab(p, 13)}</div>
-      <div class="cut" style="width:9mm;height:34mm;border-radius:2mm;margin-top:1mm;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div></div>`;
-    pg(`${ph('stick masks', ICON.crayon, ICON.scissors, ICON.glue)}<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:220mm;border-bottom:0">${[0, 1].map(() => P.slice(0, 2).map(face).join('')).join('')}</div>${say(18, 1)}`); }
-  if (S === 'mask') {   // tối đa 6 con vật (vòng 56 mm) + 3 dải băng đô, 1 trang
+  if (S === 'matque') {   // (15/12 chị góp ý: mặt nạ mà in cả người thì vô lý) MẶT vẽ bằng nét SVG (sắc, đúng là khuôn mặt): vui – buồn, 2 bộ/trang
+    const MAT = { happy: '<circle cx="36" cy="44" r="5" fill="#333"/><circle cx="64" cy="44" r="5" fill="#333"/><path d="M30 62 Q50 82 70 62" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/>',
+      sad: '<circle cx="36" cy="44" r="5" fill="#333"/><circle cx="64" cy="44" r="5" fill="#333"/><path d="M32 76 Q50 60 68 76" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M66 52 C 62 60, 64 64, 67 64 C 70 64, 72 60, 66 52 Z" fill="none" stroke="#333" stroke-width="2"/>' };
+    const face = p => `<div class="cell"><div style="display:flex;flex-direction:column;align-items:center"><svg viewBox="0 0 100 100" style="width:74mm;height:74mm"><circle cx="50" cy="50" r="46" ${ct}/>${MAT[p.en.toLowerCase()] || ''}</svg>
+      <div class="cut" style="width:9mm;height:30mm;border-radius:2mm;margin-top:-1mm;background:repeating-linear-gradient(45deg,#f6e3b0 0 3mm,#fff 3mm 6mm)"></div><div style="margin-top:1mm">${lab(p, 14)}</div></div></div>`;
+    pg(`${ph('stick masks')}${say(18, 0)}<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:218mm;margin-top:2mm">${[0, 1].map(() => P.slice(0, 2).map(face).join('')).join('')}</div>`); }
+  if (S === 'mask') {   // mặt nạ con vật bế sẵn: 6 con mỗi trang, 2 lỗ xỏ dây chun – cô in theo sĩ số, con chọn 1 con để tô và đeo
     const A = P.slice(0, 6);
-    pg(`${ph('animal masks', ICON.crayon, ICON.scissors)}<div class="grid" style="grid-template-columns:repeat(3,1fr);grid-auto-rows:64mm;gap:2mm">${A.map(p => `<div class="cell"><div class="cut" style="width:58mm;height:58mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(p.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}</div>${lab(p, 11)}</div>`).join('')}</div>
-      ${[0, 1, 2].map(() => `<div class="cut" style="height:20mm;margin:2.5mm 0;border-radius:3mm;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:16pt">★ ★ ★ ★ ★ ★ ★ ★</div>`).join('')}${say(18, 2)}`); }
+    pg(`${ph('animal masks')}${say(18, 0)}<div class="grid" style="grid-template-columns:repeat(2,1fr);grid-auto-rows:78mm;gap:2mm;margin-top:2mm">${A.map(p => `<div class="cell"><div class="cut" style="position:relative;width:72mm;height:72mm;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+      <span class="dot" style="position:absolute;top:34mm;left:3mm"></span><span class="dot" style="position:absolute;top:34mm;right:3mm"></span>${img(p.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}${lab(p, 12)}</div></div>`).join('')}</div>`); }
   if (S === 'bag' || S === 'box' || S === 'plate' || S === 'house') {   // hình nền (≈ 150 mm) + thẻ cắt bên dưới, chung 1 trang
     const n = P.length, cols = n > 8 ? 6 : n > 4 ? 5 : 4, rows = Math.max(1, Math.ceil(n / cols)), ty = S === 'plate' ? 1 : 0.75;
     // (15/12) hình nền rộng tối đa 186 mm; phần cao còn lại chia hết cho thẻ cắt (không để nửa trang trống)
@@ -268,11 +271,14 @@ function mau(c) {
         <text x="${cx.toFixed(1)}" y="${(cy + 40).toFixed(1)}" font-size="15" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${esc(p.en)}</text>`; }).join('');
     pg(`${ph('weather wheel', ICON.crayon, ICON.scissors)}<svg viewBox="0 0 400 400" style="width:166mm;height:166mm;display:block;margin:1mm auto">${sec}<circle cx="200" cy="200" r="8" fill="#555"/></svg>
       <div style="display:flex;justify-content:center;gap:8mm;align-items:center;margin-top:4mm"><svg viewBox="0 0 200 60" style="width:70mm">${'<path d="M10 22 L140 22 L140 6 L192 30 L140 54 L140 38 L10 38 Z" ' + ct + '/><circle cx="30" cy="30" r="4" fill="#555"/>'}</svg>${say(18, 0)}</div>`); }
-  if (S === 'cover') {   // bìa album: cầu vồng + chấm màu có tên, ô dán ảnh
-    const C = P.slice(0, 8);
-    pg(`${ph('album cover', ICON.crayon)}<svg viewBox="0 0 400 214" style="width:180mm;display:block;margin:4mm auto">${C.map((p, i) => `<path d="M${14 + i * 20} 210 A${186 - i * 20} ${186 - i * 20} 0 0 1 ${386 - i * 20} 210" fill="none" stroke="#555" stroke-width="2"/>`).join('')}</svg>
-      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:3mm;margin:3mm 0">${C.map(p => `<div class="cell" style="width:21mm"><div style="width:14mm;height:14mm;border:.5mm solid #555;border-radius:50%"></div>${lab(p, 10)}</div>`).join('')}</div>
-      <div style="height:64mm;border:1mm solid #F2C14E;border-radius:6mm;margin:3mm 24mm"></div>${say(22, 4)}`); }
+  if (S === 'cover') {   // bìa album: cầu vồng có tên màu trên từng dải (đọc tên – tô đúng màu) + trái tim tô màu con thích, nói câu
+    const TT = ['red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'], C = TT.map(k => P.find(p => p.en.toLowerCase() === k)).filter(Boolean), n = C.length || 1, R0 = 190, w = 160 / n;
+    // tên màu ghi NGAY TRONG từng dải (giữa đỉnh cầu vồng), con đọc tên rồi tô dải đó
+    const band = C.map((p, i) => { const r1 = R0 - i * w, r2 = r1 - w, ym = 200 - (r1 + r2) / 2; return `<path d="M${200 - r1} 200 A${r1} ${r1} 0 0 1 ${200 + r1} 200 L${200 + r2} 200 A${r2} ${r2} 0 0 0 ${200 - r2} 200 Z" fill="#fff" stroke="#555" stroke-width="2"/>
+      <rect x="160" y="${(ym - 9).toFixed(1)}" width="80" height="18" rx="4" fill="#fff"/><text x="200" y="${(ym + 5).toFixed(1)}" font-size="13" text-anchor="middle" style="font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif"><tspan font-weight="700">${esc(p.en)}</tspan> ${esc(p.zh)}</text>`; }).join('');
+    pg(`${ph('album cover')}<svg viewBox="0 0 400 204" style="width:186mm;display:block;margin:2mm auto">${band}</svg>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10mm;margin-top:6mm"><svg viewBox="0 0 100 92" style="width:80mm;height:74mm"><path d="M50 88 C 8 60, 2 32, 18 16 C 32 2, 46 10, 50 22 C 54 10, 68 2, 82 16 C 98 32, 92 60, 50 88 Z" ${st}/></svg>
+      <div>${say(24, 0)}</div></div>`); }
   if (S === 'count') {   // trang cuối album: 10 cái bánh để tô, đếm, viết số
     const k = tim(/cake/i);
     pg(`${ph('party page', ICON.crayon, ICON.pencil)}<div class="grid" style="grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(2,42mm);margin-top:4mm">${Array.from({ length: 10 }, () => `<div class="cell">${img(k.line, 'max-height:38mm;max-width:33mm')}</div>`).join('')}</div>
@@ -282,10 +288,11 @@ function mau(c) {
     pg(`${ph('jumping frog', ICON.crayon, ICON.scissors, ICON.glue)}<div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:228mm">${[0, 1, 2, 3].map(() => `<div style="display:flex;align-items:center;justify-content:center;gap:4mm">
       <div class="cut" style="width:62mm;height:62mm;border-radius:50%;display:flex;align-items:center;justify-content:center">${img(f.line, `max-height:${MAX}mm;max-width:${MAX}mm`)}</div>
       <svg viewBox="0 0 50 240" style="width:15mm;height:72mm"><rect x="2" y="2" width="46" height="236" ${ct}/>${[48, 96, 144, 192].map((y, i) => `<path d="M2 ${y} L48 ${y}" stroke="${i % 2 ? '#C8372D' : '#2E8B80'}" stroke-width="2" stroke-dasharray="4 4"/>`).join('')}</svg></div>`).join('')}</div>${say(18, 0)}`); }
-  if (S === 'doll') {   // búp bê bên trái, quần áo có mấu gấp bên phải – 1 trang
+  if (S === 'doll') {   // búp bê cao 140 mm; quần áo in cỡ vừa người búp bê (≈ 58 mm), có mấu gấp – để mặc được thật
     const tab = () => `<div style="position:absolute;top:-1mm;left:40%;width:8mm;height:4mm;border:.4mm dashed #888;border-bottom:0;background:#eee"></div>`;
-    pg(`${ph('paper doll', ICON.crayon, ICON.scissors)}<div style="display:grid;grid-template-columns:78mm 1fr;gap:4mm;height:230mm"><div class="cell"><div class="cut" style="border-radius:6mm;padding:3mm">${img(c.kid, 'max-height:150mm;max-width:68mm')}</div>${say(14)}</div>
-      <div>${cards(P.slice(0, 8), 2, 54, tab)}</div></div>`); }
+    const ao = P.slice(0, 6).map(p => `<div class="cell cut" style="border-radius:3mm;position:relative;padding:1mm">${tab()}${img(p.line, 'max-height:58mm;max-width:52mm')}${lab(p, 10)}</div>`).join('');
+    pg(`${ph('paper doll')}${say(16, 0)}<div style="display:grid;grid-template-columns:72mm 1fr;gap:3mm;height:226mm;margin-top:2mm"><div class="cell"><div class="cut" style="border-radius:6mm;padding:2mm">${img(c.kid, 'max-height:140mm;max-width:66mm')}</div></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr;grid-auto-rows:72mm;gap:2.5mm">${ao}</div></div>`); }
   if (S === 'invite') {   // 2 thiệp mỗi trang A4 (1 mặt in): cắt đôi, gấp đôi – mặt trước tranh + câu, mặt sau đồng hồ vẽ kim + dòng tô
     const k = tim(/party|cake|balloon/i);
     const clock = `<svg viewBox="0 0 300 300" style="width:62mm;height:62mm"><circle cx="150" cy="150" r="140" fill="#fff" stroke="#555" stroke-width="4"/>${Array.from({ length: 12 }, (_, i) => { const a = (i + 1) / 12 * 2 * Math.PI - Math.PI / 2; return `<text x="${(150 + 112 * Math.cos(a)).toFixed(1)}" y="${(160 + 112 * Math.sin(a)).toFixed(1)}" font-size="28" text-anchor="middle" style="font-family:'Be Vietnam Pro',sans-serif">${i + 1}</text>`; }).join('')}<circle cx="150" cy="150" r="7" fill="#555"/></svg>`;

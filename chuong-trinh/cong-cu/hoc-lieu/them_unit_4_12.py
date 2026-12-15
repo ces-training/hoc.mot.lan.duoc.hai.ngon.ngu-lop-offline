@@ -236,6 +236,13 @@ for L, (lv, C) in LV.items():
             if cr.get('pick'): ws = [w for k_ in cr['pick'] for w in ws if w['en'].lower() == k_][:len(cr['pick'])] or ws
             elif cr['shape'] in LOAI:
                 lo = LOAI[cr['shape']]; ws = [w for w in ws if any(re.search(r'\b' + re.escape(x) + r'\b', lo) for x in [w['en'].lower()])] or ws[:0]
+                giau = {'house': ('book' if L == 'LS' else 'ball')}.get(cr['shape'])   # đồ để giấu theo câu của thủ công
+                if giau and giau not in {w['en'].lower() for w in ws}:
+                    for n_ in sorted(D, key=int):
+                        c_ = next((c_ for s_ in D[n_]['steps'] if s_['type'] in ('the', 'nen') for c_ in (s_.get('cards') or []) if c_['en'].lower() == giau), None)
+                        if c_:
+                            w_ = card(c_)
+                            if has_pic(w_['img']) and w_['line']: ws.append(w_); break
                 if len(ws) < 4 and cr['shape'] in ('wheel', 'doll', 'plate', 'house', 'mask', 'box', 'bag', 'cover'):   # unit ít thẻ đúng loại: lấy thẻ đã học ở cả khoá (kể cả thẻ ôn)
                     co = {w['en'].lower() for w in ws}
                     for n_ in sorted(D, key=int):
