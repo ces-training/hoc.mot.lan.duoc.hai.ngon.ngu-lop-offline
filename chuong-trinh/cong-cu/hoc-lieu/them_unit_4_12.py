@@ -573,6 +573,19 @@ for L, (lv, C) in LV.items():
         t = to_cua(L, n) or to_the(x)
         if t: x['wb']['to'] = t
         else: x['wb'].pop('to', None)
+    # (16/12, chị duyệt) QR "nghe truyện": video mỗi unit trên Drive của chị (thư mục chỉ xem); Reader đã gỡ khỏi web từ 12/11.
+    VD = json.load(open(os.path.join(HERE, 'video-drive.json')))[L]
+    link = lambda k: f'https://drive.google.com/file/d/{VD[k]}/view' if k in VD else None
+    for U_ in HLD['units']:
+        for r in U_.get('readers', []):
+            v = link(str(r['u']))
+            if v: r['url'] = v; r['qr'] = qr_svg(v)
+            else: r.pop('qr', None)
+    for n, x in sess.items():
+        U_ = next((u for u in HLD['units'] if u['key'] == x['unit']), None)
+        r = next((r for r in (U_ or {}).get('readers', []) if r.get('qr')), None)
+        if r: x['wb']['qr'] = {'url': r['url'], 'svg': r['qr']}
+        else: x['wb'].pop('qr', None)
     HLD['sessions'] = [sess[n] for n in sorted(sess)]
     # phiếu cuối unit (mọi unit): lựa chọn nhiễu không được giống tranh đáp án / giống nhau khi in nhỏ
     for U in HLD['units']:
