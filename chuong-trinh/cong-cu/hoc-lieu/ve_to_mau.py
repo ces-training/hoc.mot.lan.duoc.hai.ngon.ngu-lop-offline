@@ -43,7 +43,67 @@ LUOI = {
                 (SD, 'sd-u5/cake', 'a birthday cake with candles'),
                 (SD, 'sd-u5/bed', 'a child sleeping in a bed with a pillow and blanket, only the head shows'),
                 (SD, 'sd-u5/book', 'an open picture book')]),
+    # (15/12, chị duyệt lô vẽ) LS U8 The Animal Games – buổi 28 đọc–tô, 29 tô theo mã, 30 xúc xắc, 31 tìm–đếm–tô; con vật đúng từ của unit
+    'ls-u8': dict(
+        style="Style: cute storybook line art, clean medium-thick black lines, friendly round animals with happy faces, simple backgrounds. ",
+        panels=[(LS, 'ls-u8/cong-vien', 'an animal sports day in a park, wide view: one duck walking on the grass, one frog jumping near a small pond, one bird flying in the sky, one fish jumping out of the pond, one rabbit hopping, one horse running; each animal appears once, clearly separated, no people, no flags with writing'),
+                (LS, 'ls-u8/ao-ho', 'a pond scene, wide view: one duck swimming on the water, one frog sitting on a lily pad, one fish under the water, one rabbit standing on the grass bank; each animal appears once, clearly separated, no people'),
+                (LS, 'ls-u8/duck', 'one duck standing, side view, two webbed feet'),
+                (LS, 'ls-u8/frog', 'one frog sitting, front view, four legs'),
+                (LS, 'ls-u8/bird', 'one small bird flying, two wings'),
+                (LS, 'ls-u8/fish', 'one fish swimming, side view'),
+                (LS, 'ls-u8/rabbit', 'one rabbit sitting, two long ears'),
+                (LS, 'ls-u8/horse', 'one horse standing, side view, four legs'),
+                (LS, 'ls-u8/mouse', 'one small animal mouse (the rodent, NOT a computer mouse) sitting, round ears, long thin tail'),
+                (LS, 'ls-u8/dog', 'one puppy dog sitting, front view, floppy ears, four legs'),
+                (LS, 'ls-u8/cat', 'one kitten sitting, front view, pointy ears, whiskers, long tail'),
+                (LS, 'ls-u8/dua', 'a race track seen from the side: a rabbit and a horse running side by side towards a finish line marked only by two plain poles and a plain ribbon, no writing')]),
 }
+
+# Lô còn lại (chị duyệt 15/12 sau lưới thử): đặc tả ở lo_to_mau.py
+sys.path.insert(0, HERE); import lo_to_mau as _lo
+for _g, _G in _lo.LO.items(): LUOI[_g] = dict(style=_lo.KIEU[_G['kieu']], panels=_lo.panels(_g))
+
+# Thẻ từ MÀU thay tranh sai nghĩa trên web (LS U8: "mouse 老鼠" đang là chuột máy tính; "dog", "cat" dùng chung tranh cả đàn con vật).
+# Vẽ đúng nét thẻ từ CES hiện có: gửi kèm 3 thẻ cùng unit (duck, rabbit, horse) làm mẫu nét; lưới 2K 2×2, nền trắng, không chữ.
+THE = {
+    'the-ls-u8': dict(mau=['seedling/tai-nguyen/tranh/duck.webp', 'seedling/tai-nguyen/tranh/rabbit.webp', 'seedling/tai-nguyen/tranh/horse.webp'],
+                      panels=[('seedling/tai-nguyen/tranh/mouse_animal.webp', 'one small grey animal mouse (the rodent, NOT a computer mouse) sitting on the grass, big round pink ears, long thin tail, happy face'),
+                              ('seedling/tai-nguyen/tranh/dog.webp', 'one light-brown puppy dog sitting on the grass, floppy ears, wagging tail, happy face, four legs'),
+                              ('seedling/tai-nguyen/tranh/cat.webp', 'one orange tabby kitten sitting on the grass, pointy ears, whiskers, long tail, happy face, four legs'),
+                              ('seedling/tai-nguyen/tranh/mouse_animal_2.webp', 'one small brown animal mouse (the rodent) standing on its back legs holding a piece of cheese, round ears, long tail')]),
+}
+
+def draw_the(gid):
+    sys.path.insert(0, os.path.join(ROOT, 'seedling', 'cong-cu', 'gemini')); import gem
+    from PIL import Image
+    g = THE[gid]; parts = []
+    for m in g['mau']:
+        b = io.BytesIO(); Image.open(os.path.join(ROOT, m)).convert('RGB').save(b, 'PNG'); parts.append({'inlineData': {'mimeType': 'image/png', 'data': base64.b64encode(b.getvalue()).decode()}})
+    txt = ("The attached pictures are word cards from our children's course. Draw NEW word-card pictures in EXACTLY the same art style "
+           "(same colourful flat cartoon look, same line weight, same soft colours, same simple grass patch under the animal, plain white background). "
+           "Make a 2x2 grid of 4 separate square panels separated by plain white gutters. One animal per panel, centred, filling about 75% of the panel. "
+           "Absolutely no text, letters or numbers. Each animal has the correct number of legs, one head, one tail. "
+           + ' '.join(f'Panel {i + 1} (row {i // 2 + 1}, column {i % 2 + 1}): {p[1]}.' for i, p in enumerate(g['panels'])))
+    body = {'contents': [{'parts': parts + [{'text': txt}]}],
+            'generationConfig': {'responseModalities': ['IMAGE'], 'imageConfig': {'aspectRatio': '1:1', 'imageSize': '2K'}}}
+    d = gem.call('gemini-nano-banana-2.1', body, timeout=600)
+    for p in d['candidates'][0]['content']['parts']:
+        if 'inlineData' in p:
+            out = os.path.join(RAW, gid + '.png'); Image.open(io.BytesIO(base64.b64decode(p['inlineData']['data']))).save(out)
+            print('vẽ xong', gid, Image.open(out).size, d.get('usageMetadata', {})); return out
+    raise RuntimeError('không có ảnh: ' + json.dumps(d)[:300])
+
+def cut_the(gid):   # cắt 2×2 theo khe trắng, lưu webp 720 px (thẻ cũ 360 px – bản mới nét hơn)
+    import numpy as np
+    from PIL import Image
+    g = THE[gid]; im = Image.open(os.path.join(RAW, gid + '.png')).convert('RGB'); W, H = im.size
+    for i, (out, _) in enumerate(g['panels']):
+        r, c = divmod(i, 2); cell = im.crop((c * W // 2, r * H // 2, (c + 1) * W // 2, (r + 1) * H // 2))
+        a = np.asarray(cell.convert('L')) < 235; ys, xs = np.where(a)
+        if len(xs): cell = cell.crop((max(0, xs.min() - 20), max(0, ys.min() - 20), min(cell.width, xs.max() + 20), min(cell.height, ys.max() + 20)))
+        sq = Image.new('RGB', (max(cell.size),) * 2, 'white'); sq.paste(cell, ((sq.width - cell.width) // 2, (sq.height - cell.height) // 2))
+        sq.resize((720, 720), Image.LANCZOS).save(os.path.join(ROOT, out), quality=90); print('cắt', out)
 
 def prompt(gid):
     g = LUOI[gid]
@@ -94,4 +154,6 @@ def cut(gid):
 
 if __name__ == '__main__':
     act, ids = sys.argv[1], sys.argv[2:]
-    for gid in ids: {'ve': draw, 'cat': cut, 'in': lambda g: print(prompt(g))}[act](gid)
+    for gid in ids:
+        if gid in THE: {'ve': draw_the, 'cat': cut_the}[act](gid)
+        else: {'ve': draw, 'cat': cut, 'in': lambda g: print(prompt(g))}[act](gid)
