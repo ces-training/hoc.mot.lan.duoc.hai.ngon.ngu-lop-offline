@@ -31,7 +31,9 @@ function hz(ch, upto, color) {   // chữ Hán theo nét (hanzi-writer-data); up
 }
 const pages = [];
 const pg = (inner, land, cls) => pages.push(`<div class="pg ${land ? 'l' : ''} ${cls || ''}">${inner}</div>`);
-const head = (t, sub) => `<div class="hd"><div><div class="t">${t}</div>${sub ? `<div style="font-size:10pt;color:#888">${sub}</div>` : ''}</div><div class="nm">Name · <span class="zh">名字</span>: ______________</div></div>`;
+// (16/12) qr: mã QR mở video Nghe truyện của unit trên Drive (thư mục chỉ xem của chị Duyên) – in ở góc phải tiêu đề phiếu buổi
+const qrBox = q => q ? `<div style="display:flex;align-items:center;gap:1.5mm;margin-left:4mm"><div style="width:13mm;height:13mm">${q.svg.replace('<svg', '<svg style="width:100%;height:100%"')}</div><div style="font-size:7.5pt;line-height:1.15;color:#555;text-align:center">🎧<br>Listen</div></div>` : '';
+const head = (t, sub, q) => `<div class="hd"><div><div class="t">${t}</div>${sub ? `<div style="font-size:10pt;color:#888">${sub}</div>` : ''}</div><div style="display:flex;align-items:flex-end"><div class="nm">Name · <span class="zh">名字</span>: ______________</div>${qrBox(q)}</div></div>`;
 const tag = s => `${LS ? 'Little Seed' : 'Seedling'} · ${s}`;
 function show(title, back, note) {
   app.innerHTML = `<div class="top noprint"><a class="btn" href="${back}">◀ Danh sách</a><b>${esc(title)}</b><span class="sp"></span><button class="btn p" onclick="window.print()">🖨 In / Lưu PDF</button></div>
@@ -308,7 +310,7 @@ function reader(r, u) {
   r.pages.forEach((p, i) => ps.push(half(`<div style="flex:1;display:flex;align-items:center;justify-content:center">${img(p.img, 'max-width:128mm;max-height:112mm;border-radius:4mm')}</div>
     <div class="en" style="font-size:${p.en.length > 50 ? 13 : 16}pt;margin-top:3mm">${esc(p.en)}</div><div class="zh" style="font-size:${p.zh.length > 20 ? 14 : 17}pt;font-weight:700">${esc(p.zh)}</div><div class="py" style="font-size:10pt">${esc(p.py)}</div>
     <div style="text-align:right;color:#aaa;font-size:9pt">${i + 1}</div>`)));
-  ps.push(half(`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div class="en" style="font-size:22pt">The End · <span class="zh">完</span></div><div style="margin-top:8mm;font-size:12pt">Read it again with Mummy and Daddy!<br><span class="zh">和爸爸妈妈再读一遍！</span></div></div>`));
+  ps.push(half(`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div class="en" style="font-size:22pt">The End · <span class="zh">完</span></div><div style="margin-top:8mm;font-size:12pt">Read it again with Mummy and Daddy!<br><span class="zh">和爸爸妈妈再读一遍！</span></div>${r.qr ? `<div style="width:30mm;height:30mm;margin-top:8mm">${r.qr.replace('<svg', '<svg style="width:100%;height:100%"')}</div><div style="font-size:11pt">🎧 Listen</div>` : ''}</div>`));
   chunk(ps, 2).forEach(pair => pg(`<div style="display:flex;height:100%;margin:-11mm -12mm">${pair.join('')}</div>`, true));
 }
 
@@ -423,14 +425,14 @@ function wb(s) {
   const u = U(s.unit), w = s.wb;
   if (LS) {
     const m = w.match, ord = w.order;
-    pg(`${head(tag('Session ' + s.n), esc(u.name))}
+    pg(`${head(tag('Session ' + s.n), esc(u.name), w.qr)}
       ${w.to ? toMau(w.to, 108) : `<div class="sec"><div class="lab">${ICON.crayon} Colour · <span class="zh">涂一涂</span></div><div class="cell" style="height:92mm">${img(w.scene.line, 'max-height:90mm')}</div>
         <div style="text-align:center"><span class="en" style="font-size:14pt">${esc(w.scene.en)}</span> · <span class="zh" style="font-size:14pt">${esc(w.scene.zh)}</span></div></div>`}
-      <div class="sec"><div class="lab">${ICON.pencil} Find the way. Say the words!</div>${meCung(s.n, w.match, w.decoy || [], 150, 108).html}</div>`);
+      <div class="sec"><div class="lab">${ICON.pencil} Find the way. Say the words!</div>${meCung(s.n, w.match, w.decoy || [], 150, w.qr ? 103 : 108).html}</div>`);
     return;
   }
   const e = w.en, z = w.zh;
-  pg(`${head(tag('Session ' + s.n) + ' · English', esc(u.name))}
+  pg(`${head(tag('Session ' + s.n) + ' · English', esc(u.name), w.qr)}
     <div class="sec"><div class="lab">${ICON.pencil} Trace and write.</div>${e.words.map(x => `<div style="display:grid;grid-template-columns:28mm 1fr;gap:3mm;align-items:center;margin-bottom:3mm"><div class="cell" style="height:26mm;border:.3mm solid #eee;border-radius:3mm">${x.img ? img(x.img, 'max-height:24mm') : ''}</div>
       <div>${guide(x.w.length > 7 ? esc(x.w) : esc(x.w) + '\u2003\u2003' + esc(x.w))}${guide('')}</div></div>`).join('')}</div>
     <div class="sec"><div class="lab">${ICON.tick} Look and read. Tick ✓ or cross ✗.</div>${e.tick.map((t, i) => `<div style="display:grid;grid-template-columns:42mm 1fr 22mm;gap:4mm;align-items:center;border-bottom:.3mm solid #eee;padding:2mm 0">
