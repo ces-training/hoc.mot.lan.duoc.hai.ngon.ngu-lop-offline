@@ -21,7 +21,7 @@ const v=id.match(/^ve-(sd|ls)-(\d+)([ab])$/),m=v||id.match(/^(sd|ls)-s(\d+)(?:-(
 if(!m){document.getElementById('err').textContent='Scan the QR code on your workbook page.'}else{
  const lvl=m[1]==='sd'?'Seedling':'Little Seed';
  const lv2=v?(v[1]==='sd'?'Seedling':'Little Seed'):lvl;document.getElementById('t').textContent=v?lv2+' · Chant '+(+v[2])+v[3].toUpperCase()+' · 童谣':lvl+' · Session '+m[2]+(m[3]==='zh'?' · 中文':m[3]==='en'?' · English':'');
- a.src='audio/'+id+'.mp3';
+ a.src='audio/'+id+'.mp3?v=2512';
  b.onclick=()=>{a.paused?a.play():a.pause()};a.onplay=()=>b.textContent='❚❚';a.onpause=()=>b.textContent='▶';a.onended=()=>b.textContent='▶';
  a.onerror=()=>{document.getElementById('err').textContent='Audio is not ready yet.'};
 }
